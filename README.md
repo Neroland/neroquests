@@ -55,7 +55,7 @@ The build is the repo root, with a flattened cross-loader structure driven by St
 - `fabric/` — Fabric Loom
 - `forge/` — ForgeGradle
 - `neoforge/` — ModDevGradle
-- `stonecutter.gradle.kts` — the real root build script (every build script is Kotlin DSL; there is no root `build.gradle.kts`)
+- `stonecutter.gradle.kts` — the real root build script (every build script is Kotlin DSL; the root `build.gradle.kts` is a comment-only file kept for Dependabot)
 
 ## Building
 
