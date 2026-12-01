@@ -57,7 +57,7 @@ import za.co.neroland.neroquests.quest.reward.XpReward;
  * K3 (§16.5): microbenchmark numbers for 100 players × (28 spine + 60 pack + 200 custom) quests.
  *
  * <p>NOT part of CI: skipped unless the test JVM has {@code -Dneroquests.bench=true}, which
- * {@code fabric/build.gradle} forwards only when Gradle is run with {@code -PneroquestsBench}:
+ * {@code fabric/build.gradle.kts} forwards only when Gradle is run with {@code -PneroquestsBench}:
  * {@code gradlew :fabric:26.2:test --tests *PerformanceBench -PneroquestsBench}. Results are written to
  * {@code build/neroquests-bench.txt} under the test working directory and to stdout.
  *
