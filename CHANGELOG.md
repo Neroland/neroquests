@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
+  evaluates it.
+
 ## [0.8.2] - 2026-12-01
 
 ### Changed
