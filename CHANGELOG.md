@@ -7,10 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-02
+
+### Changed
+
+- Build: the Gradle scripts now use the shared Neroland convention plugins (`za.co.neroland.*` from
+  [neroland-gradle](https://github.com/Neroland/neroland-gradle)), so they hold only what NeroQuests does differently.
+
 ### Fixed
 
 - Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
   evaluates it.
+- Forge: `mods.toml` now declares the minimum Forge build NeroQuests was compiled against, and the bundled Sentry
+  matches the version the other loaders ship (8.64.0).
 
 ## [0.8.2] - 2026-12-01
 
