@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.4] - 2026-12-03
+
 ### Changed
 
+- Build: the Gradle scripts use neroland-gradle 0.2.0. Maven Central dependencies are fetched through Google's
+  mirror first, so release builds stall less often when Maven Central is slow (`-Pneroland.centralMirror=false`
+  turns the mirror off).
 - The GitHub wiki copy of each page now opens with a link to the same page on nerolandmc.net (wiki publish workflow only; the mod is unchanged).
 
 ## [0.8.3] - 2026-12-02
