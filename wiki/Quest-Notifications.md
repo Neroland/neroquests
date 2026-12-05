@@ -2,7 +2,8 @@
 
 When a quest becomes available to you, a small **Quest Unlocked** card slides in at the top-left
 corner of the screen. It shows the quest's icon and title, stays for a few seconds and slides back
-out.
+out. The card is shown through Neroland Core's shared notification stack, so it stacks with the
+notifications of other Nero mods instead of drawing over them.
 
 ## When you see one
 
@@ -27,17 +28,18 @@ Completing a quest still announces itself in chat, as before.
 - Up to three quests unlocked together get one card each, shown one after another.
 - More than three unlocked together get a single card naming the first quest, with **+N more**.
 - At most four cards wait at a time. Anything past that is added to the last card's **+N more**.
+- While several Quest Unlocked cards wait in the stack, they fold into one card with **+N more**.
 
 Open the [quest book](Quest-Book.md) to see every quest you can start.
 
 ## Where it is drawn
 
-The card sits in the top-left corner, which vanilla leaves empty. Status effects stay top-right and
-the boss bar stays top-centre: on narrow screens the card gets narrower so it does not run into the
-boss bar. Long titles are cut to fit.
-
-The card is hidden, and its timer paused, while the debug screen (F3) is open or the HUD is hidden
-(F1).
+Neroland Core draws the card in its notification stack, top left by default, together with the
+cards of other Nero mods. Core's client settings in `nerolandcore.properties` apply to it:
+`hudNotificationsCorner` moves the whole stack (for example to the top right),
+`hudNotificationsEnabled` hides every notification, and `hudNotificationsMaxVisible` caps how many
+cards show at once. The card is hidden, and its timer paused, while the HUD is hidden (F1). Long
+titles are cut to fit.
 
 ## Turning it off
 
@@ -45,9 +47,10 @@ The setting is client-side, in `neroquests.properties`:
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `questUnlockToasts` | `true` | Show the top-left Quest Unlocked card. Set `false` to turn it off. |
+| `questUnlockToasts` | `true` | Show the Quest Unlocked card. Set `false` to turn it off. |
 
-A server cannot change this setting for you.
+A server cannot change this setting for you. To hide every Nero mod's notifications, set Core's
+`hudNotificationsEnabled` to `false` instead.
 
 ## Privacy
 

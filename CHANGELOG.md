@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-05
+
+### Changed
+
+- The "Quest Unlocked" card now goes through Neroland Core's shared HUD notification stack (top left by default),
+  so it stacks with other Nero mods' notifications instead of overlapping them. Core's `hudNotificationsCorner` and
+  `hudNotificationsEnabled` settings move or hide it; `questUnlockToasts` still turns NeroQuests' cards off.
+- Requires Neroland Core 1.28.0.
+- Build: the optional NeroEconomy API moves to 0.10.0, and the NeoForge, Forge and Fabric API pins to their latest patch
+  releases.
+
 ## [0.8.4] - 2026-12-03
 
 ### Changed
