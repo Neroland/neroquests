@@ -15,7 +15,7 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
 - [Story chapters](Story-Chapters.md) — the built-in quest line: Groundwork, Industrial Age, The Space Race
 - [Sibling chapters](Sibling-Chapters.md) — the chapter each Neroland mod adds to the book while it is installed
 - [Quest book](Quest-Book.md) — the in-game book: opening it, reading the graph, and the state legend
-- [Quest notifications](Quest-Notifications.md) — the top-left "Quest Unlocked" card, batching and how to turn it off
+- [Quest notifications](Quest-Notifications.md) — the "Quest Unlocked" card in Neroland Core's notification stack, batching and how to turn it off
 - [Commands](Commands.md) — the `/neroquests` operator tree: grant, revoke, reset, list, reload-check, export, manual complete, editor, custom
 - [Quest editor](Quest-Editor.md) — making your own quests in game: what you can build and what to expect
 - [Editor permissions](Editor-Permissions.md) — for server admins: who may author, locking, limits, escrow, export/import and privacy

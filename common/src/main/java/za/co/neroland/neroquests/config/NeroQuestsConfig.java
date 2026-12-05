@@ -37,9 +37,9 @@ public final class NeroQuestsConfig {
     /** Client-local: the top-left "Quest Unlocked" notification. Never server-authoritative. */
     public static final ConfigValue<Boolean> QUEST_UNLOCK_TOASTS = SCHEMA.bool(
             "questUnlockToasts", true, false,
-            "Show a 'Quest Unlocked' notification in the top-left corner of the screen when a quest becomes "
-                    + "available to you. Hidden while the debug screen (F3) is open or the HUD is hidden (F1). "
-                    + "Client-side; set false to turn it off.");
+            "Show a 'Quest Unlocked' notification when a quest becomes available to you. It appears in "
+                    + "Neroland Core's shared notification stack (top left by default; move or hide it with Core's "
+                    + "hudNotificationsCorner and hudNotificationsEnabled). Client-side; set false to turn it off.");
 
     // --- Progression gating (server-authoritative) --------------------------
     public static final ConfigValue<Boolean> GATE_WRITES_ENABLED = SCHEMA.bool(

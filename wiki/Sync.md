@@ -44,7 +44,7 @@ of client/server drift bugs.
 
 After every definitions or progress sync to a player, the server checks which quests just became
 available to that player and, if any did, sends them one `quest_unlocked` batch for the
-[top-left notification](Quest-Notifications.md). Only quests already sent in that player's
+[Quest Unlocked notification](Quest-Notifications.md). Only quests already sent in that player's
 definitions are named.
 
 ## Reload handling
