@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   so it stacks with other Nero mods' notifications instead of overlapping them. Core's `hudNotificationsCorner` and
   `hudNotificationsEnabled` settings move or hide it; `questUnlockToasts` still turns NeroQuests' cards off.
 - Requires Neroland Core 1.28.0.
-- Build: updated the NeoForge, Forge and Fabric API pins to their latest patch releases.
+- Build: the optional NeroEconomy API moves to 0.10.0, and the NeoForge, Forge and Fabric API pins to their latest patch
+  releases.
 
 ## [0.8.4] - 2026-12-03
 
