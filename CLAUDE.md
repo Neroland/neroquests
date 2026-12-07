@@ -17,8 +17,8 @@
   with its own page under `wiki/`.
 - Mod id: **`neroquests`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroquests`. Author: **Neroland**.
-- Version: **0.9.0**.
-- Requires **Neroland Core 1.28.0+** (`nerolandcore_version` in `gradle.properties`, resolved from
+- Version: **0.9.1**.
+- Requires **Neroland Core 1.29.0+** (`nerolandcore_version` in `gradle.properties`, resolved from
   `mavenLocal()`); manifests floor at that version and cap below 2.0.0. NeroEconomy is an optional
   `compileOnly` dependency.
 - Targets **MC 1.20 through 26.3** (`mc_versions` in `gradle.properties`) on **NeoForge, MinecraftForge/Forge, and Fabric**:
