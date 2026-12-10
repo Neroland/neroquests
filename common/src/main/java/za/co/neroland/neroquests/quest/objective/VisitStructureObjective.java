@@ -64,7 +64,10 @@ public record VisitStructureObjective(Optional<Identifier> structure, Optional<I
         boolean inside;
         if (structure.isPresent()) {
             Identifier wanted = structure.get();
-            //? if >=1.20.5 {
+            //? if >=26.4 {
+            /*inside = level.structureManager().getStructureWithPieceAt(context.player().blockPosition(),
+                    holder -> holder.is(wanted)) != null;
+            *///?} else if >=1.20.5 {
             inside = level.structureManager().getStructureWithPieceAt(context.player().blockPosition(),
                     holder -> holder.is(wanted)).isValid();
             //?} else {
@@ -72,8 +75,13 @@ public record VisitStructureObjective(Optional<Identifier> structure, Optional<I
                     net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE, wanted)).isValid();
             *///?}
         } else {
+            //? if >=26.4 {
+            /*inside = level.structureManager().getStructureWithPieceAt(context.player().blockPosition(),
+                    TagKey.create(Registries.STRUCTURE, tag.get())) != null;
+            *///?} else {
             inside = level.structureManager().getStructureWithPieceAt(context.player().blockPosition(),
                     TagKey.create(Registries.STRUCTURE, tag.get())).isValid();
+            //?}
         }
         return OptionalInt.of(inside ? 1 : 0);
     }

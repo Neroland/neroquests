@@ -1,6 +1,10 @@
 package za.co.neroland.neroquests.quest;
 
 import net.minecraft.commands.Commands;
+//? if >=26.4 {
+/*import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
+*///?}
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -110,16 +114,32 @@ public final class EditorPermissions {
         }
         return 0;
         *///?} else {
+        //? if >=26.4 {
+        /*if (new PermissionCheck.Require(Permissions.COMMANDS_OWNER).check(player.permissions())) {
+        *///?} else {
         if (Commands.LEVEL_OWNERS.check(player.permissions())) {
+        //?}
             return 4;
         }
+        //? if >=26.4 {
+        /*if (new PermissionCheck.Require(Permissions.COMMANDS_ADMIN).check(player.permissions())) {
+        *///?} else {
         if (Commands.LEVEL_ADMINS.check(player.permissions())) {
+        //?}
             return 3;
         }
+        //? if >=26.4 {
+        /*if (new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER).check(player.permissions())) {
+        *///?} else {
         if (Commands.LEVEL_GAMEMASTERS.check(player.permissions())) {
+        //?}
             return 2;
         }
+        //? if >=26.4 {
+        /*return new PermissionCheck.Require(Permissions.COMMANDS_MODERATOR).check(player.permissions()) ? 1 : 0;
+        *///?} else {
         return Commands.LEVEL_MODERATORS.check(player.permissions()) ? 1 : 0;
+        //?}
         //?}
     }
 

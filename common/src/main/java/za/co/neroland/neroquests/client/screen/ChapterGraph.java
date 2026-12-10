@@ -124,7 +124,11 @@ final class ChapterGraph {
             int objectiveIndex = 0;
             for (ObjectiveSpec spec : quest.objectives()) {
                 int target = Math.max(1, spec.target());
+                //? if >=26.4 {
+                /*int current = Math.clamp(row.counter(objectiveIndex), 0, target);
+                *///?} else {
                 int current = Mth.clamp(row.counter(objectiveIndex), 0, target);
+                //?}
                 sum += current;
                 total += target;
                 if (current >= target) {

@@ -403,11 +403,20 @@ final class BookEditor {
     /** Positions the form's widgets for the current scroll; those not fully inside are hidden. */
     private void layoutForm() {
         int max = Math.max(0, this.formHeight - this.formArea.h());
+        //? if >=26.4 {
+        /*this.formScroll = Math.clamp(this.formScroll, 0, max);
+        *///?} else {
         this.formScroll = Mth.clamp(this.formScroll, 0, max);
+        //?}
         for (Placed entry : this.placed) {
             int y = this.formArea.y() + entry.baseY() - this.formScroll;
             entry.widget().setY(y);
+            //? if >=26.4 {
+            /*entry.widget().setVisible(y >= this.formArea.y()
+                    && y + entry.widget().getHeight() <= this.formArea.bottom());
+            *///?} else {
             entry.widget().visible = y >= this.formArea.y() && y + entry.widget().getHeight() <= this.formArea.bottom();
+            //?}
         }
     }
 
@@ -1555,12 +1564,20 @@ final class BookEditor {
         if (this.overlay == Overlay.PICKER) {
             Rect list = pickerList();
             int max = Math.max(0, this.pickerShown.size() * pickerRowHeight() - list.h());
+            //? if >=26.4 {
+            /*this.pickerScroll = Math.clamp(this.pickerScroll - step * pickerRowHeight() * 3, 0, max);
+            *///?} else {
             this.pickerScroll = Mth.clamp(this.pickerScroll - step * pickerRowHeight() * 3, 0, max);
+            //?}
             return true;
         }
         if (this.formArea.contains(mouseX, mouseY) || this.screen.questPanelOpen() && this.tab == Tab.PREVIEW) {
             int max = Math.max(0, this.formHeight - this.formArea.h());
+            //? if >=26.4 {
+            /*this.formScroll = Math.clamp(this.formScroll - step * 12, 0, max);
+            *///?} else {
             this.formScroll = Mth.clamp(this.formScroll - step * 12, 0, max);
+            //?}
             layoutForm();
             return true;
         }

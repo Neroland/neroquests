@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.9.1] - 2026-12-07
+## [0.10.1] - 2026-12-10
 
 ### Fixed
 
@@ -17,8 +17,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.30.1 (now the minimum), the optional NeroEconomy API 0.11.0, JEI 29.54.0.123 (26.1.2)
-  and 31.25.0.136 (26.3), neroland-gradle convention plugins 0.3.0.
+- Dependencies: Neroland Core 1.31.1.
+
+## [0.10.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge, Fabric and Forge.
+- The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls).
+
+### Changed
+
+- Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136
+  (26.3), NeroEconomy 0.11.0, the Neroland convention plugins 0.3.0.
 
 ## [0.9.0] - 2026-12-05
 
