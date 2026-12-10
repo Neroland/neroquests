@@ -62,6 +62,7 @@ import za.co.neroland.neroquests.quest.engine.QuestEngine;
 import za.co.neroland.neroquests.quest.objective.ManualObjective;
 import za.co.neroland.neroquests.quest.objective.QuestCompleteObjective;
 import za.co.neroland.neroquests.telemetry.NeroQuestsTelemetry;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The {@code /neroquests} admin command tree — the operator's view of, and lever on, the quest
@@ -249,7 +250,7 @@ public final class QuestCommands {
                         .executes(ctx -> runSafely(ctx.getSource(), "contracts",
                                 () -> listContracts(ctx.getSource())))
                         .then(Commands.literal("submit")
-                                .then(Commands.argument("contract", StringArgumentType.greedyString())
+                                .then(Commands.argument("contract", CommandArguments.greedyString())
                                         .suggests((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null && DailyContracts.available()) {
@@ -369,7 +370,7 @@ public final class QuestCommands {
                                                         IdentifierArgument.getId(ctx, "chapter"))))))
                         .then(Commands.literal("import")
                                 .requires(QuestCommands::trustedOwner)
-                                .then(Commands.argument("folder", StringArgumentType.greedyString())
+                                .then(Commands.argument("folder", CommandArguments.greedyString())
                                         .executes(ctx -> runSafely(ctx.getSource(), "custom import",
                                                 () -> customImport(ctx)))))
                         .then(Commands.literal("delete")
@@ -396,7 +397,7 @@ public final class QuestCommands {
      * currently online.
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> playerArgument() {
-        return Commands.argument("player", StringArgumentType.string())
+        return Commands.argument("player", CommandArguments.string())
                 .suggests((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
@@ -418,7 +419,7 @@ public final class QuestCommands {
      * a quest is always the last argument of its subcommand.
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> questArgument() {
-        return Commands.argument("quest", StringArgumentType.greedyString())
+        return Commands.argument("quest", CommandArguments.greedyString())
                 .suggests((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {

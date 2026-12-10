@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-10
+
+### Fixed
+
+- Minecraft 26.4: creating or loading a world no longer stops on "Preparing for world creation". Minecraft 26.4
+  accepts only its own command argument types, and this mod's commands used Brigadier's text and number arguments,
+  which crashed the command setup. They now use Neroland Core's `CommandArguments`, which picks the right type for
+  each Minecraft version; the commands work as before.
+
+### Changed
+
+- Dependencies: Neroland Core 1.32.0, NeroEconomy 0.12.0.
+
 ## [0.10.1] - 2026-12-10
 
 ### Fixed
