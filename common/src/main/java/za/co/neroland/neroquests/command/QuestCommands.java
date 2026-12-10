@@ -23,6 +23,10 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
+//? if >=26.4 {
+/*import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
+*///?}
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -130,7 +134,11 @@ public final class QuestCommands {
      * function runs with suppressed output — all refused.
      */
     static boolean trustedAdmin(CommandSourceStack source) {
+        //? if >=26.4 {
+        /*if (!hasLevel(source, new PermissionCheck.Require(Permissions.COMMANDS_ADMIN))) {
+        *///?} else {
         if (!hasLevel(source, Commands.LEVEL_ADMINS)) {
+        //?}
             return false;
         }
         if (source.getEntity() instanceof ServerPlayer) {
@@ -142,7 +150,11 @@ public final class QuestCommands {
                 //?} else {
                 /*&& source.withSuppressedOutput() != source
                 *///?}
+                //? if >=26.4 {
+                /*&& hasLevel(source, new PermissionCheck.Require(Permissions.COMMANDS_OWNER))
+                *///?} else {
                 && hasLevel(source, Commands.LEVEL_OWNERS)
+                //?}
                 && ("Server".equals(source.getTextName()) || "Rcon".equals(source.getTextName()));
     }
 
@@ -150,7 +162,11 @@ public final class QuestCommands {
      * {@link #trustedAdmin} at permission level 4: {@code editor lock|unlock} and {@code custom import}.
      */
     static boolean trustedOwner(CommandSourceStack source) {
+        //? if >=26.4 {
+        /*return trustedAdmin(source) && hasLevel(source, new PermissionCheck.Require(Permissions.COMMANDS_OWNER));
+        *///?} else {
         return trustedAdmin(source) && hasLevel(source, Commands.LEVEL_OWNERS);
+        //?}
     }
 
     /** Whether {@code source} holds the permission {@code level} (a check object since 1.21.11, an int before). */
@@ -167,7 +183,11 @@ public final class QuestCommands {
     /** The command requirement for permission level 2 ({@code Commands.hasPermission} exists from 1.21.6). */
     private static java.util.function.Predicate<CommandSourceStack> gamemasters() {
         //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER));
+        *///?} else {
         return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        //?}
         //?} else {
         /*return source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}

@@ -29,7 +29,14 @@ final class BookButton extends Button {
 
     @Override
     //? if >=26.1 {
+    //? if >=26.4 {
+    /*protected void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+    *///?} else {
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    //?}
     //?} else if >=1.21.11 {
     /*protected void renderContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
     *///?} else {
@@ -39,7 +46,11 @@ final class BookButton extends Button {
         int y = getY();
         int w = getWidth();
         int h = getHeight();
+        //? if >=26.4 {
+        /*boolean hot = this.active && (isHovered() || isFocused());
+        *///?} else {
         boolean hot = this.active && isHoveredOrFocused();
+        //?}
         int edge = !this.active ? BookPaint.PANEL_EDGE : hot ? BookPaint.CYAN : BookPaint.EDGE_HI;
         int top = !this.active ? BookPaint.PANEL : hot ? 0xFF1B2B45 : BookPaint.PANEL_HI;
         int bottom = !this.active ? BookPaint.TROUGH : hot ? 0xFF13203A : BookPaint.PANEL;
