@@ -22,7 +22,7 @@
   `mavenLocal()`); manifests floor at that version and cap below 2.0.0. NeroEconomy is an optional
   `compileOnly` dependency.
 - Targets **MC 1.20 through 26.4** (`mc_versions` in `gradle.properties`) on **NeoForge, MinecraftForge/Forge, and Fabric**:
-  56 cells (no NeoForge on 1.20/1.20.1, no Forge on 1.20.5 or 26.4, which Forge has not released; matrix in `.github/workflows/publish.yml`). The 26.x
+  57 cells (no NeoForge on 1.20/1.20.1, no Forge on 1.20.5, which Forge has not released; matrix in `.github/workflows/publish.yml`). The 26.x
   cells are the primary targets.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
