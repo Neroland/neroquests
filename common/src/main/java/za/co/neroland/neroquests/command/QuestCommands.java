@@ -251,7 +251,7 @@ public final class QuestCommands {
                                 () -> listContracts(ctx.getSource())))
                         .then(Commands.literal("submit")
                                 .then(Commands.argument("contract", CommandArguments.greedyString())
-                                        .suggests((ctx, builder) -> {
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null && DailyContracts.available()) {
                                                 for (DailyContract contract : DailyContracts.drawn(server)) {
@@ -259,7 +259,7 @@ public final class QuestCommands {
                                                 }
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .executes(ctx -> runSafely(ctx.getSource(), "contracts submit",
                                                 () -> submitContract(ctx))))))
                 .then(Commands.literal("grant")
@@ -305,7 +305,7 @@ public final class QuestCommands {
                         .requires(QuestCommands::mayTickManual)
                         .then(Commands.literal("complete")
                                 .then(Commands.argument("quest", IdentifierArgument.id())
-                                        .suggests((ctx, builder) -> {
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null) {
                                                 for (Quest quest : QuestDefinitions.questsForServer(server).values()) {
@@ -315,7 +315,7 @@ public final class QuestCommands {
                                                 }
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .then(playerArgument()
                                                 .executes(ctx -> runSafely(ctx.getSource(), "manual complete",
                                                         () -> manualComplete(ctx)))))))
@@ -355,7 +355,7 @@ public final class QuestCommands {
                                 .executes(ctx -> runSafely(ctx.getSource(), "custom export",
                                         () -> customExport(ctx.getSource(), null)))
                                 .then(Commands.argument("chapter", IdentifierArgument.id())
-                                        .suggests((ctx, builder) -> {
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null) {
                                                 for (CustomChapter chapter : CustomQuestState.get(server).chapters()
@@ -364,7 +364,7 @@ public final class QuestCommands {
                                                 }
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .executes(ctx -> runSafely(ctx.getSource(), "custom export",
                                                 () -> customExport(ctx.getSource(),
                                                         IdentifierArgument.getId(ctx, "chapter"))))))
@@ -376,7 +376,7 @@ public final class QuestCommands {
                         .then(Commands.literal("delete")
                                 .requires(QuestCommands::trustedAdmin)
                                 .then(Commands.argument("id", IdentifierArgument.id())
-                                        .suggests((ctx, builder) -> {
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null) {
                                                 CustomQuestState state = CustomQuestState.get(server);
@@ -384,7 +384,7 @@ public final class QuestCommands {
                                                 state.quests().keySet().forEach(id -> builder.suggest(id.toString()));
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .executes(ctx -> runSafely(ctx.getSource(), "custom delete",
                                                 () -> customDelete(ctx, false)))
                                         .then(Commands.literal("confirm")
@@ -398,7 +398,7 @@ public final class QuestCommands {
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> playerArgument() {
         return Commands.argument("player", CommandArguments.string())
-                .suggests((ctx, builder) -> {
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -410,7 +410,7 @@ public final class QuestCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     /**
@@ -420,7 +420,7 @@ public final class QuestCommands {
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> questArgument() {
         return Commands.argument("quest", CommandArguments.greedyString())
-                .suggests((ctx, builder) -> {
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -432,7 +432,7 @@ public final class QuestCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     // --- grant --------------------------------------------------------------
