@@ -42,12 +42,20 @@ final class BookPaint {
 
     /** {@code colour} with its alpha replaced by {@code alpha} (0..255). */
     static int alpha(int colour, int alpha) {
+        //? if >=26.4 {
+        /*return (Math.clamp(alpha, 0, 255) << 24) | (colour & 0x00FFFFFF);
+        *///?} else {
         return (Mth.clamp(alpha, 0, 255) << 24) | (colour & 0x00FFFFFF);
+        //?}
     }
 
     /** Linear mix of two opaque colours ({@code t} = 0 gives {@code a}). */
     static int mix(int a, int b, float t) {
+        //? if >=26.4 {
+        /*float k = Math.clamp(t, 0.0F, 1.0F);
+        *///?} else {
         float k = Mth.clamp(t, 0.0F, 1.0F);
+        //?}
         int r = Math.round(((a >> 16) & 0xFF) * (1 - k) + ((b >> 16) & 0xFF) * k);
         int g = Math.round(((a >> 8) & 0xFF) * (1 - k) + ((b >> 8) & 0xFF) * k);
         int bl = Math.round((a & 0xFF) * (1 - k) + (b & 0xFF) * k);
@@ -97,7 +105,11 @@ final class BookPaint {
         }
         graphics.fill(x, y, x + w, y + h, alpha(0x000000, 0x90));
         graphics.fill(x, y, x + w, y + h, alpha(colour, 0x22));
+        //? if >=26.4 {
+        /*int filled = Math.clamp(Math.round(w * fraction), 0, w);
+        *///?} else {
         int filled = Mth.clamp(Math.round(w * fraction), 0, w);
+        //?}
         if (filled > 0) {
             graphics.fill(x, y, x + filled, y + h, colour);
             if (h >= 3) {

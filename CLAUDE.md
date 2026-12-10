@@ -17,12 +17,12 @@
   with its own page under `wiki/`.
 - Mod id: **`neroquests`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroquests`. Author: **Neroland**.
-- Version: **0.9.0**.
-- Requires **Neroland Core 1.28.0+** (`nerolandcore_version` in `gradle.properties`, resolved from
+- Version: **0.10.0**.
+- Requires **Neroland Core 1.30.0+** (`nerolandcore_version` in `gradle.properties`, resolved from
   `mavenLocal()`); manifests floor at that version and cap below 2.0.0. NeroEconomy is an optional
   `compileOnly` dependency.
-- Targets **MC 1.20 through 26.3** (`mc_versions` in `gradle.properties`) on **NeoForge, MinecraftForge/Forge, and Fabric**:
-  54 cells (no NeoForge on 1.20/1.20.1, no Forge on 1.20.5; matrix in `.github/workflows/publish.yml`). The 26.x
+- Targets **MC 1.20 through 26.4** (`mc_versions` in `gradle.properties`) on **NeoForge, MinecraftForge/Forge, and Fabric**:
+  57 cells (no NeoForge on 1.20/1.20.1, no Forge on 1.20.5, which Forge has not released; matrix in `.github/workflows/publish.yml`). The 26.x
   cells are the primary targets.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
@@ -94,7 +94,7 @@
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
   (`:fabric:26.1.2 :fabric:26.2 :fabric:26.3 :neoforge:26.1.2 :neoforge:26.2 :neoforge:26.3 :forge:26.1.2 :forge:26.2 :forge:26.3`). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
-  live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=26.1.2,26.2,26.3`.
+  live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.20,…,26.4`.
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 - **Shared build conventions.** The scripts apply the `za.co.neroland.*` convention plugins from
   [neroland-gradle](https://github.com/Neroland/neroland-gradle) (`settings`, `controller`, `neoforge`, `forge`,
