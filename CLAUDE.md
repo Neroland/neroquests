@@ -17,7 +17,7 @@
   with its own page under `wiki/`.
 - Mod id: **`neroquests`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroquests`. Author: **Neroland**.
-- Version: **0.10.1**.
+- Version: **0.10.2**.
 - Requires **Neroland Core 1.30.0+** (`nerolandcore_version` in `gradle.properties`, resolved from
   `mavenLocal()`); manifests floor at that version and cap below 2.0.0. NeroEconomy is an optional
   `compileOnly` dependency.

@@ -62,6 +62,7 @@ import za.co.neroland.neroquests.quest.engine.QuestEngine;
 import za.co.neroland.neroquests.quest.objective.ManualObjective;
 import za.co.neroland.neroquests.quest.objective.QuestCompleteObjective;
 import za.co.neroland.neroquests.telemetry.NeroQuestsTelemetry;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The {@code /neroquests} admin command tree — the operator's view of, and lever on, the quest
@@ -249,8 +250,8 @@ public final class QuestCommands {
                         .executes(ctx -> runSafely(ctx.getSource(), "contracts",
                                 () -> listContracts(ctx.getSource())))
                         .then(Commands.literal("submit")
-                                .then(Commands.argument("contract", StringArgumentType.greedyString())
-                                        .suggests((ctx, builder) -> {
+                                .then(Commands.argument("contract", CommandArguments.greedyString())
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null && DailyContracts.available()) {
                                                 for (DailyContract contract : DailyContracts.drawn(server)) {
@@ -258,7 +259,7 @@ public final class QuestCommands {
                                                 }
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .executes(ctx -> runSafely(ctx.getSource(), "contracts submit",
                                                 () -> submitContract(ctx))))))
                 .then(Commands.literal("grant")
@@ -304,7 +305,7 @@ public final class QuestCommands {
                         .requires(QuestCommands::mayTickManual)
                         .then(Commands.literal("complete")
                                 .then(Commands.argument("quest", IdentifierArgument.id())
-                                        .suggests((ctx, builder) -> {
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null) {
                                                 for (Quest quest : QuestDefinitions.questsForServer(server).values()) {
@@ -314,7 +315,7 @@ public final class QuestCommands {
                                                 }
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .then(playerArgument()
                                                 .executes(ctx -> runSafely(ctx.getSource(), "manual complete",
                                                         () -> manualComplete(ctx)))))))
@@ -354,7 +355,7 @@ public final class QuestCommands {
                                 .executes(ctx -> runSafely(ctx.getSource(), "custom export",
                                         () -> customExport(ctx.getSource(), null)))
                                 .then(Commands.argument("chapter", IdentifierArgument.id())
-                                        .suggests((ctx, builder) -> {
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null) {
                                                 for (CustomChapter chapter : CustomQuestState.get(server).chapters()
@@ -363,19 +364,19 @@ public final class QuestCommands {
                                                 }
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .executes(ctx -> runSafely(ctx.getSource(), "custom export",
                                                 () -> customExport(ctx.getSource(),
                                                         IdentifierArgument.getId(ctx, "chapter"))))))
                         .then(Commands.literal("import")
                                 .requires(QuestCommands::trustedOwner)
-                                .then(Commands.argument("folder", StringArgumentType.greedyString())
+                                .then(Commands.argument("folder", CommandArguments.greedyString())
                                         .executes(ctx -> runSafely(ctx.getSource(), "custom import",
                                                 () -> customImport(ctx)))))
                         .then(Commands.literal("delete")
                                 .requires(QuestCommands::trustedAdmin)
                                 .then(Commands.argument("id", IdentifierArgument.id())
-                                        .suggests((ctx, builder) -> {
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
                                             if (server != null) {
                                                 CustomQuestState state = CustomQuestState.get(server);
@@ -383,7 +384,7 @@ public final class QuestCommands {
                                                 state.quests().keySet().forEach(id -> builder.suggest(id.toString()));
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .executes(ctx -> runSafely(ctx.getSource(), "custom delete",
                                                 () -> customDelete(ctx, false)))
                                         .then(Commands.literal("confirm")
@@ -396,8 +397,8 @@ public final class QuestCommands {
      * currently online.
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> playerArgument() {
-        return Commands.argument("player", StringArgumentType.string())
-                .suggests((ctx, builder) -> {
+        return Commands.argument("player", CommandArguments.string())
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -409,7 +410,7 @@ public final class QuestCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     /**
@@ -418,8 +419,8 @@ public final class QuestCommands {
      * a quest is always the last argument of its subcommand.
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> questArgument() {
-        return Commands.argument("quest", StringArgumentType.greedyString())
-                .suggests((ctx, builder) -> {
+        return Commands.argument("quest", CommandArguments.greedyString())
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -431,7 +432,7 @@ public final class QuestCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     // --- grant --------------------------------------------------------------
