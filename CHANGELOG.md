@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
+
 ## [0.10.1] - 2026-12-10
 
 ### Fixed
