@@ -17,8 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.29.0 (now the minimum), the optional NeroEconomy API 0.11.0, JEI 29.54.0.123 (26.1.2)
-  and 31.25.0.136 (26.3), neroland-gradle convention plugins 0.2.1.
+- Dependencies: Neroland Core 1.30.1 (now the minimum), the optional NeroEconomy API 0.11.0, JEI 29.54.0.123 (26.1.2)
+  and 31.25.0.136 (26.3), neroland-gradle convention plugins 0.3.0.
 
 ## [0.9.0] - 2026-12-05
 
