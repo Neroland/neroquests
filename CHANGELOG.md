@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-11
+
+### Fixed
+
+- Fabric 26.4: the game crashed while creating or loading a world, because the `/neroquests` admin commands used
+  checks that Minecraft 26.4 no longer accepts. Those commands keep a plain permission level on the command itself
+  and now check the rest (that the command comes from a player or the server console, never a command block or a
+  function, and who may tick manual objectives) when they run, with the same rules as before. A source that may not
+  run one gets "unknown command", as before; `/neroquests manual` is now listed for everyone and refuses anyone
+  who may not tick manual objectives with its usual message.
+
+### Changed
+
+- Dependencies: Neroland Core 1.33.0, NeroEconomy 0.12.1, NeoForge 26.4.0.19-beta and Forge 26.4-67.0.4 for
+  Minecraft 26.4.
+
 ## [0.10.2] - 2026-12-10
 
 ### Fixed
