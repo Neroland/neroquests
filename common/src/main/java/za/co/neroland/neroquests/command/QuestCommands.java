@@ -19,6 +19,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.ChatFormatting;
@@ -194,6 +195,48 @@ public final class QuestCommands {
         *///?}
     }
 
+    /** The command requirement for permission level 3, the pure permission part of {@link #trustedAdmin}. */
+    private static java.util.function.Predicate<CommandSourceStack> admins() {
+        //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN));
+        *///?} else {
+        return Commands.hasPermission(Commands.LEVEL_ADMINS);
+        //?}
+        //?} else {
+        /*return source -> source.hasPermission(Commands.LEVEL_ADMINS);
+        *///?}
+    }
+
+    /** The command requirement for permission level 4, the pure permission part of {@link #trustedOwner}. */
+    private static java.util.function.Predicate<CommandSourceStack> owners() {
+        //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER));
+        *///?} else {
+        return Commands.hasPermission(Commands.LEVEL_OWNERS);
+        //?}
+        //?} else {
+        /*return source -> source.hasPermission(Commands.LEVEL_OWNERS);
+        *///?}
+    }
+
+    /**
+     * Runs {@code command} only when {@code allowed} holds for the source at execution time. Minecraft 26.4 accepts
+     * nothing but a plain permission check in {@code requires(...)}, so the source-kind half of {@link #trustedAdmin}
+     * and {@link #trustedOwner} (a player or the console, never a command block or function) is re-derived here on
+     * every run. A refused source sees the same "unknown command" it saw when the node was hidden.
+     */
+    private static Command<CommandSourceStack> guard(java.util.function.Predicate<CommandSourceStack> allowed,
+            Command<CommandSourceStack> command) {
+        return ctx -> {
+            if (!allowed.test(ctx.getSource())) {
+                throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand().create();
+            }
+            return command.run(ctx);
+        };
+    }
+
     /** Manual completions per invoker: 10 a minute (§13). */
     private static final RateLimiter MANUAL_LIMIT = EditGate.manualLimiter();
 
@@ -263,27 +306,27 @@ public final class QuestCommands {
                                         .executes(ctx -> runSafely(ctx.getSource(), "contracts submit",
                                                 () -> submitContract(ctx))))))
                 .then(Commands.literal("grant")
-                        .requires(QuestCommands::trustedAdmin)
+                        .requires(admins())
                         .then(playerArgument()
                                 .then(questArgument()
-                                        .executes(ctx -> runSafely(ctx.getSource(), "grant",
-                                                () -> grant(ctx))))))
+                                        .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "grant",
+                                                () -> grant(ctx)))))))
                 .then(Commands.literal("revoke")
-                        .requires(QuestCommands::trustedAdmin)
+                        .requires(admins())
                         .then(playerArgument()
                                 .then(questArgument()
-                                        .executes(ctx -> runSafely(ctx.getSource(), "revoke",
-                                                () -> revokeQuest(ctx))))))
+                                        .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "revoke",
+                                                () -> revokeQuest(ctx)))))))
                 // `reset <player> <quest>` is deliberately the same implementation as `revoke`:
                 // one behaviour, two names, so neither spelling surprises an operator.
                 .then(Commands.literal("reset")
-                        .requires(QuestCommands::trustedAdmin)
+                        .requires(admins())
                         .then(playerArgument()
-                                .executes(ctx -> runSafely(ctx.getSource(), "reset",
-                                        () -> resetPlayer(ctx)))
+                                .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "reset",
+                                        () -> resetPlayer(ctx))))
                                 .then(questArgument()
-                                        .executes(ctx -> runSafely(ctx.getSource(), "reset quest",
-                                                () -> revokeQuest(ctx))))))
+                                        .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "reset quest",
+                                                () -> revokeQuest(ctx)))))))
                 .then(Commands.literal("list")
                         .requires(gamemasters())
                         .executes(ctx -> runSafely(ctx.getSource(), "list",
@@ -296,13 +339,13 @@ public final class QuestCommands {
                         .executes(ctx -> runSafely(ctx.getSource(), "reload-check",
                                 () -> reloadCheck(ctx.getSource()))))
                 .then(Commands.literal("export")
-                        .requires(QuestCommands::trustedAdmin)
+                        .requires(admins())
                         .then(playerArgument()
-                                .executes(ctx -> runSafely(ctx.getSource(), "export",
-                                        () -> export(ctx)))))
-                // C5: tick a quest's manual objectives for an online player.
+                                .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "export",
+                                        () -> export(ctx))))))
+                // C5: tick a quest's manual objectives for an online player. No requirement on the node: an
+                // allow-listed author need not be an operator, so manualComplete re-derives mayTickManual each run.
                 .then(Commands.literal("manual")
-                        .requires(QuestCommands::mayTickManual)
                         .then(Commands.literal("complete")
                                 .then(Commands.argument("quest", IdentifierArgument.id())
                                         .suggests(CommandArguments.suggest((ctx, builder) -> {
@@ -322,38 +365,38 @@ public final class QuestCommands {
                 // D2/F1: the editor allow-list and lock.
                 .then(Commands.literal("editor")
                         .then(Commands.literal("allow")
-                                .requires(QuestCommands::trustedAdmin)
+                                .requires(admins())
                                 .then(playerArgument()
-                                        .executes(ctx -> runSafely(ctx.getSource(), "editor allow",
-                                                () -> editorAllow(ctx, true)))))
+                                        .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "editor allow",
+                                                () -> editorAllow(ctx, true))))))
                         .then(Commands.literal("deny")
-                                .requires(QuestCommands::trustedAdmin)
+                                .requires(admins())
                                 .then(playerArgument()
-                                        .executes(ctx -> runSafely(ctx.getSource(), "editor deny",
-                                                () -> editorAllow(ctx, false)))))
+                                        .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "editor deny",
+                                                () -> editorAllow(ctx, false))))))
                         .then(Commands.literal("check")
-                                .requires(QuestCommands::trustedAdmin)
+                                .requires(admins())
                                 .then(playerArgument()
-                                        .executes(ctx -> runSafely(ctx.getSource(), "editor check",
-                                                () -> editorCheck(ctx)))))
+                                        .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "editor check",
+                                                () -> editorCheck(ctx))))))
                         .then(Commands.literal("list")
-                                .requires(QuestCommands::trustedAdmin)
-                                .executes(ctx -> runSafely(ctx.getSource(), "editor list",
-                                        () -> editorList(ctx.getSource()))))
+                                .requires(admins())
+                                .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "editor list",
+                                        () -> editorList(ctx.getSource())))))
                         .then(Commands.literal("lock")
-                                .requires(QuestCommands::trustedOwner)
-                                .executes(ctx -> runSafely(ctx.getSource(), "editor lock",
-                                        () -> editorLock(ctx.getSource(), true))))
+                                .requires(owners())
+                                .executes(guard(QuestCommands::trustedOwner, ctx -> runSafely(ctx.getSource(), "editor lock",
+                                        () -> editorLock(ctx.getSource(), true)))))
                         .then(Commands.literal("unlock")
-                                .requires(QuestCommands::trustedOwner)
-                                .executes(ctx -> runSafely(ctx.getSource(), "editor unlock",
-                                        () -> editorLock(ctx.getSource(), false)))))
+                                .requires(owners())
+                                .executes(guard(QuestCommands::trustedOwner, ctx -> runSafely(ctx.getSource(), "editor unlock",
+                                        () -> editorLock(ctx.getSource(), false))))))
                 // F2: custom quests in and out of datapacks, and deletion with confirmation.
                 .then(Commands.literal("custom")
                         .then(Commands.literal("export")
-                                .requires(QuestCommands::trustedAdmin)
-                                .executes(ctx -> runSafely(ctx.getSource(), "custom export",
-                                        () -> customExport(ctx.getSource(), null)))
+                                .requires(admins())
+                                .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "custom export",
+                                        () -> customExport(ctx.getSource(), null))))
                                 .then(Commands.argument("chapter", IdentifierArgument.id())
                                         .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
@@ -365,16 +408,16 @@ public final class QuestCommands {
                                             }
                                             return builder.buildFuture();
                                         }))
-                                        .executes(ctx -> runSafely(ctx.getSource(), "custom export",
+                                        .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "custom export",
                                                 () -> customExport(ctx.getSource(),
-                                                        IdentifierArgument.getId(ctx, "chapter"))))))
+                                                        IdentifierArgument.getId(ctx, "chapter")))))))
                         .then(Commands.literal("import")
-                                .requires(QuestCommands::trustedOwner)
+                                .requires(owners())
                                 .then(Commands.argument("folder", CommandArguments.greedyString())
-                                        .executes(ctx -> runSafely(ctx.getSource(), "custom import",
-                                                () -> customImport(ctx)))))
+                                        .executes(guard(QuestCommands::trustedOwner, ctx -> runSafely(ctx.getSource(), "custom import",
+                                                () -> customImport(ctx))))))
                         .then(Commands.literal("delete")
-                                .requires(QuestCommands::trustedAdmin)
+                                .requires(admins())
                                 .then(Commands.argument("id", IdentifierArgument.id())
                                         .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             MinecraftServer server = ctx.getSource().getServer();
@@ -385,11 +428,11 @@ public final class QuestCommands {
                                             }
                                             return builder.buildFuture();
                                         }))
-                                        .executes(ctx -> runSafely(ctx.getSource(), "custom delete",
-                                                () -> customDelete(ctx, false)))
+                                        .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "custom delete",
+                                                () -> customDelete(ctx, false))))
                                         .then(Commands.literal("confirm")
-                                                .executes(ctx -> runSafely(ctx.getSource(), "custom delete",
-                                                        () -> customDelete(ctx, true))))))));
+                                                .executes(guard(QuestCommands::trustedAdmin, ctx -> runSafely(ctx.getSource(), "custom delete",
+                                                        () -> customDelete(ctx, true)))))))));
     }
 
     /**
