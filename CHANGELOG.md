@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.4] - 2026-12-14
+
+### Changed
+
+- Build: Gradle 9.9.4 and the Neroland convention plugins 0.5.0 (Stonecutter 0.10.1, Fabric Loom 1.20.2,
+  ForgeGradle 7.0.42).
+- Dependencies: NeoForge 26.4.0.31-beta, Forge 26.2-65.1.8, Neroland Core 1.35.1, NeroEconomy 0.13.1, Fabric API
+  0.155.5+26.1.2, Fabric API 0.161.2+26.2, Fabric API 0.169.4+26.3, Fabric API 0.169.4+26.4, Sentry 8.68.0.
+- CI: every GitHub Action now follows its latest major tag, so fixes and minor updates arrive without a change here.
+- Tooling: markdownlint 0.42.2 for the local Gradle helper server.
+
 ## [0.10.3] - 2026-12-11
 
 ### Fixed
