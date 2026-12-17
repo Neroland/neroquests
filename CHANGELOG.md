@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.6] - 2026-12-17
+
+### Added
+
+- Gallery images in `art/gallery/`, taken by the new `captureGallery` Gradle task (a Fabric 26.4 client game test that
+  builds the gallery scene and saves 1920x1080 screenshots; see `art/gallery/README.md`).
+
+### Changed
+
+- Builds against Neroland Core 1.35.2, NeroEconomy 0.13.2. Neroland Core 1.35.2 or newer is now required.
+
 ## [0.10.5] - 2026-12-17
 
 ### Fixed
