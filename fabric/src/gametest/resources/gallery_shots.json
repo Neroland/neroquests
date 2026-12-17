@@ -66,7 +66,8 @@
         ],
         [
           "view.fit",
-          true
+          true,
+          0.65
         ]
       ]
     },
@@ -151,10 +152,14 @@
         "neroquests grant {player} neroquests:industrial/machine_shop",
         "neroquests grant {player} neroquests:industrial/power_up",
         "neroquests grant {player} neroquests:industrial/age_of_industry",
-        "neroland gate open nerolandcore:industrial_power",
-        "neroland gate open nerolandcore:reached_orbit",
+        "neroland gate open industrial_power",
+        "neroland gate open reached_orbit",
         "wait 40",
         "neroquests grant {player} neroquests:space_race/eyes_on_the_sky",
+        "neroquests grant {player} neroquests:space_race/launch_materials",
+        "neroquests grant {player} neroquests:space_race/reach_for_orbit",
+        "neroland gate open first_colony",
+        "wait 40",
         "give @s minecraft:iron_block 3",
         "wait 60",
         "item replace entity @s weapon.mainhand with neroquests:quest_book"
@@ -207,7 +212,7 @@
         ],
         [
           "selectQuest",
-          "neroquests:space_race/launch_materials"
+          "neroquests:space_race/green_horizon"
         ],
         [
           "rebuild"
