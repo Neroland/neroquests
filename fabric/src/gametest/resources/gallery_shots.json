@@ -1,0 +1,312 @@
+{
+  "prefix": "neroquests",
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
+  "setup": [
+    "fill -10 199 -4 10 199 9 minecraft:polished_deepslate",
+    "fill -2 199 2 2 199 6 minecraft:deepslate_tiles",
+    "fill -10 200 9 10 204 9 minecraft:bookshelf",
+    "fill -10 200 -4 -10 204 8 minecraft:bookshelf",
+    "fill 10 200 -4 10 204 8 minecraft:bookshelf",
+    "fill -10 205 9 10 205 9 minecraft:polished_deepslate",
+    "fill -6 200 8 -6 204 8 minecraft:polished_deepslate",
+    "fill 6 200 8 6 204 8 minecraft:polished_deepslate",
+    "setblock -6 202 8 minecraft:sea_lantern",
+    "setblock 6 202 8 minecraft:sea_lantern",
+    "fill -2 200 4 2 200 4 minecraft:dark_oak_slab[type=top]",
+    "setblock -2 201 4 minecraft:lantern",
+    "setblock 2 201 4 minecraft:lantern",
+    "setblock -1 201 4 minecraft:candle[candles=3,lit=true]",
+    "setblock 1 201 4 minecraft:candle[candles=2,lit=true]",
+    "summon minecraft:item_display 0.5 201.55 4.5 {item:{id:\"neroquests:quest_book\",count:1},billboard:\"center\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.2f,1.2f,1.2f]}}",
+    "wait 10",
+    "item replace entity @s weapon.mainhand with neroquests:quest_book",
+    "neroquests grant {player} neroquests:groundwork/what_this_book_is",
+    "neroquests grant {player} neroquests:groundwork/first_tools",
+    "neroquests grant {player} neroquests:groundwork/coal_and_torches",
+    "neroquests grant {player} neroquests:groundwork/first_shelter",
+    "neroquests grant {player} neroquests:groundwork/iron_age",
+    "give @s minecraft:iron_block 1",
+    "give @s minecraft:diamond 2",
+    "wait 60"
+  ],
+  "shots": [
+    {
+      "slug": "quest_book_groundwork",
+      "commands": [
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "selectChapter",
+          "neroquests:groundwork"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ],
+        [
+          "view.fit",
+          true
+        ]
+      ]
+    },
+    {
+      "slug": "quest_details_in_progress",
+      "commands": [
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "selectChapter",
+          "neroquests:groundwork"
+        ],
+        [
+          "selectQuest",
+          "neroquests:groundwork/diamond_standard"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ]
+      ]
+    },
+    {
+      "slug": "industrial_age_chapter",
+      "commands": [
+        "neroquests grant {player} neroquests:groundwork/ironclad",
+        "neroquests grant {player} neroquests:groundwork/diamond_standard",
+        "neroquests grant {player} neroquests:groundwork/pest_control",
+        "neroquests grant {player} neroquests:groundwork/redstone_awakening",
+        "neroquests grant {player} neroquests:groundwork/moving_parts",
+        "neroquests grant {player} neroquests:groundwork/breaking_ground",
+        "neroquests grant {player} neroquests:industrial/forge_ahead",
+        "neroquests grant {player} neroquests:industrial/bulk_smelting",
+        "give @s minecraft:redstone_block 1",
+        "wait 60",
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "selectChapter",
+          "neroquests:industrial"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ],
+        [
+          "view.fit",
+          true
+        ]
+      ]
+    },
+    {
+      "slug": "space_race_chapter",
+      "commands": [
+        "neroquests grant {player} neroquests:industrial/pressed_and_powdered",
+        "neroquests grant {player} neroquests:industrial/machine_shop",
+        "neroquests grant {player} neroquests:industrial/power_up",
+        "neroquests grant {player} neroquests:industrial/age_of_industry",
+        "neroland gate open nerolandcore:industrial_power",
+        "neroland gate open nerolandcore:reached_orbit",
+        "wait 40",
+        "neroquests grant {player} neroquests:space_race/eyes_on_the_sky",
+        "give @s minecraft:iron_block 3",
+        "wait 60",
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "selectChapter",
+          "neroquests:space_race"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ],
+        [
+          "view.fit",
+          true
+        ]
+      ]
+    },
+    {
+      "slug": "space_race_quest_details",
+      "commands": [
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "selectChapter",
+          "neroquests:space_race"
+        ],
+        [
+          "selectQuest",
+          "neroquests:space_race/launch_materials"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ]
+      ]
+    },
+    {
+      "slug": "editor_mode",
+      "commands": [
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "toggleEditMode"
+        ],
+        [
+          "selectChapter",
+          "neroquests:industrial"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ],
+        [
+          "view.fit",
+          true
+        ]
+      ]
+    },
+    {
+      "slug": "editor_quest_wizard",
+      "commands": [
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "toggleEditMode"
+        ],
+        [
+          "editor.openPrompt",
+          "ADD_CHAPTER",
+          "Frontier Log"
+        ],
+        [
+          "editor.submitPrompt"
+        ],
+        [
+          "wait",
+          40
+        ],
+        [
+          "editor.startWizard"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ]
+      ]
+    },
+    {
+      "slug": "quest_book_study",
+      "commands": [
+        "item replace entity @s weapon.mainhand with minecraft:air"
+      ],
+      "camera": [
+        2.5,
+        200.6,
+        1.2
+      ],
+      "yaw": 31.0,
+      "pitch": 10.5
+    }
+  ]
+}
