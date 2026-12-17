@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.5] - 2026-12-17
+
+### Fixed
+
+- Forge 1.21 and newer: crafting (`craft_item`) quest objectives did not count. Forge reads mixin configs only from the jar manifest, which did not name them, so these mixins never ran there. The jar now lists them (Neroland convention plugins 0.6.0).
+
+### Changed
+
+- Dependencies: Neroland Core 1.35.2, NeroEconomy 0.13.2.
+
 ## [0.10.4] - 2026-12-14
 
 ### Changed
