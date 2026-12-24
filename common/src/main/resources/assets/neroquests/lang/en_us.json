@@ -564,5 +564,19 @@
   "gui.neroquests.quest_book.close": "Close (Esc)",
   "gui.neroquests.quest_book.prerequisites": "Requires",
   "gui.neroquests.quest_book.more_objectives": "+%s more",
-  "gui.neroquests.quest_book.click_details": "Click for details"
+  "gui.neroquests.quest_book.click_details": "Click for details",
+  "demo.neroquests.name": "NeroQuests",
+  "demo.neroquests.guide.1": "The quest book and its first chapter",
+  "demo.neroquests.guide.2": "Press G to open the quest book",
+  "demo.neroquests.guide.3": "The benches have what the first quests need",
+  "demo.neroquests.book.title": "Quest Book",
+  "demo.neroquests.book.try": "Take one from the barrel and use it, or press G",
+  "demo.neroquests.chart.title": "Groundwork, the first chapter",
+  "demo.neroquests.chart.try": "Each line joins a quest to the one it needs",
+  "demo.neroquests.first.title": "What This Book Is",
+  "demo.neroquests.first.try": "Take a crafting table to finish this quest",
+  "demo.neroquests.tools.title": "First Tools",
+  "demo.neroquests.tools.try": "Hold 16 logs, craft a table and stone pickaxe",
+  "demo.neroquests.light.title": "Light the Dark",
+  "demo.neroquests.light.try": "After First Tools, craft 16 torches here"
 }
