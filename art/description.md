@@ -1,67 +1,58 @@
-[![NeroLink App](https://img.shields.io/badge/NeroLink_App-Available_Now-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
-
-> 📱 **The NeroLink App — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Get the app at nerolandmc.net →](https://nerolandmc.net/nerolink/)**
->
-> 🌌 **Explore the Neroland ecosystem.** See how NeroQuests fits together with the rest of the Nero mods — every mod, wiki and changelog in one place. **[View the ecosystem at nerolandmc.net →](https://nerolandmc.net/ecosystem/)** · [NeroQuests on the website](https://nerolandmc.net/mods/neroquests/)
-
----
-
 # NeroQuests
 
-**One guided path through the whole ecosystem — story missions, daily contracts, faction quests and space-race milestones that turn a pile of mods into a designed journey.**
+**Press G and always know what to do next. NeroQuests is a Minecraft quest book mod with a story that runs from your first crafting table to deep space, and an editor that lets you make your own quests without leaving the game.**
 
-NeroQuests is the **progression & questing** layer of the Neroland ecosystem — the connective tissue that makes Neroland an ecosystem rather than a bundle. A data-driven quest engine reads datapack JSON and tracks progress per player, walking a player through the Earth → industrialise → space → colonies arc that spans every mod in the family. It is the thread that tells a new player what to do first and how the mods relate.
+![The Industrial Age chapter in the quest book, with quests linked as a tree](https://raw.githubusercontent.com/Neroland/neroquests/main/art/gallery/neroquests_gallery_03_industrial_age_chapter.png)
 
-Built on **Neroland Core**: NeroQuests is the **primary writer** to Core's **progression-gate API** (other mods read gate flags to unlock recipes, dimensions and features in step), pays rewards through Core's currency/reputation API, references cross-mod content through Core's `c:` tags, and routes quest progress through Core's shared data-erasure hook. *(Planned — in design; not yet released.)*
+It is a clear, clickable map of goals with rewards along the way. The first chapters use plain Minecraft, so you can start in any world. Add another Neroland mod and its own chapter appears in the book by itself.
 
----
+## Why you'll want it
 
-## What you build a journey from
+- 📖 **A story to follow.** 28 quests in three chapters: Groundwork, Industrial Age and The Space Race.
+- ✏️ **Make your own quests in minutes.** Pick a name, a goal and a reward in a three-step guide, then drag quests around and link them. No files to edit.
+- 🧩 **The book grows with your mods.** More than a dozen Neroland mods bring their own chapter, from trading to colony building.
+- 🎁 **Rewards you never lose.** Inventory full, or offline when the quest finished? Your items are kept until you can take them.
+- 🔔 **A nudge at the right moment.** A small card slides in when a new quest unlocks, so you do not have to keep checking.
+- 🎯 **Many kinds of goals.** Collect, craft, defeat, explore a structure or reach another dimension, and watch the counters move.
 
-1. **Quest book.** A client screen — opened by item and/or keybind — renders the full quest tree as navigable chapters with a dependency graph. Each node shows locked / available / in-progress / completed state, icon, title and a tooltip of objectives and rewards. Layout is authored in datapack JSON; the book is purely a view over server-authoritative progress and never grants completion itself.
-2. **Story missions.** The narrative backbone: curated, dependency-chained quests that walk you through the Earth → industrialise → space → colonies arc, each completion typically writing one or more Core progression-gate flags so the rest of the ecosystem unlocks in step.
-3. **Daily contracts.** Repeatable, time-refreshed objectives (collect, craft, kill, deliver) picked by a server-side scheduler from datapack-defined pools — a steady reason to log in and a reliable **NeroEconomy** income stream.
-4. **Faction quests.** Quests scoped to a **NeroFactions** faction and completed cooperatively, with progress tracked at the team level and completion paying faction reputation and treasury.
-5. **Exploration objectives.** Reach dimensions, structures, biomes or coordinates and interact with lore points — the natural home for **NeroRuins** content, often unlocking lore entries and deeper ruin tiers.
-6. **Boss progression.** A gated ladder of **NeroCreatures** encounters where defeating a boss completes a quest and writes a progression-gate flag (e.g. `boss.tier2.cleared`) that later quests and other mods react to.
-7. **Space-race milestones.** Launch readiness, first orbit, first landing, first colony — built on **Nerospace** events and deliberately shared-visible, so a server can celebrate firsts. Each milestone sets a high-level gate flag consumed across the ecosystem.
-8. **Server events.** Time-boxed, server-wide quests started by **NeroEvents** with shared objectives, broadcasts and optional leaderboards visible to every online player.
+![The in-game editor guiding you through making a new quest](https://raw.githubusercontent.com/Neroland/neroquests/main/art/gallery/neroquests_gallery_07_editor_quest_wizard.png)
 
-## Designed to tie it all together
+## Your first hour
 
-- 🧵 **Data-driven first** — quests, chapters, objectives, triggers and rewards are datapack JSON, so pack authors and the official modpack edit content without recompiling; `/reload` re-reads everything.
-- 🔓 **Drives Core's progression-gate** — completing quests is the canonical way content unlocks across mods; the gate stays the single source of truth, and gate-writing quests can be toggled off so admins can run NeroQuests as pure content.
-- 💰 **Economy rewards** — quests, contracts, factions and milestones pay out **NeroEconomy** currency and Core reputation, with magnitudes config- and datapack-tunable.
-- 🧩 **Graceful degradation** — cross-mod objectives skip or auto-complete per config when a referenced mod is absent, so a missing sibling never soft-locks the tree.
-- 📦 **Modpack spine** — the official modpack ships a curated quest tree as its onboarding and progression spine, so a new player always knows the next step.
+1. Press **G** to open the book. If you like a real one on your shelf, craft it from a book and paper.
+2. Make a crafting table and carry it to finish "What This Book Is", your first quest.
+3. Follow Groundwork through tools, shelter, iron, redstone and diamonds, collecting experience and items on the way.
+4. Carry on into the Industrial Age chapter for bulk smelting and automation.
+5. Switch to Creative and open the editor in the book to build a quest for your friends.
 
-## Privacy (POPIA / GDPR)
+## Even better together
 
-NeroQuests stores per-player quest progress — and keeps it minimal. It holds **only quest IDs, objective counters, completion timestamps, which quests have already paid out, and rewards still waiting to be handed over**, keyed by the player's existing game **UUID** (never names, IPs, chat or any personal information beyond what Minecraft already keeps). Progress prunes on a **configurable retention** window for inactive players, can be exported on request, and clears on player-data deletion, all routed through Core's shared data-erasure hook — so a single erase request clears your NeroQuests data alongside every other Neroland mod. Quest progress never leaves the server, except to your own paired companion app when the server runs NeroLink.
+All optional. Groundwork and the Industrial Age story need nothing extra. The Space Race wakes up when a space mod such as Nerospace is installed.
 
-> **Telemetry notice:** NeroQuests sends anonymous error reports (stack trace + mod/game versions only — never IPs, usernames, UUIDs, quest progress or world data) to the developers via Sentry (EU servers) so crashes can be fixed. On by default — opt out any time by setting `telemetryEnabled = false` in `config/neroquests.properties`. Full details: [PRIVACY.md](https://github.com/Neroland/neroquests/blob/main/PRIVACY.md).
+- [Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace): the Starfarer's Log chapter, and rockets for The Space Race.
+- [NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy): three delivery contracts every day, quests that pay credits, and the Trader's Ledger chapter.
+- [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies): 22 quests in the Colony Chronicle.
+- [NeroFactions](https://www.curseforge.com/minecraft/mc-mods/nerofactions): 47 quests in Standing Among the Stars.
+- [NeroTech](https://www.curseforge.com/minecraft/mc-mods/nerotech): 31 quests in the Industrial Record.
 
-## Why it fits the ecosystem
+## Good to know
 
-- 🧩 **Built on Neroland Core** — one progression arc, one currency/reputation API, one config framework, shared `c:` tags. NeroQuests ships in its own creative tab.
-- 🔌 **Interoperates, never hard-depends** — **NeroFactions**, **NeroEconomy**, **NeroEvents**, **NeroRuins**, **NeroCreatures** and **Nerospace** are all optional soft synergies, discovered through Core APIs and tags. External mods (Create, AE2, Mekanism, Ad Astra, Energized Power) are referenced only via Core's common compat tags, so quests still load when a mod is absent and its tag is simply empty.
-- 🧵 **The connective tissue** — as the primary writer of Core's gate flags, NeroQuests authors the intended unlock sequence for the whole family; individual mods depend on Core's gate, not on NeroQuests, but their play order lives here as content.
-- 🧱 **Cross-loader** — NeoForge, Forge and Fabric on Minecraft **26.1.2**, **26.2** and **26.3**.
-
-## Requirements & compatibility
-
-- **Requires [Neroland Core](https://nerolandmc.net/mods/neroland-core/)** — install it alongside NeroQuests (it loads first).
-- Optional soft synergies enrich the tree: **NeroFactions**, **NeroEconomy**, **NeroEvents**, **NeroRuins**, **NeroCreatures** and **Nerospace**. Each is discovered through Core and degrades gracefully when absent.
-- Conventional `c:` tags let quest objectives reference Create, AE2, Mekanism, Ad Astra and Energized Power content as the 26.x ecosystem fills in — no hard dependency on any of them.
-- **Modpacks are allowed and encouraged** — any platform, no need to ask. Use the official files and credit *NeroQuests by Neroland* with links to the [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/neroquests) and the [GitHub repository](https://github.com/Neroland/neroquests). Full terms: [LICENSE](https://github.com/Neroland/neroquests/blob/main/LICENSE).
+- **Minecraft versions:** 1.20 to 26.4.1. NeoForge from 1.20.2, Forge on every version except 1.20.5, and Fabric on all of them.
+- **Required:** [Neroland Core](https://www.curseforge.com/minecraft/mc-mods/neroland-core). On Fabric you also need [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
+- **Servers:** install it on the server and on every client. Each player has their own progress, and the final Space Race quest is shared by the whole server.
+- **Who can edit:** players in Creative, operators and anyone on the allow-list. Close the editor with `/neroquests editor lock`.
+- **Pack makers:** ship your own chapters as a data pack, or build them in game and save them with `/neroquests custom export`.
+- **Modpacks:** yes, on any platform, no need to ask. Use the official files and credit *NeroQuests by Neroland* with links to this page and the [GitHub repository](https://github.com/Neroland/neroquests).
 
 ## Links
 
-- 📖 **[Wiki](https://github.com/Neroland/neroquests/wiki)** — every chapter, objective and system documented.
-- 💬 **[Discord](https://discord.gg/ArPXvYUzJG)** — chat, help, and sneak peeks.
-- 🐞 **[Issues](https://github.com/Neroland/neroquests/issues)** — bug reports and feature requests.
-- 🗒️ **[Changelog](https://github.com/Neroland/neroquests/blob/main/CHANGELOG.md)**
-- 🔥 **[Also on CurseForge](https://www.curseforge.com/minecraft/mc-mods/neroquests)**
+- [Mod page](https://nerolandmc.net/mods/neroquests/)
+- [Wiki](https://github.com/Neroland/neroquests/wiki)
+- [Discord](https://discord.gg/ArPXvYUzJG) for help, chat and sneak peeks
+- [Issues](https://github.com/Neroland/neroquests/issues) and [changelog](https://github.com/Neroland/neroquests/blob/main/CHANGELOG.md)
+- [NeroLink companion app](https://nerolandmc.net/nerolink/): follow your quests and claim kept rewards from your phone.
+
+**Privacy:** if NeroQuests itself causes an error, it sends an anonymous crash report to servers in the EU. It holds the error, the mod, loader, game, Java and system versions, three NeroQuests settings, and your list of installed mods, never your name, player ID or world data. Reports are on by default. Turn them off with `telemetryEnabled=false` in `config/neroquests.properties`, then restart. Quest progress and kept rewards are stored in the world save under your player ID, never your name. Erase them with `/neroland data eraseme`. Full details: [PRIVACY.md](https://github.com/Neroland/neroquests/blob/main/PRIVACY.md).
 
 ---
 
