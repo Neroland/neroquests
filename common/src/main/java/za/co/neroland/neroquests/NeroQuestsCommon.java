@@ -76,6 +76,9 @@ public final class NeroQuestsCommon {
         // C3: anonymous neroquests:quest_completed / chapter_completed crossings for sibling mods, after
         // reward execution so a sibling hears of a completion only once its payout was attempted.
         CompletionSignals.init();
+        // The exhibit in Core's Nero Mods Demo world. It places blocks only when Core builds such a world.
+        //? if >=26.3
+        za.co.neroland.neroquests.demo.NeroQuestsDemoModule.register();
         // The NeroLink module registers NeroQuests' read/write/live surfaces with Neroland Core's
         // link registry. Last, because its completion listener should run behind reward execution —
         // a companion client is never told about a completion before its payout was attempted. Pure

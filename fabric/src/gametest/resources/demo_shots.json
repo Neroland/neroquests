@@ -1,0 +1,114 @@
+{
+  "modId": "neroquests",
+  "shots": [
+    {
+      "slug": "plot",
+      "camera": [
+        -3,
+        14,
+        20.5
+      ],
+      "target": [
+        15,
+        0,
+        13
+      ]
+    },
+    {
+      "slug": "entrance",
+      "camera": [
+        -9,
+        2.5,
+        13.5
+      ],
+      "target": [
+        14,
+        3,
+        13.5
+      ]
+    },
+    {
+      "slug": "study",
+      "camera": [
+        7.5,
+        2.6,
+        12.5
+      ],
+      "target": [
+        7.3,
+        2.4,
+        6
+      ]
+    },
+    {
+      "slug": "chart",
+      "camera": [
+        23.5,
+        3,
+        13
+      ],
+      "target": [
+        23.5,
+        3.4,
+        6
+      ]
+    },
+    {
+      "slug": "first_quest",
+      "camera": [
+        6.5,
+        2.6,
+        15
+      ],
+      "target": [
+        6.5,
+        2.2,
+        21
+      ]
+    },
+    {
+      "slug": "first_tools",
+      "camera": [
+        16.5,
+        2.6,
+        15
+      ],
+      "target": [
+        16.5,
+        2.2,
+        21
+      ]
+    },
+    {
+      "slug": "light_the_dark",
+      "camera": [
+        26.5,
+        2.6,
+        15
+      ],
+      "target": [
+        26.5,
+        2.2,
+        21
+      ]
+    },
+    {
+      "slug": "books_screen",
+      "camera": [
+        5.5,
+        1.5,
+        10.6
+      ],
+      "target": [
+        5.5,
+        1.4,
+        8.5
+      ],
+      "open": [
+        5.5,
+        1.5,
+        8.5
+      ]
+    }
+  ]
+}

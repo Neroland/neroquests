@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-24
+
+### Added
+
+- A NeroQuests exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: a study
+  with quest books to take, the Groundwork chapter as a wall chart, and three benches with the materials for its first
+  three quests, each with a short sign. You do the quests yourself: the exhibit completes nothing for you.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroQuests.
+
 ## [0.11.1] - 2026-12-24
 
 ### Fixed

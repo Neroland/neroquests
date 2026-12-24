@@ -1,6 +1,7 @@
 package za.co.neroland.neroquests.registry;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
@@ -43,10 +44,10 @@ public final class ModItems {
     }
 
     /**
-     * Every NeroQuests item, in display order, for {@link ModCreativeTab}. Called only when the tab is
-     * built, by which point the items exist on every loader.
+     * Every NeroQuests item, in display order, for {@link ModCreativeTab}. Unresolved, because on Forge an
+     * item can be missing when the tab is built (see {@link ModCreativeTab}).
      */
-    public static List<ItemLike> creativeContents() {
-        return List.of(QUEST_BOOK.get());
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.of(QUEST_BOOK::get);
     }
 }

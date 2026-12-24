@@ -17,8 +17,11 @@
   with its own page under `wiki/`.
 - Mod id: **`neroquests`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroquests`. Author: **Neroland**.
-- Version: **0.11.1**.
-- Requires **Neroland Core 1.37.1+** (`nerolandcore_version` in `gradle.properties`, resolved from
+- Version: **0.12.0**. 0.12.0 adds `demo/NeroQuestsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3`
+  only; vanilla blocks plus the quest book). Its wall chart is read from the loaded Groundwork chapter, and it never
+  completes a quest, pays a reward or writes progress. If the first three Groundwork quests change, change its benches
+  and signs too; check it with `:fabric:26.4.1:captureDemo`.
+- Requires **Neroland Core 1.37.2+** (`nerolandcore_version` in `gradle.properties`, resolved from
   `mavenLocal()`); manifests floor at that version and cap below 2.0.0. NeroEconomy is an optional
   `compileOnly` dependency.
 - Targets **MC 1.20 through 26.4.1** (`mc_versions` in `gradle.properties`) on **NeoForge, MinecraftForge/Forge, and Fabric**:
