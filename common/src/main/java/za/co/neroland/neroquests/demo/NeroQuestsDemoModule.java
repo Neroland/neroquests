@@ -32,6 +32,7 @@ import za.co.neroland.neroquests.NeroQuestsCommon;
 import za.co.neroland.neroquests.quest.Chapter;
 import za.co.neroland.neroquests.quest.Quest;
 import za.co.neroland.neroquests.quest.QuestDefinitions;
+import za.co.neroland.neroquests.quest.QuestText;
 import za.co.neroland.neroquests.registry.ModItems;
 
 // NeroQuests' exhibit in a Neroland Core Nero Mods Demo world. NeroQuests has no blocks, so this is a small quest hall
@@ -181,7 +182,7 @@ public final class NeroQuestsDemoModule implements DemoModule {
                 continue;
             }
             ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.getValue(quest.icon()));
-            icon.set(DataComponents.CUSTOM_NAME, Component.translatable(quest.title()));
+            icon.set(DataComponents.CUSTOM_NAME, QuestText.title(quest));
             frame(ctx, CHART_X + entry.x(), CHART_TOP - entry.y(), CHART_Z + 1, Direction.SOUTH, icon);
         }
         sign(ctx, "chart", CHART_X + CHART_WIDTH / 2, 6, CHART_Z + 1);
