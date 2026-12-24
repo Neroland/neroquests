@@ -120,10 +120,10 @@ public record LootTableReward(Identifier table) implements RewardSpec {
             }
             ItemStack rest = stack.copyWithCount(remaining);
             //? if >=26.3 {
-            /*player.drop(rest, false, net.minecraft.util.Prediction.SERVER_ONLY);
-            *///?} else {
-            player.drop(rest, false);
-            //?}
+            player.drop(rest, false, net.minecraft.util.Prediction.SERVER_ONLY);
+            //?} else {
+            /*player.drop(rest, false);
+            *///?}
         }
     }
 

@@ -24,7 +24,6 @@ import za.co.neroland.neroquests.quest.ObjectiveSpec;
 import za.co.neroland.neroquests.quest.Quest;
 import za.co.neroland.neroquests.quest.QuestDefinitions;
 import za.co.neroland.neroquests.quest.QuestScope;
-import za.co.neroland.neroquests.quest.QuestSource;
 import za.co.neroland.neroquests.quest.QuestStates;
 import za.co.neroland.neroquests.quest.objective.ManualObjective;
 
@@ -355,11 +354,7 @@ public final class QuestEngine {
 
             // Cross-mod degradation: content this installation does not have never blocks a quest.
             if (!objective.contentPresent(context)) {
-                // B3: a pack is only loaded when its mod is, so its objectives never take the
-                // autocomplete escape hatch — an absent piece of a pack quest is simply skipped.
-                MissingContent.Policy policy = quest.source() == QuestSource.SPINE
-                        ? MissingContent.policy()
-                        : MissingContent.Policy.SKIP;
+                MissingContent.Policy policy = MissingContent.policyFor(quest);
                 MissingContent.warnOnce(questId, index, objective, policy);
                 if (policy == MissingContent.Policy.AUTOCOMPLETE) {
                     degraded = true;

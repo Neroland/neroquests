@@ -28,6 +28,8 @@
   "gui.neroquests.quest_book.rewards": "Rewards",
   "gui.neroquests.quest_book.line": "- %s",
   "gui.neroquests.quest_book.objective_line": "%s  (%s)",
+  "gui.neroquests.quest_book.skipped": "Skipped",
+  "gui.neroquests.quest_book.objective_skipped": "Skipped: this needs a mod that is not installed.",
   "gui.neroquests.quest_book.back": "Press Esc to go back",
 
   "gui.neroquests.state.completed": "Completed",

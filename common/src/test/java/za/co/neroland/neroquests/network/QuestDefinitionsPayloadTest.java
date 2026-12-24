@@ -2,9 +2,15 @@ package za.co.neroland.neroquests.network;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Set;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import io.netty.buffer.Unpooled;
 
@@ -108,5 +114,25 @@ class QuestDefinitionsPayloadTest {
         assertTrue(decode(badKind).rejected());
 
         assertTrue(decode(new FriendlyByteBuf(Unpooled.buffer())).rejected());
+    }
+
+    /** The objectives a server skips ride in the quest body and never break a body that lacks or garbles them. */
+    @Test
+    void skippedObjectivesRoundTrip() {
+        JsonObject extra = new JsonObject();
+        extra.addProperty("repeatable", true);
+        JsonObject body = QuestDefinitionsPayload.withSkipped(extra, List.of(1, 3));
+        assertEquals(Set.of(1, 3), QuestDefinitionsPayload.skipped(JsonParser.parseString(body.toString())));
+        assertTrue(body.get("repeatable").getAsBoolean());
+        assertFalse(extra.has(QuestDefinitionsPayload.SKIPPED_FIELD), "the given object is not changed");
+
+        assertSame(extra, QuestDefinitionsPayload.withSkipped(extra, List.of()));
+        assertNull(QuestDefinitionsPayload.withSkipped(null, List.of()));
+        assertEquals(Set.of(), QuestDefinitionsPayload.skipped(null));
+        assertEquals(Set.of(), QuestDefinitionsPayload.skipped(JsonParser.parseString(QUEST.json())));
+        assertEquals(Set.of(), QuestDefinitionsPayload.skipped(
+                JsonParser.parseString("{\"skipped_objectives\":[\"x\"]}")));
+        assertEquals(Set.of(), QuestDefinitionsPayload.skipped(
+                JsonParser.parseString("{\"skipped_objectives\":1}")));
     }
 }

@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-24
+
+### Fixed
+
+- The quest book ticked an objective that needs a mod that is not installed, such as travelling to a Nerospace planet
+  without Nerospace, once its quest completed on the other objectives. It now says "Skipped", explains why on hover and
+  leaves the objective out of the count, in the quest details, the quest tooltip and the chapter progress. Progress you
+  really made stays ticked.
+
+### Changed
+
+- Requires Neroland Core 1.37.1. The optional NeroEconomy integration builds against NeroEconomy 0.14.0, now with a
+  matching build for every Minecraft version, and needs that version or newer when NeroEconomy is installed.
+- Updated NeoForge for 26.4.1 to 26.4.1.5-beta; Forge for 1.20.6, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.1; and
+  Fabric API for 26.3 and 26.4.1.
+- The opt-out crash reports label the game side and the build type as `mc_side` and `build`, because Sentry reserves the
+  old label names. The values are the same.
+- Minecraft 26.4.1 is now the main development target. Every older version is still supported.
+
 ## [0.11.0] - 2026-12-20
 
 ### Added
