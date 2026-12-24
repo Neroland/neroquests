@@ -180,8 +180,8 @@ public final class NeroQuestsTelemetry {
     /** Tags and contexts on NeroQuests' own global scope (applies to every event of this client only). */
     private static void configure(Scope scope, boolean dev) {
         scope.setTag("loader", Services.PLATFORM.getPlatformName().toLowerCase(Locale.ROOT));
-        scope.setTag("dist", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
-        scope.setTag("runtime", dev ? "development" : "production");
+        scope.setTag("mc_side", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
+        scope.setTag("build", dev ? "development" : "production");
         scope.setTag("mc_version", minecraftVersion());
         // Config values — surfaces crashes that only reproduce at non-default settings. These are
         // server/pack settings, never player data.

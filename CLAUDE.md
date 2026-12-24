@@ -95,7 +95,7 @@
   (`:fabric:26.1.2 :fabric:26.2 :fabric:26.3 :neoforge:26.1.2 :neoforge:26.2 :neoforge:26.3 :forge:26.1.2 :forge:26.2 :forge:26.3`). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
   live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.20,…,26.4`.
-- **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
+- **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the 26.4.1 state (the main target, always the newest Minecraft line), and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 - **Shared build conventions.** The scripts apply the `za.co.neroland.*` convention plugins from
   [neroland-gradle](https://github.com/Neroland/neroland-gradle) (`settings`, `controller`, `neoforge`, `forge`,
   `fabric`) and hold only what this mod does differently, through the `neroland { }` extension. Change shared build
@@ -103,12 +103,12 @@
 
 ## Build & verify
 
-- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.2:build` or all nine:
+- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.4.1:build` or several 26.x cells:
   `:neoforge:26.1.2:build :neoforge:26.2:build :neoforge:26.3:build :forge:26.1.2:build :forge:26.2:build :forge:26.3:build
   :fabric:26.1.2:build :fabric:26.2:build :fabric:26.3:build`.
-- Static analysis: `./gradlew :fabric:26.2:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
+- Static analysis: `./gradlew :fabric:26.4.1:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
   The task only FAILS on errors.
-- Tests: `./gradlew :fabric:26.2:test` (JUnit 5 over `common/src/test/java`, run on that cell only).
+- Tests: `./gradlew :fabric:26.4.1:test` (JUnit 5 over `common/src/test/java`, run on that cell only).
 - A Cowork agent sandbox cannot decompile Minecraft — run builds natively (or via the local gradle MCP)
   on the developer's machine.
 - **Verify the cells build before marking a task done.** Never sign off on an uncompiled change.

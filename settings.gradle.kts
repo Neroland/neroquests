@@ -34,7 +34,3 @@ plugins {
 }
 
 rootProject.name = "neroquests"
-
-neroland {
-    vcsVersion = "26.2"   // reset point for commits / default checkout
-}

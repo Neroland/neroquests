@@ -435,10 +435,10 @@ public class QuestBookScreen extends Screen {
         }
         int max = Math.max(0, this.chapters.size() - this.layout.tabRows());
         //? if >=26.4 {
-        /*this.tabScroll = Math.clamp(this.tabScroll, 0, max);
-        *///?} else {
-        this.tabScroll = Mth.clamp(this.tabScroll, 0, max);
-        //?}
+        this.tabScroll = Math.clamp(this.tabScroll, 0, max);
+        //?} else {
+        /*this.tabScroll = Mth.clamp(this.tabScroll, 0, max);
+        *///?}
     }
 
     private ChapterStats statsOf(Chapter chapter) {
@@ -560,10 +560,10 @@ public class QuestBookScreen extends Screen {
         }
         float speed = (float) seconds * 7.0F;
         //? if >=26.4 {
-        /*this.drawerProgress = Math.clamp(this.drawerProgress + (wanted ? speed : -speed), 0.0F, 1.0F);
-        *///?} else {
-        this.drawerProgress = Mth.clamp(this.drawerProgress + (wanted ? speed : -speed), 0.0F, 1.0F);
-        //?}
+        this.drawerProgress = Math.clamp(this.drawerProgress + (wanted ? speed : -speed), 0.0F, 1.0F);
+        //?} else {
+        /*this.drawerProgress = Mth.clamp(this.drawerProgress + (wanted ? speed : -speed), 0.0F, 1.0F);
+        *///?}
         if (!wanted && this.drawerProgress <= 0.0F) {
             this.drawerQuest = null;
         }
@@ -580,13 +580,13 @@ public class QuestBookScreen extends Screen {
 
     @Override
     //? if >=26.4 {
-    /*public void extractRenderState(GuiGraphicsExtractor graphics) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int mouseX = graphics.mouseX();
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
-    *///?} else {
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    //?}
+    //?} else {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    *///?}
         long now = System.nanoTime();
         double seconds = this.lastFrameNanos == 0L ? 0.0D : (now - this.lastFrameNanos) / 1.0E9D;
         this.lastFrameNanos = now;
@@ -623,10 +623,10 @@ public class QuestBookScreen extends Screen {
             this.editor.drawOverlay(graphics, mouseX, mouseY);
         }
         //? if >=26.4 {
-        /*super.extractRenderState(graphics);
-        *///?} else {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        //?}
+        super.extractRenderState(graphics);
+        //?} else {
+        /*super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        *///?}
         if (!modal) {
             this.editor.drawAfterWidgets(graphics, mouseX, mouseY);
         }
@@ -2155,19 +2155,19 @@ public class QuestBookScreen extends Screen {
         if (this.layout.sidebar().contains(mouseX, mouseY)) {
             int max = Math.max(0, this.chapters.size() - this.layout.tabRows());
             //? if >=26.4 {
-            /*this.tabScroll = Math.clamp(this.tabScroll - step, 0, max);
-            *///?} else {
-            this.tabScroll = Mth.clamp(this.tabScroll - step, 0, max);
-            //?}
+            this.tabScroll = Math.clamp(this.tabScroll - step, 0, max);
+            //?} else {
+            /*this.tabScroll = Mth.clamp(this.tabScroll - step, 0, max);
+            *///?}
             return true;
         }
         if (overDrawer(mouseX, mouseY)) {
             int max = Math.max(0, this.detailHeight - drawerContent().h());
             //? if >=26.4 {
-            /*this.detailScroll = Math.clamp(this.detailScroll - step * 12, 0, max);
-            *///?} else {
-            this.detailScroll = Mth.clamp(this.detailScroll - step * 12, 0, max);
-            //?}
+            this.detailScroll = Math.clamp(this.detailScroll - step * 12, 0, max);
+            //?} else {
+            /*this.detailScroll = Mth.clamp(this.detailScroll - step * 12, 0, max);
+            *///?}
             return true;
         }
         if (graphReady() && this.layout.canvas().contains(mouseX, mouseY)) {
@@ -2262,18 +2262,18 @@ public class QuestBookScreen extends Screen {
             }
             if ((key == InputConstants.KEY_PAGEUP || key == InputConstants.KEY_PAGEDOWN) && !this.chapters.isEmpty()) {
                 //? if >=26.4 {
-                /*int next = Math.clamp(this.selectedChapter + (key == InputConstants.KEY_PAGEUP ? -1 : 1), 0,
-                *///?} else {
-                int next = Mth.clamp(this.selectedChapter + (key == InputConstants.KEY_PAGEUP ? -1 : 1), 0,
-                //?}
+                int next = Math.clamp(this.selectedChapter + (key == InputConstants.KEY_PAGEUP ? -1 : 1), 0,
+                //?} else {
+                /*int next = Mth.clamp(this.selectedChapter + (key == InputConstants.KEY_PAGEUP ? -1 : 1), 0,
+                *///?}
                         this.chapters.size() - 1);
                 if (next != this.selectedChapter) {
                     selectChapter(this.chapters.get(next).id());
                     //? if >=26.4 {
-                    /*this.tabScroll = Math.clamp(this.tabScroll, Math.max(0, next - this.layout.tabRows() + 1),
-                    *///?} else {
-                    this.tabScroll = Mth.clamp(this.tabScroll, Math.max(0, next - this.layout.tabRows() + 1),
-                    //?}
+                    this.tabScroll = Math.clamp(this.tabScroll, Math.max(0, next - this.layout.tabRows() + 1),
+                    //?} else {
+                    /*this.tabScroll = Mth.clamp(this.tabScroll, Math.max(0, next - this.layout.tabRows() + 1),
+                    *///?}
                             Math.min(next, Math.max(0, this.chapters.size() - this.layout.tabRows())));
                     rebuildWidgets();
                 }

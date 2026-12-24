@@ -17,8 +17,8 @@ val legacyEconomyApi = node.eval("<1.20.5")
 node.siblingCompileOnly("neroeconomy", node.prop("neroeconomy_version")!!)
 
 tasks.named<Test>("test") {
-    // The suite runs on 26.2; below 1.20.5 only the two suites that cover the legacy payload and item code.
-    enabled = node.mc == "26.2" || legacyEconomyApi
+    // The suite runs on the main target (26.4.1); below 1.20.5 only the two suites that cover the legacy payload and item code.
+    enabled = node.mc == "26.4.1" || legacyEconomyApi
     if (legacyEconomyApi) {
         filter {
             includeTestsMatching("za.co.neroland.neroquests.network.EditorPayloadsTest")

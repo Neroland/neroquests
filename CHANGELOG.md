@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   matching build for every Minecraft version, and needs that version or newer when NeroEconomy is installed.
 - Updated NeoForge for 26.4.1 to 26.4.1.5-beta; Forge for 1.20.6, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.1; and
   Fabric API for 26.3 and 26.4.1.
+- The opt-out crash reports label the game side and the build type as `mc_side` and `build`, because Sentry reserves the
+  old label names. The values are the same.
+- Minecraft 26.4.1 is now the main development target. Every older version is still supported.
 
 ## [0.11.0] - 2026-12-20
 

@@ -1,12 +1,12 @@
 package za.co.neroland.neroquests.link;
 
-import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
+import java.util.UUID;
 import java.util.function.Function;
 
 import com.google.gson.JsonArray;
@@ -19,7 +19,7 @@ import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
 import za.co.neroland.neroquests.NeroQuestsCommon;
 import za.co.neroland.neroquests.data.QuestProgress;
 import za.co.neroland.neroquests.data.QuestProgressState;
-import za.co.neroland.neroquests.quest.Chapter;
+import za.co.neroland.neroquests.quest.Chapter;
 import za.co.neroland.neroquests.quest.EditorPermissions;
 import za.co.neroland.neroquests.quest.ObjectiveSpec;
 import za.co.neroland.neroquests.quest.Quest;
