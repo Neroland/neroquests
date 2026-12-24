@@ -42,9 +42,9 @@ public final class ClientQuestDefinitions {
 
     /** Definitions and their derived views, published as one immutable unit. */
     private record Snapshot(Map<Identifier, Quest> quests, Map<Identifier, Chapter> chapters, JsonObject editor,
-                            Map<Identifier, JsonObject> customExtras) {
+                            Map<Identifier, JsonObject> customExtras, Map<Identifier, Set<Integer>> skipped) {
 
-        static final Snapshot EMPTY = new Snapshot(Map.of(), Map.of(), new JsonObject(), Map.of());
+        static final Snapshot EMPTY = new Snapshot(Map.of(), Map.of(), new JsonObject(), Map.of(), Map.of());
     }
 
     /** Server-resolved fields of custom entries kept for the editor (D2); everything else is in the records. */
@@ -92,6 +92,7 @@ public final class ClientQuestDefinitions {
         Map<Identifier, Quest> quests = new LinkedHashMap<>();
         Map<Identifier, Chapter> chapters = new LinkedHashMap<>();
         Map<Identifier, JsonObject> extras = new LinkedHashMap<>();
+        Map<Identifier, Set<Integer>> skipped = new LinkedHashMap<>();
         for (QuestDefinitionsPayload.Entry entry : entries) {
             JsonElement body = parse(entry);
             if (body == null) {
@@ -107,6 +108,10 @@ public final class ClientQuestDefinitions {
                 extras.put(entry.id(), extra);
             }
             if (entry.kind() == QuestDefinitionsPayload.Kind.QUEST) {
+                Set<Integer> indices = QuestDefinitionsPayload.skipped(body);
+                if (!indices.isEmpty()) {
+                    skipped.put(entry.id(), indices);
+                }
                 decode(entry, body, Quest.DATA_CODEC, "quest")
                         .ifPresent(data -> quests.put(entry.id(), new Quest(entry.id(), data).withModAbsent(absent)));
             } else {
@@ -115,7 +120,7 @@ public final class ClientQuestDefinitions {
             }
         }
         snapshot = new Snapshot(Collections.unmodifiableMap(quests), Collections.unmodifiableMap(chapters),
-                parseEditor(editorJson), Collections.unmodifiableMap(extras));
+                parseEditor(editorJson), Collections.unmodifiableMap(extras), Collections.unmodifiableMap(skipped));
         generation++;
     }
 
@@ -244,6 +249,11 @@ public final class ClientQuestDefinitions {
     public static JsonObject customExtra(Identifier id) {
         JsonObject extra = snapshot.customExtras().get(id);
         return extra == null ? new JsonObject() : extra.deepCopy();
+    }
+
+    /** Whether the server skips objective {@code index} of quest {@code id} because its content is not there. */
+    public static boolean objectiveSkipped(Identifier id, int index) {
+        return snapshot.skipped().getOrDefault(id, Set.of()).contains(Integer.valueOf(index));
     }
 
     /** A counter bumped by every completed definitions sync; the book compares it to notice a new sync. */

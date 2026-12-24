@@ -5,7 +5,6 @@ import java.util.Set;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 import za.co.neroland.nerolandcore.progression.ClientGates;
 
@@ -13,7 +12,6 @@ import za.co.neroland.neroquests.client.ClientQuestDefinitions;
 import za.co.neroland.neroquests.client.ClientQuestProgress;
 import za.co.neroland.neroquests.data.QuestProgress;
 import za.co.neroland.neroquests.quest.Chapter;
-import za.co.neroland.neroquests.quest.ObjectiveSpec;
 import za.co.neroland.neroquests.quest.Quest;
 import za.co.neroland.neroquests.quest.QuestStates;
 
@@ -37,8 +35,6 @@ final class ChapterGraph {
     final QuestBookScreen.NodeState[] states;
     /** Objective completion 0..1 (sum of counters over sum of targets). */
     final float[] progress;
-    /** Number of completed objectives / number of objectives. */
-    final int[] objectivesDone;
     final int[] edgeFrom;
     final int[] edgeTo;
     final int[][] routes;
@@ -74,7 +70,6 @@ final class ChapterGraph {
         this.labelRoom = new int[count];
         this.states = new QuestBookScreen.NodeState[count];
         this.progress = new float[count];
-        this.objectivesDone = new int[count];
         this.screenX = new int[count];
         this.screenY = new int[count];
         this.screenRoutes = new int[edges][];
@@ -120,24 +115,14 @@ final class ChapterGraph {
             }
             long sum = 0;
             long total = 0;
-            int finished = 0;
-            int objectiveIndex = 0;
-            for (ObjectiveSpec spec : quest.objectives()) {
-                int target = Math.max(1, spec.target());
-                //? if >=26.4 {
-                /*int current = Math.clamp(row.counter(objectiveIndex), 0, target);
-                *///?} else {
-                int current = Mth.clamp(row.counter(objectiveIndex), 0, target);
-                //?}
-                sum += current;
-                total += target;
-                if (current >= target) {
-                    finished++;
+            for (int objective = 0; objective < quest.objectives().size(); objective++) {
+                ObjectiveRow shown = ObjectiveRow.of(quest, objective, row);
+                if (!shown.skipped()) {
+                    sum += shown.current();
+                    total += shown.target();
                 }
-                objectiveIndex++;
             }
             this.progress[index] = row.isComplete() ? 1.0F : total == 0 ? 0.0F : (float) sum / (float) total;
-            this.objectivesDone[index] = row.isComplete() ? quest.objectives().size() : finished;
         }
         this.completed = done;
         for (int edge = 0; edge < edges; edge++) {

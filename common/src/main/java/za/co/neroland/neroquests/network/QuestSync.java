@@ -27,6 +27,8 @@ import za.co.neroland.neroquests.quest.ObjectiveSpec;
 import za.co.neroland.neroquests.quest.Quest;
 import za.co.neroland.neroquests.quest.QuestDefinitions;
 import za.co.neroland.neroquests.quest.QuestSource;
+import za.co.neroland.neroquests.quest.engine.MissingContent;
+import za.co.neroland.neroquests.quest.engine.ObjectiveContext;
 import za.co.neroland.neroquests.quest.engine.QuestEngine;
 import za.co.neroland.neroquests.quest.objective.QuestCompleteObjective;
 
@@ -71,7 +73,8 @@ import za.co.neroland.neroquests.quest.objective.QuestCompleteObjective;
 public final class QuestSync {
 
     /** Encoded quest entries of one definitions generation (chapters are filtered per player). */
-    private record Cache(MinecraftServer server, int generation, Map<Identifier, QuestDefinitionsPayload.Entry> quests) {
+    private record Cache(MinecraftServer server, int generation, MissingContent.Policy policy,
+                         Map<Identifier, QuestDefinitionsPayload.Entry> quests) {
     }
 
     private static Cache cache;
@@ -251,7 +254,7 @@ public final class QuestSync {
      * when their view (definitions generation + visible quest ids) is the one they already have.
      */
     private static void sendDefinitions(MinecraftServer server, ServerPlayer player, boolean force) {
-        Cache current = cache(server);
+        Cache current = cache(server, player);
         Map<Identifier, Quest> definitions = QuestDefinitions.questsForServer(server);
         Set<Identifier> openGates = QuestEngine.openGatesFor(player);
         Set<Identifier> visible = new LinkedHashSet<>();
@@ -343,19 +346,28 @@ public final class QuestSync {
         return false;
     }
 
-    /** The encoded quest entries for this server, rebuilt only when the definitions were re-read. */
-    private static Cache cache(MinecraftServer server) {
+    /**
+     * The encoded quest entries for this server, rebuilt only when the definitions were re-read or
+     * {@code missingModObjectivePolicy} changed. {@code player} only completes the objective context: which
+     * content is missing is a fact about the server, and an undefined gate that happens to be open for one
+     * player still shows as done there, because the book lets a filled counter win over a skipped mark.
+     */
+    private static Cache cache(MinecraftServer server, ServerPlayer player) {
         int generation = QuestDefinitions.generation();
+        MissingContent.Policy policy = MissingContent.policy();
         Cache current = cache;
-        if (current != null && current.server() == server && current.generation() == generation) {
+        if (current != null && current.server() == server && current.generation() == generation
+                && current.policy() == policy) {
             return current;
         }
         Map<Identifier, QuestDefinitionsPayload.Entry> quests = new LinkedHashMap<>();
         for (Quest quest : QuestDefinitions.questsForServer(server).values()) {
             JsonObject extra = quest.source() == QuestSource.CUSTOM ? CustomQuests.questSyncExtra(server, quest.id()) : null;
+            ObjectiveContext context = new ObjectiveContext(server, player, quest.scope(), Set.of(), quest.id());
+            extra = QuestDefinitionsPayload.withSkipped(extra, MissingContent.skipped(quest, context));
             QuestDefinitionsPayload.quest(quest, extra).ifPresent(entry -> quests.put(quest.id(), entry));
         }
-        current = new Cache(server, QuestDefinitions.generation(), quests);
+        current = new Cache(server, QuestDefinitions.generation(), policy, quests);
         cache = current;
         return current;
     }

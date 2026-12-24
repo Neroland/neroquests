@@ -1,7 +1,10 @@
 package za.co.neroland.neroquests.quest.engine;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.SortedSet;
+import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.resources.Identifier;
@@ -9,6 +12,8 @@ import net.minecraft.resources.Identifier;
 import za.co.neroland.neroquests.NeroQuestsCommon;
 import za.co.neroland.neroquests.config.NeroQuestsConfig;
 import za.co.neroland.neroquests.quest.ObjectiveSpec;
+import za.co.neroland.neroquests.quest.Quest;
+import za.co.neroland.neroquests.quest.QuestSource;
 
 /**
  * Cross-mod degradation: what to do with an objective that names content this installation does
@@ -21,7 +26,7 @@ import za.co.neroland.neroquests.quest.ObjectiveSpec;
  *
  * <ul>
  *   <li><b>{@code skip}</b> (default) — the objective is ignored: it neither blocks the quest nor
- *       shows progress. Effectively a target of zero.</li>
+ *       shows progress. Effectively a target of zero; the quest book marks it as skipped.</li>
  *   <li><b>{@code autocomplete}</b> — the objective counts as already done and its counter is
  *       written up to its target, so the quest book shows it ticked.</li>
  * </ul>
@@ -56,6 +61,36 @@ public final class MissingContent {
             return Policy.AUTOCOMPLETE;
         }
         return Policy.SKIP;
+    }
+
+    /**
+     * The policy that applies to {@code quest}. B3: a pack is only loaded when its mod is, so its objectives
+     * never take the autocomplete escape hatch; an absent piece of a pack quest is simply skipped.
+     */
+    public static Policy policyFor(Quest quest) {
+        return quest.source() == QuestSource.SPINE ? policy() : Policy.SKIP;
+    }
+
+    /**
+     * The indices of the objectives of {@code quest} that {@link Policy#SKIP} leaves out on this server, so the
+     * quest book can say so instead of ticking them. Empty when nothing is missing, when the policy fills the
+     * counters in, and for a quest that can never complete here (its mod is absent, or no objective is present).
+     */
+    public static SortedSet<Integer> skipped(Quest quest, ObjectiveContext context) {
+        SortedSet<Integer> skipped = new TreeSet<>();
+        if (quest.modAbsent() || policyFor(quest) != Policy.SKIP) {
+            return skipped;
+        }
+        List<ObjectiveSpec> objectives = quest.objectives();
+        for (int index = 0; index < objectives.size(); index++) {
+            if (!objectives.get(index).contentPresent(context)) {
+                skipped.add(Integer.valueOf(index));
+            }
+        }
+        if (skipped.size() == objectives.size()) {
+            skipped.clear();
+        }
+        return skipped;
     }
 
     /**

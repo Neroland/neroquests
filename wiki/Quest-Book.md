@@ -37,6 +37,15 @@ Pressing the same key again while the book is open closes it.
   and the reward list. Scroll it with the mouse wheel. **Esc** goes back to the graph; **Esc** again
   closes the book.
 
+### Skipped objectives
+
+An objective marked **Skipped** needs something from a mod that is not installed on this server, such as
+a planet to travel to. You do not have to do it: the quest completes on its other objectives, and a
+skipped one is never ticked and is left out of the objective count. Hover it to see why. In the picture,
+Nerospace is not installed, so *Green Horizon* asks only for reaching orbit.
+
+![Green Horizon in the quest book, with its travel objective marked Skipped](https://raw.githubusercontent.com/Neroland/neroquests/main/art/gallery/neroquests_gallery_05_space_race_quest_details.png)
+
 ## Quest states
 
 Each quest's state is worked out on your own client, purely to decide how to draw it.

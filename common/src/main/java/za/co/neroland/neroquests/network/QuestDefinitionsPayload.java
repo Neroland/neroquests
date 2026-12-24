@@ -1,10 +1,14 @@
 package za.co.neroland.neroquests.network;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
@@ -69,6 +73,9 @@ import za.co.neroland.neroquests.quest.QuestSource;
  * (kept by {@code show_when_absent}; render a "mod not installed" badge, never completable). The data
  * codecs ignore unknown fields, so these ride along without a format change.
  *
+ * <p>A quest may also carry {@value #SKIPPED_FIELD}: the indices of its objectives that this server skips because
+ * their content is not here. They neither block the quest nor count, so the book must not draw them as done.
+ *
  * <p>Custom (editor) entries (D1/D2) carry a few more server-resolved fields the same way: a quest
  * {@code repeatable}, {@code cooldown_seconds}, {@code escrowed} and {@code escrow_copies}; a chapter
  * {@code order}. Their {@code title}/{@code description} are author-written plain text, to be rendered
@@ -105,6 +112,9 @@ public record QuestDefinitionsPayload(int syncId, int page, int pages, String ed
 
     /** Synced field, present only when true: the definition's pack mod is not installed (B3). */
     public static final String MOD_ABSENT_FIELD = "mod_absent";
+
+    /** Synced quest field, present only when not empty: indices of the objectives this server skips. */
+    public static final String SKIPPED_FIELD = "skipped_objectives";
 
     /** Upper bound on the per-player editor block (JSON). */
     public static final int MAX_EDITOR_CHARS = 65_536;
@@ -180,6 +190,38 @@ public record QuestDefinitionsPayload(int syncId, int page, int pages, String ed
         } catch (RuntimeException e) {
             return false;
         }
+    }
+
+    /** {@code extra} (may be {@code null}) with {@value #SKIPPED_FIELD} added when {@code skipped} is not empty. */
+    static JsonObject withSkipped(JsonObject extra, Collection<Integer> skipped) {
+        if (skipped.isEmpty()) {
+            return extra;
+        }
+        JsonObject out = extra == null ? new JsonObject() : extra.deepCopy();
+        JsonArray indices = new JsonArray();
+        skipped.forEach(indices::add);
+        out.add(SKIPPED_FIELD, indices);
+        return out;
+    }
+
+    /** The {@value #SKIPPED_FIELD} indices of a synced quest body; empty when absent or malformed. Never throws. */
+    public static Set<Integer> skipped(JsonElement body) {
+        if (body == null || !body.isJsonObject()) {
+            return Set.of();
+        }
+        JsonElement indices = body.getAsJsonObject().get(SKIPPED_FIELD);
+        if (indices == null || !indices.isJsonArray()) {
+            return Set.of();
+        }
+        Set<Integer> out = new HashSet<>();
+        try {
+            for (JsonElement index : indices.getAsJsonArray()) {
+                out.add(Integer.valueOf(index.getAsInt()));
+            }
+        } catch (RuntimeException e) {
+            return Set.of();
+        }
+        return Set.copyOf(out);
     }
 
     /**

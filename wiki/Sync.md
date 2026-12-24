@@ -84,6 +84,8 @@ quests rather than the last session's.
 
 ## Notes for pack and mod authors
 
+- A quest is sent with the positions of the objectives this server skips because their mod is not installed
+  (see [Objectives](Objectives.md)), so the book can mark them **Skipped**. Packs cannot set this themselves.
 - Both payloads are declared **optional** on every loader, so a vanilla or NeroQuests-less client can
   still connect to a NeroQuests server. It simply never receives them.
 - Quest definitions travel encoded with the *same* codecs the datapack loader uses, so the JSON you

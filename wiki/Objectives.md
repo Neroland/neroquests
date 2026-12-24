@@ -296,7 +296,7 @@ uncompletable forever. Instead it **degrades**, controlled by the server-authori
 
 | Value | Behaviour |
 | --- | --- |
-| `skip` (default) | The objective is ignored — it neither blocks the quest nor shows progress. |
+| `skip` (default) | The objective is ignored: it neither blocks the quest nor shows progress. The [quest book](Quest-Book.md) marks it **Skipped**, also once the quest is complete. |
 | `autocomplete` | The objective counts as done and its counter is filled in, so the book shows it ticked. |
 
 Either way the quest stays completable as long as **at least one** of its objectives is present, and

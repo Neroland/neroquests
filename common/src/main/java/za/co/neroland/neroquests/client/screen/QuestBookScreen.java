@@ -1488,44 +1488,51 @@ public class QuestBookScreen extends Screen {
         List<ObjectiveSpec> objectives = quest.objectives();
         if (!objectives.isEmpty()) {
             int finished = 0;
+            int counted = 0;
             for (int index = 0; index < objectives.size(); index++) {
-                if (progress.isComplete() || progress.counter(index) >= Math.max(1, objectives.get(index).target())) {
+                ObjectiveRow row = ObjectiveRow.of(quest, index, progress);
+                if (!row.skipped()) {
+                    counted++;
+                }
+                if (row.done()) {
                     finished++;
                 }
             }
             y = section(graphics, Component.translatable("gui.neroquests.quest_book.objectives"),
-                    Component.translatable(G + "progress_short", Integer.valueOf(finished), Integer.valueOf(objectives.size())),
+                    Component.translatable(G + "progress_short", Integer.valueOf(finished), Integer.valueOf(counted)),
                     left, right, y);
             for (int index = 0; index < objectives.size(); index++) {
                 ObjectiveSpec spec = objectives.get(index);
-                int target = Math.max(1, spec.target());
-                //? if >=26.4 {
-                /*int current = progress.isComplete() ? target : Math.clamp(progress.counter(index), 0, target);
-                *///?} else {
-                int current = progress.isComplete() ? target : Mth.clamp(progress.counter(index), 0, target);
-                //?}
-                boolean done = current >= target;
+                ObjectiveRow row = ObjectiveRow.of(quest, index, progress);
+                boolean done = row.done();
                 ItemStack stack = QuestBookText.objectiveIcon(spec);
                 if (stack.isEmpty()) {
-                    Glyphs.diamond(graphics, left + 6, y + 6, done ? COLOUR_COMPLETED : accent);
+                    Glyphs.diamond(graphics, left + 6, y + 6,
+                            row.skipped() ? BookPaint.MUTED : done ? COLOUR_COMPLETED : accent);
                 } else {
                     graphics.item(stack, left, y);
                 }
-                Component count = Component.literal(current + " / " + target);
+                Component count = objectiveCount(row);
                 int countW = this.font.width(count);
                 int labelX = left + 20;
                 int labelW = right - labelX - countW - (done ? 13 : 4);
                 Component label = QuestBookText.objective(spec, quest.source());
                 Component shown = trim(label, labelW);
-                graphics.text(this.font, shown, labelX, y + 1, done ? SUBTLE : TITLE, false);
+                graphics.text(this.font, shown, labelX, y + 1,
+                        row.skipped() ? BookPaint.MUTED : done ? SUBTLE : TITLE, false);
                 if (done) {
                     Glyphs.check(graphics, right - countW - 10, y + 2, COLOUR_COMPLETED);
                 }
                 graphics.text(this.font, count, right - countW, y + 1, done ? COLOUR_COMPLETED : SUBTLE, false);
+                // A skipped objective keeps an empty bar: it was not done, and it is not asked for.
                 int barColour = done ? COLOUR_COMPLETED : state == NodeState.LOCKED ? COLOUR_LOCKED : COLOUR_IN_PROGRESS;
-                BookPaint.bar(graphics, labelX, y + 12, right - labelX, 3, current / (float) target, barColour);
-                if (pointer && shown != label && mouseX >= labelX && mouseX < right && mouseY >= y && mouseY < y + 16) {
-                    BookGfx.componentTooltip(this, graphics, this.font, List.of(label), mouseX, mouseY);
+                BookPaint.bar(graphics, labelX, y + 12, right - labelX, 3, row.current() / (float) row.target(), barColour);
+                if (pointer && (shown != label || row.skipped())
+                        && mouseX >= labelX && mouseX < right && mouseY >= y && mouseY < y + 16) {
+                    BookGfx.componentTooltip(this, graphics, this.font, row.skipped()
+                            ? List.of(label, Component.translatable("gui.neroquests.quest_book.objective_skipped")
+                                    .withStyle(style -> style.withColor(SUBTLE)))
+                            : List.of(label), mouseX, mouseY);
                 }
                 y += 19;
             }
@@ -1698,6 +1705,12 @@ public class QuestBookScreen extends Screen {
         return Component.literal(cut + ellipsis).withStyle(text.getStyle());
     }
 
+    /** What stands at the end of an objective line: its count, or that this server skips it. */
+    private static Component objectiveCount(ObjectiveRow row) {
+        return row.skipped() ? Component.translatable("gui.neroquests.quest_book.skipped")
+                : Component.literal(row.current() + " / " + row.target());
+    }
+
     /** The node tooltip: title, state, a short objective summary and a hint. */
     List<Component> tooltipFor(Quest quest, NodeState state) {
         List<Component> lines = new ArrayList<>();
@@ -1713,20 +1726,16 @@ public class QuestBookScreen extends Screen {
         int hidden = 0;
         for (int index = 0; index < objectives.size(); index++) {
             ObjectiveSpec spec = objectives.get(index);
-            int target = Math.max(1, spec.target());
-            //? if >=26.4 {
-            /*int current = progress.isComplete() ? target : Math.clamp(progress.counter(index), 0, target);
-            *///?} else {
-            int current = progress.isComplete() ? target : Mth.clamp(progress.counter(index), 0, target);
-            //?}
+            ObjectiveRow row = ObjectiveRow.of(quest, index, progress);
             if (shown >= 3) {
                 hidden++;
                 continue;
             }
             lines.add(Component.translatable("gui.neroquests.quest_book.line",
                     Component.translatable("gui.neroquests.quest_book.objective_line",
-                            QuestBookText.objective(spec, quest.source()), Component.literal(current + " / " + target)))
-                    .withStyle(style -> style.withColor(current >= target ? COLOUR_COMPLETED : SUBTLE)));
+                            QuestBookText.objective(spec, quest.source()), objectiveCount(row)))
+                    .withStyle(style -> style.withColor(
+                            row.skipped() ? BookPaint.MUTED : row.done() ? COLOUR_COMPLETED : SUBTLE)));
             shown++;
         }
         if (hidden > 0) {
