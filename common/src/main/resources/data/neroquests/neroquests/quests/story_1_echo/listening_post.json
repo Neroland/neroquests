@@ -1,0 +1,19 @@
+{
+  "title": "quest.neroquests.story_1_echo.listening_post.title",
+  "description": "quest.neroquests.story_1_echo.listening_post.desc",
+  "description_variants": [
+    { "requires_mods": "neromaps", "text": "quest.neroquests.story_1_echo.listening_post.desc.neromaps" }
+  ],
+  "icon": "minecraft:lightning_rod",
+  "prerequisites": ["neroquests:story_1_echo/two_twitches"],
+  "objectives": [
+    { "type": "neroquests:craft_item", "item": "minecraft:lightning_rod", "count": 2 },
+    { "type": "neroquests:collect_item", "item": "minecraft:copper_ingot", "count": 16 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 40 },
+    { "type": "neroquests:item", "item": "minecraft:amethyst_shard", "count": 4 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.mira", "text": "quest.neroquests.story_1_echo.listening_post.signal" },
+  "scope": "player"
+}

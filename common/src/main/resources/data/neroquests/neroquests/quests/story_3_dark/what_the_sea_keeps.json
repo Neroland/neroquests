@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.what_the_sea_keeps.title",
+  "description": "quest.neroquests.story_3_dark.what_the_sea_keeps.desc",
+  "icon": "neroships:ship_in_a_bottle",
+  "requires_mods": "neroships",
+  "prerequisites": ["neroquests:story_3_dark/closer"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroships:first_salvage" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 250 },
+    { "type": "neroquests:currency", "amount": 200 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_3_dark.what_the_sea_keeps.signal" },
+  "scope": "player"
+}

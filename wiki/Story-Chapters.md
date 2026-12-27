@@ -1,7 +1,8 @@
 # Story chapters
 
-NeroQuests ships a built-in quest line: three chapters that walk a world from its first stone
-pickaxe to a settled frontier. It is the **onboarding spine** of the Neroland ecosystem: Groundwork
+NeroQuests ships a built-in quest line. Three chapters walk a world from its first stone pickaxe to a
+settled frontier, and a four-chapter story, [The Long Signal](The-Long-Signal.md), runs beside them
+through every Neroland mod you have. The first three chapters are the **onboarding spine** of the Neroland ecosystem: Groundwork
 and Industrial Age are playable with only Neroland Core installed, and the Space Race follows the
 other Neroland mods — its quests stay hidden until a mod that can drive them has opened the right
 milestone, so a pack never shows a quest it cannot finish.
@@ -13,6 +14,7 @@ Open it with the [quest book](Quest-Book.md). Chapters appear as tabs, in story 
 | **Groundwork** | Crafting table | 11 | What the book is, then vanilla survival: tools, light, iron, redstone, the first automation, diamonds, obsidian |
 | **Industrial Age** | Blast furnace | 7 (+3 market) | Bulk smelting, processed materials, a machine shop, the parts list of a power plant |
 | **The Space Race** | End crystal | 7 | Orbit, other worlds, the first colony, deep space, and one world-wide finale |
+| **The Long Signal** (four chapters) | Compass to beacon | 9 to 62 | One story across every Neroland mod you have, ending in a finale the whole world shares. See [The Long Signal](The-Long-Signal.md) |
 
 Every quest is an ordinary datapack file — see [Quest format](Quest-Format.md). Nothing here is
 hard-coded, so a pack can extend, rebalance, or replace the whole line by shipping quests with the
@@ -91,6 +93,12 @@ Its finale, **A United Frontier**, is a `scope: server` quest too: a world goal,
 everybody. See [Quest format](Quest-Format.md) for what server scope means, and
 [Rewards](Rewards.md) for how server-scope rewards reach players.
 
+## The Long Signal
+
+![The second chapter of The Long Signal in the quest book](https://raw.githubusercontent.com/Neroland/neroquests/main/art/gallery/neroquests_gallery_09_long_signal_chapter.png)
+
+A separate story that starts after *Iron Age* in Groundwork. It has its own page: [The Long Signal](The-Long-Signal.md).
+
 ## Turning the built-in line off
 
 The shipped chapters are a datapack like any other, so a pack can:
@@ -105,6 +113,8 @@ The shipped chapters are a datapack like any other, so a pack can:
 
 ## See also
 
+- [The Long Signal](The-Long-Signal.md)
+- [Signal Relay](Signal-Relay.md)
 - [Quest book](Quest-Book.md)
 - [Quest format](Quest-Format.md)
 - [Objectives](Objectives.md)

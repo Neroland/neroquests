@@ -1,0 +1,18 @@
+{
+  "title": "quest.neroquests.story_2_hands.wild.title",
+  "description": "quest.neroquests.story_2_hands.wild.desc",
+  "icon": "minecraft:honeycomb",
+  "prerequisites": ["neroquests:story_2_hands/too_faint"],
+  "objectives": [
+    { "type": "neroquests:collect_item", "item": "minecraft:honeycomb", "count": 3 },
+    { "type": "neroquests:craft_item", "item": "minecraft:hay_block", "count": 4 },
+    { "type": "neroquests:collect_item", "tag": "minecraft:saplings", "count": 8 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 100 },
+    { "type": "neroquests:currency", "amount": 75 },
+    { "type": "neroquests:voice", "voice": "neroquests:wild" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_2_hands.wild.signal" },
+  "scope": "player"
+}

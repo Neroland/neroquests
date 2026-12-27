@@ -1,0 +1,15 @@
+{
+  "title": "quest.neroquests.story_3_dark.closer.title",
+  "description": "quest.neroquests.story_3_dark.closer.desc",
+  "icon": "minecraft:netherrack",
+  "prerequisites": ["neroquests:story_2_hands/enough_to_hum"],
+  "objectives": [
+    { "type": "neroquests:reach_dimension", "dimension": "minecraft:the_nether" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 150 },
+    { "type": "neroquests:currency", "amount": 100 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.mira", "text": "quest.neroquests.story_3_dark.closer.signal" },
+  "scope": "player"
+}

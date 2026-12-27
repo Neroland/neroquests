@@ -1,0 +1,15 @@
+{
+  "title": "quest.neroquests.story_2_hands.enough_to_hum.title",
+  "description": "quest.neroquests.story_2_hands.enough_to_hum.desc",
+  "icon": "minecraft:amethyst_block",
+  "prerequisites": ["neroquests:story_2_hands/too_faint"],
+  "objectives": [
+    { "type": "neroquests:voices", "needed": 3 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 200 },
+    { "type": "neroquests:currency", "amount": 200 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_2_hands.enough_to_hum.signal" },
+  "scope": "player"
+}

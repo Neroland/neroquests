@@ -1,0 +1,15 @@
+{
+  "title": "quest.neroquests.story_3_dark.edge_of_the_map.title",
+  "description": "quest.neroquests.story_3_dark.edge_of_the_map.desc",
+  "icon": "minecraft:end_stone",
+  "prerequisites": ["neroquests:story_3_dark/something_that_looks_back"],
+  "objectives": [
+    { "type": "neroquests:reach_dimension", "dimension": "minecraft:the_end" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 250 },
+    { "type": "neroquests:currency", "amount": 200 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_3_dark.edge_of_the_map.signal" },
+  "scope": "player"
+}

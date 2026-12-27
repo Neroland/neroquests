@@ -21,6 +21,7 @@ client is told what to draw.
 | Completion counts | nothing (world-wide) | how many times each quest and each chapter has been completed on this server (at most 4096 ids each) — the value of the anonymous `neroquests:quest_completed` / `chapter_completed` signals |
 | Repeat timestamps | the player's Minecraft game UUID | for repeatable custom quests: quest id and when it last paid, so it pays at most once per cooldown |
 | Custom quests | the author's game UUID (`created_by`, per quest) | quests and chapters made in game, in a separate file (`neroquests:custom_quests`): titles, descriptions, objectives, rewards, layout, timestamps — see [Editor permissions](Editor-Permissions.md) |
+| Signal Relay progress | nothing (world-wide) | the voices the world has gathered (ids only) and the relay's stage, in its own file (`neroquests:signal`) — nothing about who brought what |
 | Editor allow-list | game UUIDs | players an operator allowed to author; plus the editor lock flag |
 
 That is the complete list. NeroQuests stores **no** names, IP addresses, chat, coordinates or

@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerostorage.title",
+  "description": "quest.neroquests.story_2_hands.nerostorage.desc",
+  "icon": "nerostorage:field_pack",
+  "requires_mods": "nerostorage",
+  "prerequisites": ["neroquests:story_2_hands/deep"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerostorage:first_pack" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerostorage" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_2_hands.nerostorage.signal" },
+  "scope": "player"
+}

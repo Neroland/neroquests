@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_2_hands.neroagriculture_meal.title",
+  "description": "quest.neroquests.story_2_hands.neroagriculture_meal.desc",
+  "icon": "minecraft:bowl",
+  "requires_mods": "neroagriculture",
+  "prerequisites": ["neroquests:story_2_hands/neroagriculture"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroagriculture:first_meal" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 150 },
+    { "type": "neroquests:currency", "amount": 120 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_2_hands.neroagriculture_meal.signal" },
+  "scope": "player"
+}

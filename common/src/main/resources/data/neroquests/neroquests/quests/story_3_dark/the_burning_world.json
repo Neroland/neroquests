@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.the_burning_world.title",
+  "description": "quest.neroquests.story_3_dark.the_burning_world.desc",
+  "icon": "nerospace:cindara_compass",
+  "requires_mods": ["neroruins", "nerospace"],
+  "prerequisites": ["neroquests:story_3_dark/a_list_of_worlds"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroruins:trail/cindara" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 350 },
+    { "type": "neroquests:currency", "amount": 300 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_3_dark.the_burning_world.signal" },
+  "scope": "player"
+}

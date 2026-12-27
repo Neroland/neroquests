@@ -155,6 +155,9 @@ public final class QuestLinkJson {
             case "gate_open" -> "Reach milestone";
             case "custom_event" -> "Event";
             case "economy" -> "Economy";
+            case "voices" -> "Hear";
+            case "supply_relay" -> "Bring to a Signal Relay";
+            case "use_relay" -> "At a Signal Relay";
             case "manual" -> "Confirmed by an editor";
             default -> type.getPath().replace('_', ' ');
         };

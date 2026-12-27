@@ -31,6 +31,7 @@ import za.co.neroland.neroquests.quest.reward.CurrencyReward;
 import za.co.neroland.neroquests.quest.reward.GateReward;
 import za.co.neroland.neroquests.quest.reward.ItemReward;
 import za.co.neroland.neroquests.quest.reward.ReputationReward;
+import za.co.neroland.neroquests.quest.reward.VoiceReward;
 import za.co.neroland.neroquests.quest.reward.XpReward;
 
 /**
@@ -186,6 +187,10 @@ public final class QuestLinkSnapshots implements LinkSnapshotProvider {
             entry.add("objectives", objectives);
             // AUD-19: a hidden prerequisite is not named — the app learns nothing a player cannot see.
             entry.add("prerequisites", visibleIds(quest.prerequisites(), definitions, openGates));
+            int needed = quest.story().prerequisitesNeeded();
+            if (needed > 0 && needed < quest.prerequisites().size()) {
+                entry.addProperty("prerequisites_needed", needed);
+            }
             entry.add("rewards", rewards(quest));
 
             String questState = state(QuestStates.stateOf(quest, definitions, playerCompleted,
@@ -264,6 +269,8 @@ public final class QuestLinkSnapshots implements LinkSnapshotProvider {
             } else if (reward instanceof ReputationReward reputation) {
                 entry.addProperty("faction", reputation.faction().toString());
                 entry.addProperty("amount", reputation.amount());
+            } else if (reward instanceof VoiceReward voice) {
+                entry.addProperty("voice", voice.voice().toString());
             }
             out.add(entry);
         }

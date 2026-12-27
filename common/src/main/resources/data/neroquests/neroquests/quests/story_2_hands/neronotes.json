@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.neronotes.title",
+  "description": "quest.neroquests.story_2_hands.neronotes.desc",
+  "icon": "neronotes:resonator",
+  "requires_mods": "neronotes",
+  "prerequisites": ["neroquests:story_2_hands/hearth"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neronotes:first_broadcast" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:neronotes" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_2_hands.neronotes.signal" },
+  "scope": "player"
+}

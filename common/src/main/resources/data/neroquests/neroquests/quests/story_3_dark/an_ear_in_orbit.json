@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.an_ear_in_orbit.title",
+  "description": "quest.neroquests.story_3_dark.an_ear_in_orbit.desc",
+  "icon": "minecraft:spyglass",
+  "requires_mods": "nerospace",
+  "prerequisites": ["neroquests:story_3_dark/first_light"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerospace:first_satellite" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 250 },
+    { "type": "neroquests:currency", "amount": 200 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_3_dark.an_ear_in_orbit.signal" },
+  "scope": "player"
+}

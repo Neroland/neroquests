@@ -34,11 +34,9 @@ public final class NeroQuestsForge {
         // Objective triggers Forge alone can provide (server tick, kill credit, join sync).
         ForgeQuestEvents.register();
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            //? if >=1.21.9 {
-            ForgeQuestClientEvents.register();
-            //?} else if >=1.21.6 {
-            /*ForgeQuestClientEvents.register(context.getModBusGroup());
-            *///?} else {
+            //? if >=1.21.6 {
+            ForgeQuestClientEvents.register(context.getModBusGroup());
+            //?} else {
             /*ForgeQuestClientEvents.register(context.getModEventBus());
             *///?}
         }

@@ -3,6 +3,7 @@ package za.co.neroland.neroquests.quest;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Predicate;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
@@ -30,7 +31,8 @@ import net.minecraft.resources.Identifier;
  *   <li>{@code rewards} — zero or more {@link RewardSpec}s;</li>
  *   <li>{@code scope} — {@code player} (default) or {@code server};</li>
  *   <li>{@code visible_gate} — an optional Neroland Core gate id; the quest stays hidden until
- *       that gate is open.</li>
+ *       that gate is open;</li>
+ *   <li>{@code story} — the optional campaign fields, see {@link QuestStory}.</li>
  * </ul>
  *
  * <p>Two things are resolved at load rather than read from the file (B1/B3): the quest's
@@ -49,7 +51,8 @@ public record Quest(Identifier id,
                     List<RewardSpec> rewards,
                     QuestScope scope,
                     Optional<Identifier> visibleGate,
-                    boolean modAbsent) {
+                    boolean modAbsent,
+                    QuestStory story) {
 
     /** The icon used when a quest declares none. */
     public static final Identifier DEFAULT_ICON = Identifier.fromNamespaceAndPath("minecraft", "book");
@@ -63,19 +66,21 @@ public record Quest(Identifier id,
             ObjectiveSpec.CODEC.listOf().fieldOf("objectives").forGetter(Data::objectives),
             RewardSpec.CODEC.listOf().optionalFieldOf("rewards", List.of()).forGetter(Data::rewards),
             QuestScope.CODEC.optionalFieldOf("scope", QuestScope.PLAYER).forGetter(Data::scope),
-            Identifier.CODEC.optionalFieldOf("visible_gate").forGetter(Data::visibleGate)
+            Identifier.CODEC.optionalFieldOf("visible_gate").forGetter(Data::visibleGate),
+            QuestStory.CODEC.forGetter(Data::story)
     ).apply(inst, Data::new));
 
     public Quest(Identifier id, Data data) {
         this(id, data.title(), data.description(), data.icon(), data.prerequisites(),
-                data.objectives(), data.rewards(), data.scope(), data.visibleGate(), false);
+                data.objectives(), data.rewards(), data.scope(), data.visibleGate(), false, data.story());
     }
 
     /** A quest whose pack is present (the usual case). */
     public Quest(Identifier id, String title, String description, Identifier icon, List<Identifier> prerequisites,
                  List<ObjectiveSpec> objectives, List<RewardSpec> rewards, QuestScope scope,
                  Optional<Identifier> visibleGate) {
-        this(id, title, description, icon, prerequisites, objectives, rewards, scope, visibleGate, false);
+        this(id, title, description, icon, prerequisites, objectives, rewards, scope, visibleGate, false,
+                QuestStory.NONE);
     }
 
     /** Where this quest came from (B1), derived from its namespace. */
@@ -86,7 +91,7 @@ public record Quest(Identifier id,
     /** A copy marked as belonging to a pack whose mod is not installed (B3): badge, never completable. */
     public Quest withModAbsent(boolean absent) {
         return absent == modAbsent ? this : new Quest(id, title, description, icon, prerequisites,
-                objectives, rewards, scope, visibleGate, absent);
+                objectives, rewards, scope, visibleGate, absent, story);
     }
 
     /**
@@ -117,7 +122,40 @@ public record Quest(Identifier id,
     /** A copy with a different prerequisite list — used by load-time validation to prune dangling ids. */
     public Quest withPrerequisites(List<Identifier> newPrerequisites) {
         return new Quest(id, title, description, icon, List.copyOf(newPrerequisites),
-                objectives, rewards, scope, visibleGate, modAbsent);
+                objectives, rewards, scope, visibleGate, modAbsent, story);
+    }
+
+    /** A copy with a different objective list. */
+    public Quest withObjectives(List<ObjectiveSpec> newObjectives) {
+        return new Quest(id, title, description, icon, prerequisites, List.copyOf(newObjectives), rewards, scope,
+                visibleGate, modAbsent, story);
+    }
+
+    /** A copy with a different reward list. */
+    public Quest withRewards(List<RewardSpec> newRewards) {
+        return new Quest(id, title, description, icon, prerequisites, objectives, List.copyOf(newRewards), scope,
+                visibleGate, modAbsent, story);
+    }
+
+    /**
+     * This quest as it is on this installation: the texts that fit the installed mods are chosen and the mod
+     * requirement, which is met by now, is gone.
+     */
+    public Quest resolve(Predicate<String> installed) {
+        return story.equals(QuestStory.NONE) ? this
+                : new Quest(id, title, TextVariant.choose(description, story.descriptionVariants(), installed), icon,
+                        prerequisites, objectives, rewards, scope, visibleGate, modAbsent, story.resolve(installed));
+    }
+
+    /** How many of the {@link #prerequisites()} have to be complete: all of them unless the file asks for fewer. */
+    public int prerequisitesNeeded() {
+        int wanted = story.prerequisitesNeeded();
+        return wanted <= 0 ? prerequisites.size() : Math.min(wanted, prerequisites.size());
+    }
+
+    /** The file body of this quest (client sync, export). */
+    public Data toData() {
+        return new Data(title, description, icon, prerequisites, objectives, rewards, scope, visibleGate, story);
     }
 
     /**
@@ -139,6 +177,14 @@ public record Quest(Identifier id,
                        List<ObjectiveSpec> objectives,
                        List<RewardSpec> rewards,
                        QuestScope scope,
-                       Optional<Identifier> visibleGate) {
+                       Optional<Identifier> visibleGate,
+                       QuestStory story) {
+
+        /** A body without any campaign field. */
+        public Data(String title, String description, Identifier icon, List<Identifier> prerequisites,
+                    List<ObjectiveSpec> objectives, List<RewardSpec> rewards, QuestScope scope,
+                    Optional<Identifier> visibleGate) {
+            this(title, description, icon, prerequisites, objectives, rewards, scope, visibleGate, QuestStory.NONE);
+        }
     }
 }

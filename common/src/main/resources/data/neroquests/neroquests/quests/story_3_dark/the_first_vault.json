@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_3_dark.the_first_vault.title",
+  "description": "quest.neroquests.story_3_dark.the_first_vault.desc",
+  "icon": "neroruins:starlog",
+  "requires_mods": "neroruins",
+  "prerequisites": ["neroquests:story_3_dark/closer"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroruins:first_vault" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 250 },
+    { "type": "neroquests:currency", "amount": 200 },
+    { "type": "neroquests:voice", "voice": "neroquests:neroruins" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.mira", "text": "quest.neroquests.story_3_dark.the_first_vault.signal" },
+  "scope": "player"
+}

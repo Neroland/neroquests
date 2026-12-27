@@ -7,11 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-28
+
+### Added
+
+- The Long Signal: one story across every Neroland mod, in four new chapters with up to 62 quests. It starts after Iron
+  Age, needs no other mod, grows with each Neroland mod you have, and ends in a finale the whole world takes part in.
+- The Signal Relay, a craftable block that listens to the signal, collects your world's voices and takes supplies from
+  everybody. It grows as the story goes on, and all relays of a world share one progress.
+- The Answering Light, a small lamp with three lights: the keepsake for finishing the story, and craftable.
+- Recordings: many quests of the story play a short message when you finish them. It stays on the quest's page in the book.
+- For pack makers: quests that exist only with certain mods (`requires_mods`), quests that need only some of their
+  prerequisites (`prerequisites_needed`), recordings (`transmission`) and texts that change with the installed mods
+  (`description_variants`).
+- For pack makers: the objectives `voices`, `supply_relay` and `use_relay`, and the reward `voice`.
+- The NeroLink module sends `prerequisites_needed` and the voice a quest brings.
+- The demo world exhibit shows the Signal Relay in all its stages, and a bench to place your own.
+
 ### Changed
 
+- Requires Neroland Core 1.39.1.
+- Builds against NeroEconomy 0.15.0 and NeoForge 26.4.1.7-beta.
+- Updated the Neroland build plugins to 0.6.3.
+- An objective that asks for a kind of item now shows a readable name for it where there is one.
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.
+
+### Fixed
+
+- A broken mixin of another mod is no longer reported as a NeroQuests crash.
+- The hint under the chapter list of the quest book is no longer cut off.
+- A quest pack that listens for an event of NeroArcade, NeroCoasters, NeroMaps, NeroShips, NeroStorage or NeroTrophies now
+  skips that step while the mod is not installed, as it already did for the other Neroland mods.
 
 ## [0.12.0] - 2026-12-24
 

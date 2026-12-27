@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_3_dark.first_light.title",
+  "description": "quest.neroquests.story_3_dark.first_light.desc",
+  "icon": "nerospace:launch_controller",
+  "requires_mods": "nerospace",
+  "prerequisites": ["neroquests:story_3_dark/closer"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerospace:first_launch" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 250 },
+    { "type": "neroquests:currency", "amount": 200 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerospace" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_3_dark.first_light.signal" },
+  "scope": "player"
+}

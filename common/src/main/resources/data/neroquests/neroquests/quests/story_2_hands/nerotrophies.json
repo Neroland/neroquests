@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerotrophies.title",
+  "description": "quest.neroquests.story_2_hands.nerotrophies.desc",
+  "icon": "nerotrophies:display_pedestal",
+  "requires_mods": "nerotrophies",
+  "prerequisites": ["neroquests:story_2_hands/hearth"],
+  "objectives": [
+    { "type": "neroquests:craft_item", "item": "nerotrophies:display_pedestal" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerotrophies" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.mira", "text": "quest.neroquests.story_2_hands.nerotrophies.signal" },
+  "scope": "player"
+}

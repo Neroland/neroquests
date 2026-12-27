@@ -9,6 +9,7 @@ It is a clear, clickable map of goals with rewards along the way. The first chap
 ## Why you'll want it
 
 - 📖 **A story to follow.** 28 quests in three chapters: Groundwork, Industrial Age and The Space Race.
+- 📡 **One story through every Nero mod.** The Long Signal follows five travellers and a signal nobody ever answered. It works with plain Minecraft, grows with each Neroland mod you add, and ends in a finale your whole world plays together.
 - ✏️ **Make your own quests in minutes.** Pick a name, a goal and a reward in a three-step guide, then drag quests around and link them. No files to edit.
 - 🧩 **The book grows with your mods.** More than a dozen Neroland mods bring their own chapter, from trading to colony building.
 - 🎁 **Rewards you never lose.** Inventory full, or offline when the quest finished? Your items are kept until you can take them.
@@ -16,6 +17,8 @@ It is a clear, clickable map of goals with rewards along the way. The first chap
 - 🎯 **Many kinds of goals.** Collect, craft, defeat, explore a structure or reach another dimension, and watch the counters move.
 
 ![The in-game editor guiding you through making a new quest](https://raw.githubusercontent.com/Neroland/neroquests/main/art/gallery/neroquests_gallery_07_editor_quest_wizard.png)
+
+![Signal Relays in the four stages of The Long Signal](https://raw.githubusercontent.com/Neroland/neroquests/main/art/demo/neroquests_demo_relays.png)
 
 ## Your first hour
 

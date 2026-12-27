@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "neroquests:block/signal_relay_0"
+    },
+    "stage=1": {
+      "model": "neroquests:block/signal_relay_1"
+    },
+    "stage=2": {
+      "model": "neroquests:block/signal_relay_2"
+    },
+    "stage=3": {
+      "model": "neroquests:block/signal_relay_3"
+    }
+  }
+}

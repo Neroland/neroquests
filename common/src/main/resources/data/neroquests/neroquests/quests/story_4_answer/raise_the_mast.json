@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_4_answer.raise_the_mast.title",
+  "description": "quest.neroquests.story_4_answer.raise_the_mast.desc",
+  "icon": "minecraft:iron_block",
+  "prerequisites": ["neroquests:story_3_dark/not_an_order"],
+  "objectives": [
+    { "type": "neroquests:supply_relay", "tag": "neroquests:relay/mast", "count": 32 },
+    { "type": "neroquests:supply_relay", "item": "minecraft:iron_ingot", "count": 128 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 300 },
+    { "type": "neroquests:relay_stage", "stage": 1 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_4_answer.raise_the_mast.signal" },
+  "scope": "server"
+}

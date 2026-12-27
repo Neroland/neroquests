@@ -1,7 +1,7 @@
 # Rewards
 
 What a quest pays out when it completes. A quest's `rewards` list holds zero or more entries of the
-form `{ "type": "<id>", ... }`; the remaining fields depend on the type. Six types ship:
+form `{ "type": "<id>", ... }`; the remaining fields depend on the type. Nine types ship:
 
 | Type | Pays out | Key fields |
 | --- | --- | --- |
@@ -11,6 +11,9 @@ form `{ "type": "<id>", ... }`; the remaining fields depend on the type. Six typ
 | [`neroquests:currency`](#neroquestscurrency) | Money, via Core's currency contract | `currency`, `amount` |
 | [`neroquests:reputation`](#neroquestsreputation) | Standing with a faction, via Core's reputation contract | `faction`, `amount` |
 | [`neroquests:mod_hook`](#neroquestsmod_hook) | Tells the pack's own mod that this player finished the quest | `gate` |
+| [`neroquests:loot_table`](#neroquestsloot_table) | One roll of a loot table | `table` |
+| [`neroquests:voice`](#neroquestsvoice) | Brings a voice to the world's Signal Relays | `voice` |
+| [`neroquests:relay_stage`](#neroquestsrelay_stage) | Raises the world's Signal Relays to a stage | `stage` |
 
 Rewards are granted **once**, the moment the quest completes, on the server, in the order they are
 listed in the file. Nothing is granted twice: a completed quest never completes again.
@@ -176,6 +179,27 @@ start with one of the server's `customLootTablePrefixes` (default `minecraft:che
 `minecraft:gameplay/fishing`), each loot-table reward takes one of the quest's `customRewardMaxStacks`
 slots, and while the server escrows custom rewards a custom quest's loot table pays nothing — also on a
 quest saved before escrow was switched on. See [Editor permissions](Editor-Permissions.md).
+
+### `neroquests:voice`
+
+```json
+{ "type": "neroquests:voice", "voice": "mypack:lighthouse" }
+```
+
+Adds a voice to the world's [Signal Relays](Signal-Relay.md). It counts once for the world, whoever brings it, and the
+relay does not store who did. The id must be in the quest's own namespace. Name it with the translation key
+`voice.<namespace>.<id>`.
+
+![A relay with every voice, after the answer](https://raw.githubusercontent.com/Neroland/neroquests/main/art/demo/neroquests_demo_relay_answered.png)
+
+### `neroquests:relay_stage`
+
+```json
+{ "type": "neroquests:relay_stage", "stage": 1 }
+```
+
+Raises every Signal Relay in the world to a stage: 1 mast, 2 array, 3 answered. Stages never go down. Only NeroQuests' own
+server-scope quests can use it.
 
 ## Degradation — a reward never breaks a quest
 

@@ -29,7 +29,8 @@ public final class ContentIds {
     private static final Set<String> ECOSYSTEM_MOD_IDS = Set.of(
             "nerolandcore", "neroquests", "nerospace", "nerotech", "neropower", "nerologistics",
             "nerocolonies", "neroeconomy", "nerolink", "neroagriculture", "nerocreatures", "nerodecor",
-            "neroevents", "nerofactions", "neronotes", "neroruins", "nerosecurity", "nerocompanion");
+            "neroevents", "nerofactions", "neronotes", "neroruins", "nerosecurity", "nerocompanion",
+            "neroarcade", "nerocoasters", "neromaps", "neroships", "nerostorage", "nerotrophies");
 
     private ContentIds() {
     }

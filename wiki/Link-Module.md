@@ -107,7 +107,8 @@ other section name returns `{}`.
 | `scope` | `"player"` \| `"server"` | |
 | `objectives[]` | object | `index`, `type`, `current` (clamped to 0..`target`), `target` (≥ 1), `content` (resource id / `#tag` / channel label — never player text), `text` (short English summary built from type + target + content) |
 | `prerequisites[]` | string | Only prerequisites you can see |
-| `rewards[]` | object | `type` plus plain fields: `item` + `count`, `amount` (xp), `gate`, `currency` + `amount`, `faction` + `amount`; other types by `type` alone |
+| `prerequisites_needed` | int? | How many of the quest's prerequisites are enough; absent when all are needed |
+| `rewards[]` | object | `type` plus plain fields: `item` + `count`, `amount` (xp), `gate`, `currency` + `amount`, `faction` + `amount`, `voice` (a voice id); other types by `type` alone |
 | `state` | `"completed"` \| `"in_progress"` \| `"available"` \| `"locked"` | |
 | `completed_at` | long? | Epoch millis; only when completed |
 

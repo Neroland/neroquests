@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_4_answer.charge_the_array.title",
+  "description": "quest.neroquests.story_4_answer.charge_the_array.desc",
+  "icon": "minecraft:redstone",
+  "prerequisites": ["neroquests:story_4_answer/gather_the_voices"],
+  "objectives": [
+    { "type": "neroquests:supply_relay", "item": "minecraft:redstone", "count": 256 },
+    { "type": "neroquests:supply_relay", "tag": "neroquests:relay/lens", "count": 16 },
+    { "type": "neroquests:supply_relay", "tag": "neroquests:relay/core", "count": 12 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 500 },
+    { "type": "neroquests:relay_stage", "stage": 2 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_4_answer.charge_the_array.signal" },
+  "scope": "server"
+}

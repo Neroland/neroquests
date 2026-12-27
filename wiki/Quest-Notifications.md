@@ -32,6 +32,13 @@ Completing a quest still announces itself in chat, as before.
 
 Open the [quest book](Quest-Book.md) to see every quest you can start.
 
+## Recordings
+
+Quests of [The Long Signal](The-Long-Signal.md) can play a recording when you finish them. It appears as a card in the
+same stack, with who is speaking and what they say. Read it again at any time on the finished quest's page in the quest book.
+
+![A recording card](https://raw.githubusercontent.com/Neroland/neroquests/main/art/gallery/neroquests_gallery_11_recording_card.png)
+
 ## Where it is drawn
 
 Neroland Core draws the card in its notification stack, top left by default, together with the

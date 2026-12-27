@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerocreatures.title",
+  "description": "quest.neroquests.story_2_hands.nerocreatures.desc",
+  "icon": "nerocreatures:nest",
+  "requires_mods": "nerocreatures",
+  "prerequisites": ["neroquests:story_2_hands/wild"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerocreatures:first_tame" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerocreatures" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_2_hands.nerocreatures.signal" },
+  "scope": "player"
+}

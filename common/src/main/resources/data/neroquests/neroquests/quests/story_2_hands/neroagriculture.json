@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.neroagriculture.title",
+  "description": "quest.neroquests.story_2_hands.neroagriculture.desc",
+  "icon": "neroagriculture:territe_grow_bed",
+  "requires_mods": "neroagriculture",
+  "prerequisites": ["neroquests:story_2_hands/hearth"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroagriculture:first_harvest" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:neroagriculture" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_2_hands.neroagriculture.signal" },
+  "scope": "player"
+}

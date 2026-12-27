@@ -1,0 +1,24 @@
+{
+  "title": "chapter.neroquests.story_3_dark.title",
+  "icon": "minecraft:ender_eye",
+  "quests": [
+    { "quest": "neroquests:story_3_dark/closer", "x": 0, "y": 0 },
+    { "quest": "neroquests:story_3_dark/old_fires", "x": 3, "y": 0 },
+    { "quest": "neroquests:story_3_dark/something_that_looks_back", "x": 6, "y": 0 },
+    { "quest": "neroquests:story_3_dark/edge_of_the_map", "x": 9, "y": 0 },
+    { "quest": "neroquests:story_3_dark/far_shore", "x": 12, "y": 0 },
+    { "quest": "neroquests:story_3_dark/not_an_order", "x": 15, "y": 0 },
+    { "quest": "neroquests:story_3_dark/first_light", "x": 3, "y": 3 },
+    { "quest": "neroquests:story_3_dark/an_ear_in_orbit", "x": 6, "y": 3 },
+    { "quest": "neroquests:story_3_dark/among_the_rocks", "x": 6, "y": 5 },
+    { "quest": "neroquests:story_3_dark/make_it_breathe", "x": 9, "y": 3 },
+    { "quest": "neroquests:story_3_dark/the_first_vault", "x": 3, "y": -3 },
+    { "quest": "neroquests:story_3_dark/a_list_of_worlds", "x": 6, "y": -3 },
+    { "quest": "neroquests:story_3_dark/the_burning_world", "x": 9, "y": -3 },
+    { "quest": "neroquests:story_3_dark/end_of_the_trail", "x": 12, "y": -3 },
+    { "quest": "neroquests:story_3_dark/behind_the_gate", "x": 6, "y": -5 },
+    { "quest": "neroquests:story_3_dark/another_sky", "x": 9, "y": 5 },
+    { "quest": "neroquests:story_3_dark/what_the_sea_keeps", "x": 0, "y": 5 },
+    { "quest": "neroquests:story_3_dark/bigger_than_us", "x": 0, "y": -5 }
+  ]
+}

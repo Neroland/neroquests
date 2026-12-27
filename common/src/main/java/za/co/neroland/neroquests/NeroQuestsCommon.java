@@ -9,10 +9,13 @@ import za.co.neroland.neroquests.custom.CustomQuests;
 import za.co.neroland.neroquests.data.QuestData;
 import za.co.neroland.neroquests.link.QuestLinkModule;
 import za.co.neroland.neroquests.network.QuestNetwork;
+import za.co.neroland.neroquests.network.RecordingPayload;
 import za.co.neroland.neroquests.quest.QuestTypes;
 import za.co.neroland.neroquests.quest.engine.CompletionSignals;
+import za.co.neroland.neroquests.quest.engine.QuestCompletionListeners;
 import za.co.neroland.neroquests.quest.engine.QuestTriggers;
 import za.co.neroland.neroquests.quest.reward.QuestRewards;
+import za.co.neroland.neroquests.registry.ModBlocks;
 import za.co.neroland.neroquests.registry.ModCreativeTab;
 import za.co.neroland.neroquests.registry.ModItems;
 import za.co.neroland.neroquests.telemetry.NeroQuestsTelemetry;
@@ -49,6 +52,7 @@ public final class NeroQuestsCommon {
         // Content registration. On Fabric this registers eagerly here; on NeoForge/Forge it only
         // builds the DeferredRegisters, which each of those entry points then attaches to its mod
         // event bus with RegistrationProvider.attach(...).
+        ModBlocks.init();
         ModItems.init();
         // NeroQuests' own creative tab, after the items it lists.
         ModCreativeTab.init();
@@ -76,6 +80,8 @@ public final class NeroQuestsCommon {
         // C3: anonymous neroquests:quest_completed / chapter_completed crossings for sibling mods, after
         // reward execution so a sibling hears of a completion only once its payout was attempted.
         CompletionSignals.init();
+        // The recording a finished story quest decodes, shown to whoever finished it.
+        QuestCompletionListeners.onCompletion(RecordingPayload::onCompletion);
         // The exhibit in Core's Nero Mods Demo world. It places blocks only when Core builds such a world.
         //? if >=26.3
         za.co.neroland.neroquests.demo.NeroQuestsDemoModule.register();

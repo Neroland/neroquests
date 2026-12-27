@@ -1,0 +1,15 @@
+{
+  "title": "quest.neroquests.story_1_echo.play_it_back.title",
+  "description": "quest.neroquests.story_1_echo.play_it_back.desc",
+  "icon": "minecraft:note_block",
+  "prerequisites": ["neroquests:story_1_echo/measure_the_silence"],
+  "objectives": [
+    { "type": "neroquests:craft_item", "item": "minecraft:note_block" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_1_echo.play_it_back.signal" },
+  "scope": "player"
+}

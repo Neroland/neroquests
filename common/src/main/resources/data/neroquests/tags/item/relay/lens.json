@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:amethyst_block",
+    {
+      "id": "nerolandcore:plasma_glass",
+      "required": false
+    },
+    {
+      "id": "nerolandcore:plasma_glass_block",
+      "required": false
+    }
+  ]
+}

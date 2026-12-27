@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_1_echo.old_logs.title",
+  "description": "quest.neroquests.story_1_echo.old_logs.desc",
+  "icon": "neroruins:log_terminal",
+  "requires_mods": "neroruins",
+  "prerequisites": ["neroquests:story_1_echo/buried_recorder"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroruins:first_log" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 60 },
+    { "type": "neroquests:currency", "amount": 40 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_1_echo.old_logs.signal" },
+  "scope": "player"
+}

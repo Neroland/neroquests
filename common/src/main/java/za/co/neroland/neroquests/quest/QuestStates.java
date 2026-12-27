@@ -56,15 +56,23 @@ public final class QuestStates {
                 : playerCompleted.contains(prerequisite);
     }
 
-    /** Whether every prerequisite of {@code quest} is met, each resolved by its own scope. */
+    /**
+     * Whether enough prerequisites of {@code quest} are met, each resolved by its own scope. That is all of them,
+     * unless the quest asks for only some ({@code prerequisites_needed}).
+     */
     public static boolean prerequisitesMet(Quest quest, Map<Identifier, Quest> definitions,
                                            Set<Identifier> playerCompleted, Set<Identifier> serverCompleted) {
+        int needed = quest.prerequisitesNeeded();
+        int met = 0;
         for (Identifier prerequisite : quest.prerequisites()) {
-            if (!prerequisiteMet(prerequisite, definitions, playerCompleted, serverCompleted)) {
-                return false;
+            if (met >= needed) {
+                break;
+            }
+            if (prerequisiteMet(prerequisite, definitions, playerCompleted, serverCompleted)) {
+                met++;
             }
         }
-        return true;
+        return met >= needed;
     }
 
     /** Visible (its {@code visible_gate} is open) and unlocked: the holder may work on it now. */

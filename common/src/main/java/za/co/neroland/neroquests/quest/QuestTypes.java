@@ -10,13 +10,18 @@ import za.co.neroland.neroquests.quest.objective.KillEntityObjective;
 import za.co.neroland.neroquests.quest.objective.ManualObjective;
 import za.co.neroland.neroquests.quest.objective.QuestCompleteObjective;
 import za.co.neroland.neroquests.quest.objective.ReachDimensionObjective;
+import za.co.neroland.neroquests.quest.objective.SupplyRelayObjective;
+import za.co.neroland.neroquests.quest.objective.UseRelayObjective;
 import za.co.neroland.neroquests.quest.objective.VisitStructureObjective;
+import za.co.neroland.neroquests.quest.objective.VoicesObjective;
 import za.co.neroland.neroquests.quest.reward.CurrencyReward;
 import za.co.neroland.neroquests.quest.reward.GateReward;
 import za.co.neroland.neroquests.quest.reward.ItemReward;
 import za.co.neroland.neroquests.quest.reward.LootTableReward;
 import za.co.neroland.neroquests.quest.reward.ModHookReward;
+import za.co.neroland.neroquests.quest.reward.RelayStageReward;
 import za.co.neroland.neroquests.quest.reward.ReputationReward;
+import za.co.neroland.neroquests.quest.reward.VoiceReward;
 import za.co.neroland.neroquests.quest.reward.XpReward;
 
 /**
@@ -74,6 +79,18 @@ public final class QuestTypes {
     public static final ObjectiveType<VisitStructureObjective> VISIT_STRUCTURE =
             ObjectiveTypes.register(VisitStructureObjective.TYPE_ID, VisitStructureObjective.CODEC);
 
+    /** Objective {@code neroquests:voices} (voices heard in the world). */
+    public static final ObjectiveType<VoicesObjective> VOICES =
+            ObjectiveTypes.register(VoicesObjective.TYPE_ID, VoicesObjective.CODEC);
+
+    /** Objective {@code neroquests:supply_relay} (items put into a Signal Relay). */
+    public static final ObjectiveType<SupplyRelayObjective> SUPPLY_RELAY =
+            ObjectiveTypes.register(SupplyRelayObjective.TYPE_ID, SupplyRelayObjective.CODEC);
+
+    /** Objective {@code neroquests:use_relay} (listen or send at a Signal Relay). */
+    public static final ObjectiveType<UseRelayObjective> USE_RELAY =
+            ObjectiveTypes.register(UseRelayObjective.TYPE_ID, UseRelayObjective.CODEC);
+
     /** Reward {@code neroquests:xp}. */
     public static final RewardType<XpReward> XP =
             RewardTypes.register(XpReward.TYPE_ID, XpReward.CODEC);
@@ -101,6 +118,14 @@ public final class QuestTypes {
     /** Reward {@code neroquests:loot_table} (rolled per completion, D2). */
     public static final RewardType<LootTableReward> LOOT_TABLE =
             RewardTypes.register(LootTableReward.TYPE_ID, LootTableReward.CODEC);
+
+    /** Reward {@code neroquests:voice} (a voice for the world's Signal Relays). */
+    public static final RewardType<VoiceReward> VOICE =
+            RewardTypes.register(VoiceReward.TYPE_ID, VoiceReward.CODEC);
+
+    /** Reward {@code neroquests:relay_stage} (the relays grow; the built-in story only). */
+    public static final RewardType<RelayStageReward> RELAY_STAGE =
+            RewardTypes.register(RelayStageReward.TYPE_ID, RelayStageReward.CODEC);
 
     private QuestTypes() {
     }

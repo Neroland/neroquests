@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "neroquests:answering_light",
+      "required": false
+    }
+  ]
+}

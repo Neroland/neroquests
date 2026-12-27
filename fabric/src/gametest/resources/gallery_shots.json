@@ -312,6 +312,112 @@
       ],
       "yaw": 31.0,
       "pitch": 10.5
+    },
+    {
+      "slug": "long_signal_chapter",
+      "commands": [
+        "neroquests grant {player} neroquests:story_1_echo/two_twitches",
+        "neroquests grant {player} neroquests:story_1_echo/listening_post",
+        "neroquests grant {player} neroquests:story_1_echo/buried_recorder",
+        "neroquests grant {player} neroquests:story_1_echo/steady_power",
+        "neroquests grant {player} neroquests:story_1_echo/raise_the_relay",
+        "neroquests grant {player} neroquests:story_1_echo/first_listen",
+        "neroquests grant {player} neroquests:story_1_echo/measure_the_silence",
+        "neroquests grant {player} neroquests:story_1_echo/play_it_back",
+        "wait 20",
+        "neroquests grant {player} neroquests:story_2_hands/too_faint",
+        "neroquests grant {player} neroquests:story_2_hands/hearth",
+        "neroquests grant {player} neroquests:story_2_hands/forge",
+        "neroquests grant {player} neroquests:story_2_hands/wild",
+        "wait 60",
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "selectChapter",
+          "neroquests:story_2_hands"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ],
+        [
+          "view.fit",
+          true
+        ]
+      ]
+    },
+    {
+      "slug": "recording_on_a_quest",
+      "commands": [
+        "item replace entity @s weapon.mainhand with neroquests:quest_book"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -2.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "useItem": true,
+      "screenTicks": 30,
+      "invoke": [
+        [
+          "selectChapter",
+          "neroquests:story_1_echo"
+        ],
+        [
+          "selectQuest",
+          "neroquests:story_1_echo/first_listen"
+        ],
+        [
+          "rebuild"
+        ],
+        [
+          "wait",
+          5
+        ],
+        [
+          "view.fit",
+          true
+        ],
+        [
+          "wait",
+          5
+        ]
+      ]
+    },
+    {
+      "slug": "recording_card",
+      "commands": [
+        "item replace entity @s weapon.mainhand with minecraft:air",
+        "fill -2 200 4 2 201 4 minecraft:air",
+        "kill @e[type=minecraft:item_display]",
+        "setblock 0 200 4 neroquests:signal_relay[stage=1]",
+        "wait 1200",
+        "neroquests grant {player} neroquests:story_2_hands/deep"
+      ],
+      "camera": [
+        0.5,
+        200.0,
+        -1.0
+      ],
+      "yaw": 0.0,
+      "pitch": 2.0,
+      "hud": true,
+      "settleTicks": 20
     }
   ]
 }

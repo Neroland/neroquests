@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerotech_line.title",
+  "description": "quest.neroquests.story_2_hands.nerotech_line.desc",
+  "icon": "minecraft:comparator",
+  "requires_mods": "nerotech",
+  "prerequisites": ["neroquests:story_2_hands/nerotech"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerotech:first_line_run" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 150 },
+    { "type": "neroquests:currency", "amount": 120 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_2_hands.nerotech_line.signal" },
+  "scope": "player"
+}

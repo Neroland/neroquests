@@ -48,6 +48,7 @@ import za.co.neroland.neroquests.quest.QuestSource;
 import za.co.neroland.neroquests.quest.QuestStates;
 import za.co.neroland.neroquests.quest.QuestText;
 import za.co.neroland.neroquests.quest.RewardSpec;
+import za.co.neroland.neroquests.quest.Transmission;
 import za.co.neroland.neroquests.quest.reward.CurrencyReward;
 import za.co.neroland.neroquests.quest.reward.LootTableReward;
 import za.co.neroland.neroquests.quest.reward.XpReward;
@@ -1484,6 +1485,10 @@ public class QuestBookScreen extends Screen {
             y = paragraph(graphics, QuestText.description(quest), left, y, width, SUBTLE, Integer.MAX_VALUE) + 4;
         }
 
+        if (state == NodeState.COMPLETED && quest.story().transmission().isPresent()) {
+            y = recording(graphics, quest.story().transmission().get(), left, right, y);
+        }
+
         QuestProgress progress = ClientQuestProgress.progress(quest);
         List<ObjectiveSpec> objectives = quest.objectives();
         if (!objectives.isEmpty()) {
@@ -1598,7 +1603,11 @@ public class QuestBookScreen extends Screen {
 
         List<Identifier> prerequisites = quest.prerequisites();
         if (!prerequisites.isEmpty()) {
-            y = section(graphics, Component.translatable(G + "prerequisites"), null, left, right, y);
+            int needed = quest.prerequisitesNeeded();
+            y = section(graphics, needed < prerequisites.size()
+                    ? Component.translatable(G + "prerequisites_some", Integer.valueOf(needed),
+                            Integer.valueOf(prerequisites.size()))
+                    : Component.translatable(G + "prerequisites"), null, left, right, y);
             for (Identifier id : prerequisites) {
                 Quest required = visibleQuest(id);
                 if (required == null) {
@@ -1626,6 +1635,18 @@ public class QuestBookScreen extends Screen {
 
         graphics.disableScissor();
         return y - startY + 4;
+    }
+
+    /** A decoded recording, on its own panel: who speaks, then what they say. */
+    private int recording(GuiGraphicsExtractor graphics, Transmission recording, int left, int right, int y) {
+        int start = y;
+        graphics.text(this.font, trim(Component.translatable("gui.neroquests.quest_book.recording",
+                QuestText.speaker(recording)), right - left - 10), left + 8, y + 3, BookPaint.CYAN, false);
+        int end = paragraph(graphics, QuestText.text(recording), left + 8, y + 15, right - left - 12, TITLE,
+                Integer.MAX_VALUE) + 2;
+        graphics.fill(left, start, left + 2, end, BookPaint.CYAN);
+        graphics.fill(left + 2, start, right, end, BookPaint.alpha(BookPaint.CYAN, 0x14));
+        return end + 6;
     }
 
     /** A section heading: label in cyan, an optional count on the right and a hairline between. */

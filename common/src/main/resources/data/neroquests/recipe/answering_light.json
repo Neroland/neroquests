@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    " G ",
+    "CCC"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "G": "minecraft:glowstone",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "neroquests:answering_light",
+    "count": 1
+  }
+}

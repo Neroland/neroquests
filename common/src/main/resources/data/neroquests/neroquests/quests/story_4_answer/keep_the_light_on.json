@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_4_answer.keep_the_light_on.title",
+  "description": "quest.neroquests.story_4_answer.keep_the_light_on.desc",
+  "icon": "neroquests:answering_light",
+  "prerequisites": ["neroquests:story_4_answer/send_the_answer"],
+  "objectives": [
+    { "type": "neroquests:use_relay", "action": "listen" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 500 },
+    { "type": "neroquests:currency", "amount": 500 },
+    { "type": "neroquests:item", "item": "neroquests:answering_light", "count": 1 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_4_answer.keep_the_light_on.signal" },
+  "scope": "player"
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "neroquests:signal_relay",
+    "neroquests:answering_light"
+  ]
+}

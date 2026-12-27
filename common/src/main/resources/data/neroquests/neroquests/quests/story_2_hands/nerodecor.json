@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerodecor.title",
+  "description": "quest.neroquests.story_2_hands.nerodecor.desc",
+  "icon": "nerodecor:chroma_hub",
+  "requires_mods": "nerodecor",
+  "prerequisites": ["neroquests:story_2_hands/hearth"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerodecor:hub_linked/16" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerodecor" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_2_hands.nerodecor.signal" },
+  "scope": "player"
+}

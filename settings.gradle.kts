@@ -21,7 +21,6 @@ pluginManagement {
         maven("https://maven.fabricmc.net/")            // Fabric Loom, Loader, API
         maven("https://maven.neoforged.net/releases/")  // NeoForge / NeoForm / ModDevGradle
         maven("https://maven.minecraftforge.net/")      // ForgeGradle / Forge
-        maven("https://maven.kikugie.dev/releases")     // Stonecutter
         gradlePluginPortal()
         mavenCentral()
     }
@@ -30,7 +29,7 @@ pluginManagement {
 // The Stonecutter version tree (:<loader>:<mc> for every mc_versions entry; NeoForge from 1.20.2, Forge without
 // 1.20.5), foojay, and the plugin versions every node uses all come from za.co.neroland.settings.
 plugins {
-    id("za.co.neroland.settings") version "0.6.1"
+    id("za.co.neroland.settings") version "0.6.3"
 }
 
 rootProject.name = "neroquests"

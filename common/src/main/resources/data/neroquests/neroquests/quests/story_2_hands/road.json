@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.road.title",
+  "description": "quest.neroquests.story_2_hands.road.desc",
+  "icon": "minecraft:filled_map",
+  "prerequisites": ["neroquests:story_2_hands/too_faint"],
+  "objectives": [
+    { "type": "neroquests:visit_structure", "tag": "minecraft:village" },
+    { "type": "neroquests:craft_item", "item": "minecraft:map" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 100 },
+    { "type": "neroquests:currency", "amount": 75 },
+    { "type": "neroquests:voice", "voice": "neroquests:road" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_2_hands.road.signal" },
+  "scope": "player"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.deep.title",
+  "description": "quest.neroquests.story_2_hands.deep.desc",
+  "icon": "minecraft:deepslate",
+  "prerequisites": ["neroquests:story_2_hands/too_faint"],
+  "objectives": [
+    { "type": "neroquests:collect_item", "item": "minecraft:cobbled_deepslate", "count": 64 },
+    { "type": "neroquests:collect_item", "item": "minecraft:diamond", "count": 4 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 100 },
+    { "type": "neroquests:currency", "amount": 75 },
+    { "type": "neroquests:voice", "voice": "neroquests:deep" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_2_hands.deep.signal" },
+  "scope": "player"
+}

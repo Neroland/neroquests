@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,19 +30,24 @@ import za.co.neroland.nerolandcore.demo.DemoModule;
 import za.co.neroland.nerolandcore.demo.DemoRegistry;
 
 import za.co.neroland.neroquests.NeroQuestsCommon;
+import za.co.neroland.neroquests.block.SignalRelayBlock;
+import za.co.neroland.neroquests.block.SignalRelayBlockEntity;
 import za.co.neroland.neroquests.quest.Chapter;
 import za.co.neroland.neroquests.quest.Quest;
 import za.co.neroland.neroquests.quest.QuestDefinitions;
 import za.co.neroland.neroquests.quest.QuestText;
+import za.co.neroland.neroquests.registry.ModBlocks;
 import za.co.neroland.neroquests.registry.ModItems;
+import za.co.neroland.neroquests.signal.SignalState;
+import za.co.neroland.neroquests.signal.Voices;
 
-// NeroQuests' exhibit in a Neroland Core Nero Mods Demo world. NeroQuests has no blocks, so this is a small quest hall
-// built from vanilla ones. North: a study with quest books to take, and the first chapter as a wall chart read from the
+// NeroQuests' exhibit in a Neroland Core Nero Mods Demo world: a small quest hall, and the Long Signal's relays at its
+// far end. North: a study with quest books to take, and the first chapter as a wall chart read from the
 // loaded chapter and quests. South: three benches with the materials for the chapter's first three quests. The visitor
-// does those quests: nothing here completes one, pays a reward or writes progress.
+// does those quests. The four relays are for show and touch no world's story: nothing here completes one, pays a reward or writes progress.
 public final class NeroQuestsDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(34, 27);
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(48, 27);
     private static final Identifier CHAPTER =
             Identifier.fromNamespaceAndPath(NeroQuestsCommon.MOD_ID, "groundwork");
 
@@ -54,6 +60,9 @@ public final class NeroQuestsDemoModule implements DemoModule {
 
     private static final List<Block> BRANCHES = List.of(Blocks.LAPIS_BLOCK, Blocks.EMERALD_BLOCK,
             Blocks.REDSTONE_BLOCK, Blocks.AMETHYST_BLOCK);
+
+    private static final List<String> SHOWN_VOICES = List.of("hearth", "forge", "wild", "road", "deep", "nerospace",
+            "neroruins", "nerotech", "nerocolonies", "neroships");
 
     public static void register() {
         try {
@@ -97,6 +106,8 @@ public final class NeroQuestsDemoModule implements DemoModule {
         firstQuest(ctx);
         firstTools(ctx);
         light(ctx);
+        relays(ctx);
+        signalBench(ctx);
     }
 
     // ------------------------------------------------------------------------------------------- north side
@@ -247,6 +258,42 @@ public final class NeroQuestsDemoModule implements DemoModule {
         ctx.set(ctx.at(23, 2, 20), Blocks.TORCH.defaultBlockState());
         ctx.set(ctx.at(29, 2, 20), Blocks.TORCH.defaultBlockState());
         sign(ctx, "light", 26, 5, 20);
+    }
+
+    // ------------------------------------------------------------------------------------------- the Long Signal
+
+    // A Signal Relay at each of its four stages, with a few more voices lit each time.
+    private static void relays(DemoBuildContext ctx) {
+        floor(ctx, 33, 4, 46, 10);
+        for (int x = 33; x <= 46; x++) {
+            for (int y = 1; y <= 5; y++) {
+                boolean edge = x == 33 || x == 46 || y == 5;
+                ctx.set(ctx.at(x, y, 5), (edge ? Blocks.POLISHED_DEEPSLATE : Blocks.POLISHED_BLACKSTONE_BRICKS)
+                        .defaultBlockState());
+            }
+        }
+        List<Identifier> voices = SHOWN_VOICES.stream()
+                .map(path -> Identifier.fromNamespaceAndPath(NeroQuestsCommon.MOD_ID, path)).toList();
+        for (int stage = SignalState.LISTENING; stage <= SignalState.ANSWERED; stage++) {
+            BlockPos pos = ctx.at(35 + 3 * stage, 1, 8);
+            ctx.set(pos, ModBlocks.SIGNAL_RELAY.get().defaultBlockState().setValue(SignalRelayBlock.STAGE,
+                    Integer.valueOf(stage)));
+            if (ctx.level().getBlockEntity(pos) instanceof SignalRelayBlockEntity relay) {
+                Set<Identifier> heard = Set.copyOf(voices.subList(0, Math.min(voices.size(), 1 + stage * 3)));
+                relay.exhibit(Voices.lights(Set.copyOf(voices), heard));
+            }
+        }
+        sign(ctx, "relay", 40, 6, 6);
+    }
+
+    // A relay to take home, and the light the story ends with.
+    private static void signalBench(DemoBuildContext ctx) {
+        bench(ctx, 35, ModItems.SIGNAL_RELAY.get());
+        barrel(ctx, 39, 1, 19, new ItemStack(ModItems.SIGNAL_RELAY.get(), 4), new ItemStack(Items.LODESTONE));
+        ctx.set(ctx.at(36, 1, 20), Blocks.LODESTONE.defaultBlockState());
+        ctx.set(ctx.at(42, 1, 20), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+        ctx.set(ctx.at(42, 2, 20), ModBlocks.ANSWERING_LIGHT.get().defaultBlockState());
+        sign(ctx, "signal", 39, 5, 20);
     }
 
     // One quest's floor and back wall, nine wide from x0, with its icon framed in the middle.

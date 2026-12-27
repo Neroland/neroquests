@@ -34,6 +34,7 @@ import za.co.neroland.neroquests.quest.objective.ContentIds;
 import za.co.neroland.neroquests.quest.objective.UnknownObjective;
 import za.co.neroland.neroquests.quest.reward.GateReward;
 import za.co.neroland.neroquests.quest.reward.ModHookReward;
+import za.co.neroland.neroquests.quest.reward.RelayStageReward;
 import za.co.neroland.neroquests.quest.reward.ReputationReward;
 import za.co.neroland.neroquests.quest.reward.UnknownReward;
 
@@ -136,6 +137,9 @@ public final class QuestDefinitions {
     /** The datapack candidates of the last load (after the namespace and presence filters), without custom content. */
     private static Map<Identifier, Quest> packQuests = Map.of();
     private static Map<Identifier, Chapter> packChapters = Map.of();
+
+    /** Quests of the last load that need a mod which is not installed ({@link ModFilter}). */
+    private static Set<Identifier> leftOutQuests = Set.of();
 
     /** The issues reading the datapacks produced (before validation), the base every merge starts from. */
     private static List<ValidationIssue> packIssues = List.of();
@@ -419,7 +423,9 @@ public final class QuestDefinitions {
             return false;
         }
         contentChecksPending = false;
-        Set<Identifier> defined = parsedQuests.keySet();
+        // A quest left out because its mod is missing is still a real quest, not a typo.
+        Set<Identifier> defined = new HashSet<>(parsedQuests.keySet());
+        defined.addAll(leftOutQuests);
         Map<Identifier, String> typos = new LinkedHashMap<>();
         for (Quest quest : parsedQuests.values()) {
             List<ObjectiveSpec> objectives = quest.objectives();
@@ -492,6 +498,7 @@ public final class QuestDefinitions {
         absentPacks = Map.of();
         packQuests = Map.of();
         packChapters = Map.of();
+        leftOutQuests = Set.of();
         packIssues = List.of();
         generation++;
     }
@@ -577,6 +584,7 @@ public final class QuestDefinitions {
         Map<Identifier, Quest> readQuests = Map.of();
         Map<Identifier, Chapter> readChapters = Map.of();
         Map<String, Integer> skippedPacks = Map.of();
+        Set<Identifier> leftOut = Set.of();
         try {
             ResourceManager resources = server.getResourceManager();
             Candidates candidates = candidates(readQuests(resources, collected), readChapters(resources, collected),
@@ -584,11 +592,13 @@ public final class QuestDefinitions {
             readQuests = candidates.quests();
             readChapters = candidates.chapters();
             skippedPacks = candidates.absentPacks();
+            leftOut = candidates.leftOut();
         } catch (RuntimeException e) {
             NeroQuestsCommon.LOGGER.warn("[NeroQuests] Quest definition load failed; no quests are active.", e);
             readQuests = Map.of();
             readChapters = Map.of();
             skippedPacks = Map.of();
+            leftOut = Set.of();
             collected.clear();
             // The exception's own message can carry a filesystem path, so only its type is kept for
             // the operator-facing report; the full trace stays in the log line above.
@@ -597,6 +607,7 @@ public final class QuestDefinitions {
         }
         packQuests = readQuests;
         packChapters = readChapters;
+        leftOutQuests = leftOut;
         packIssues = List.copyOf(collected);
         absentPacks = skippedPacks;
         // D1: the editor's custom content joins here, after the datapack filters.
@@ -810,15 +821,14 @@ public final class QuestDefinitions {
         if (kept.size() == quest.rewards().size()) {
             return quest;
         }
-        return new Quest(quest.id(), quest.title(), quest.description(), quest.icon(), quest.prerequisites(),
-                quest.objectives(), List.copyOf(kept), quest.scope(), quest.visibleGate(), quest.modAbsent());
+        return quest.withRewards(kept);
     }
 
     // --- validation --------------------------------------------------------
 
     /** The definitions that go on to validation, after the namespace and presence filters. */
     private record Candidates(Map<Identifier, Quest> quests, Map<Identifier, Chapter> chapters,
-                              Map<String, Integer> absentPacks) {
+                              Map<String, Integer> absentPacks, Set<Identifier> leftOut) {
     }
 
     /**
@@ -855,7 +865,7 @@ public final class QuestDefinitions {
         chapterCandidates.keySet().forEach(decide);
         questCandidates.keySet().forEach(decide);
         if (!present.containsValue(Boolean.FALSE)) {
-            return new Candidates(questCandidates, chapterCandidates, Map.of());
+            return fitted(questCandidates, chapterCandidates, Map.of(), presence);
         }
 
         Map<Identifier, Chapter> chapters = new LinkedHashMap<>();
@@ -892,7 +902,14 @@ public final class QuestDefinitions {
                         + "({} quest(s) skipped).", namespace, skipped.get(namespace));
             }
         });
-        return new Candidates(quests, chapters, Collections.unmodifiableMap(skipped));
+        return fitted(quests, chapters, Collections.unmodifiableMap(skipped), presence);
+    }
+
+    /** The candidates that fit the installed mods (see {@link ModFilter}). */
+    private static Candidates fitted(Map<Identifier, Quest> quests, Map<Identifier, Chapter> chapters,
+                                     Map<String, Integer> absentPacks, Presence presence) {
+        ModFilter.Fitted fitted = ModFilter.apply(quests, chapters, presence::modLoaded);
+        return new Candidates(fitted.quests(), fitted.chapters(), absentPacks, fitted.leftOut());
     }
 
     private static void reserved(Identifier id, String kind, List<ValidationIssue> collected) {
@@ -1106,7 +1123,8 @@ public final class QuestDefinitions {
 
     /**
      * AUD-23: {@code neroquests:gate} and {@code neroquests:reputation} rewards write ecosystem-wide state
-     * (progression gates, faction standing), so only quests of the {@code neroquests} namespace may carry
+     * (progression gates, faction standing) and {@code neroquests:relay_stage} moves the
+     * built-in story on for the whole world, so only quests of the {@code neroquests} namespace may carry
      * them. Returns the first such reward type in a quest of any other namespace, or null when the quest
      * is fine.
      */
@@ -1116,7 +1134,8 @@ public final class QuestDefinitions {
         }
         for (RewardSpec reward : quest.rewards()) {
             Identifier type = reward.typeId();
-            if (GateReward.TYPE_ID.equals(type) || ReputationReward.TYPE_ID.equals(type)) {
+            if (GateReward.TYPE_ID.equals(type) || ReputationReward.TYPE_ID.equals(type)
+                    || RelayStageReward.TYPE_ID.equals(type)) {
                 return type;
             }
         }

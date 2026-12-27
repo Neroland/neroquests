@@ -1,0 +1,14 @@
+{
+  "title": "quest.neroquests.story_4_answer.gather_the_voices.title",
+  "description": "quest.neroquests.story_4_answer.gather_the_voices.desc",
+  "icon": "minecraft:amethyst_cluster",
+  "prerequisites": ["neroquests:story_4_answer/raise_the_mast"],
+  "objectives": [
+    { "type": "neroquests:voices", "needed": 8 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 400 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_4_answer.gather_the_voices.signal" },
+  "scope": "server"
+}

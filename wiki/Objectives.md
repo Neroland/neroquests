@@ -19,8 +19,8 @@ behaviour:
 
 | Style | How it moves | Can it go down? | Types |
 | --- | --- | --- | --- |
-| **Measured** | Recounted from the world as it is right now | Only `collect_item` | `collect_item`, `reach_dimension`, `visit_structure`, `gate_open`, `quest_complete` |
-| **Counted** | Adds up as events happen | No | `craft_item`, `kill_entity`, `custom_event`, `economy` |
+| **Measured** | Recounted from the world as it is right now | Only `collect_item` | `collect_item`, `reach_dimension`, `visit_structure`, `gate_open`, `quest_complete`, `voices` |
+| **Counted** | Adds up as events happen | No | `craft_item`, `kill_entity`, `custom_event`, `economy`, `supply_relay`, `use_relay` |
 | **Confirmed** | Ticked by a quest author with a command | No | `manual` |
 
 A **measured** objective is recomputed rather than tallied, which makes it impossible to farm — you
@@ -278,6 +278,46 @@ available to that player. If the quest has other objectives it completes once th
 may run the command — a player who may author quests ([Editor permissions](Editor-Permissions.md)), at
 most 10 times a minute, or the console — is decided on the server every time. In a custom quest the
 `label` is the author's own plain text instead of a translation key. Each use is counted in the log; the log never names who.
+
+### `neroquests:voices`
+
+```json
+{ "type": "neroquests:voices", "needed": 8 }
+```
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `needed` | integer | yes | How many voices the world's Signal Relays must have (1 to 256). |
+
+Voices belong to the world and come from [`neroquests:voice`](Rewards.md#neroquestsvoice) rewards. When the installed mods
+can bring fewer than `needed`, all of them are enough.
+
+### `neroquests:supply_relay`
+
+```json
+{ "type": "neroquests:supply_relay", "item": "minecraft:redstone", "count": 256 }
+```
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `item` | item id | one of | The item to bring. |
+| `tag` | item tag id | one of | Any item in the tag (no `#` prefix). |
+| `count` | integer | no (1) | How many. |
+
+Use a [Signal Relay](Signal-Relay.md) while holding a matching item. The relay takes only what is still missing, a stack at
+a time. On a server-scope quest everybody fills the same counter, and nothing records who brought what.
+
+![Building the relay in the demo world](https://raw.githubusercontent.com/Neroland/neroquests/main/art/demo/neroquests_demo_answer_the_signal.png)
+
+### `neroquests:use_relay`
+
+```json
+{ "type": "neroquests:use_relay", "action": "listen" }
+```
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `action` | `listen` or `send` | yes | What the player has to do at a Signal Relay. |
 
 ## Server-scoped quests
 

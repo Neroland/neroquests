@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.end_of_the_trail.title",
+  "description": "quest.neroquests.story_3_dark.end_of_the_trail.desc",
+  "icon": "neroruins:origin_lodestar",
+  "requires_mods": ["neroruins", "nerospace"],
+  "prerequisites": ["neroquests:story_3_dark/the_burning_world"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroruins:trail/complete" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 600 },
+    { "type": "neroquests:currency", "amount": 500 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.mira", "text": "quest.neroquests.story_3_dark.end_of_the_trail.signal" },
+  "scope": "player"
+}

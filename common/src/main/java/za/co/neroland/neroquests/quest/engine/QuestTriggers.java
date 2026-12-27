@@ -33,6 +33,7 @@ import za.co.neroland.neroquests.quest.QuestScope;
 import za.co.neroland.neroquests.quest.reward.CurrencyPayouts;
 import za.co.neroland.neroquests.quest.reward.OwedDelivery;
 import za.co.neroland.neroquests.quest.reward.RewardLog;
+import za.co.neroland.neroquests.signal.SignalShow;
 
 /**
  * The loader-agnostic front door to {@link QuestEngine}: every source of "something happened"
@@ -255,6 +256,7 @@ public final class QuestTriggers {
         resetSafely("QuestCommands", () -> QuestCommands.serverStopped());
         resetSafely("MissingContent", () -> MissingContent.reset());
         resetSafely("RewardLog", () -> RewardLog.reset());
+        resetSafely("SignalShow", () -> SignalShow.serverStopped());
         resetSafely("SeenChannels", () -> SeenChannels.reset());
     }
 
