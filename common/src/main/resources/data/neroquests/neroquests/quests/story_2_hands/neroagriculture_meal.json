@@ -5,7 +5,7 @@
   "requires_mods": "neroagriculture",
   "prerequisites": ["neroquests:story_2_hands/neroagriculture"],
   "objectives": [
-    { "type": "neroquests:gate_open", "gate": "neroagriculture:first_meal" }
+    { "type": "neroquests:gate_open", "gate": "neroagriculture:first_meal_served" }
   ],
   "rewards": [
     { "type": "neroquests:xp", "amount": 150 },
