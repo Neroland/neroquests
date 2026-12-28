@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Make the Signal Relay and the Answering Light: textures, models, block states, items, recipes, drops and tags.
 
-Everything is written from the tables below, so edit this file and run it again; never edit what it writes. Needs
-Pillow, and numpy for ``--preview``.
+Everything is written from the tables below, so edit this file and run it again; never edit what it writes. The block
+textures are finished by ``neroland_style.py``. Needs Pillow, and numpy for ``--preview``.
 
 Usage, from the repo root:
     python3 tools/gen_signal_assets.py            # write everything
@@ -16,9 +16,12 @@ import json
 import math
 import random
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image
+
+from neroland_style import save_block
 
 REPO = Path(__file__).resolve().parents[1]
 MAIN = REPO / "common" / "src" / "main"
@@ -158,6 +161,15 @@ TEXTURES = {
     "signal_glow_violet": lambda: glow(VIOLET, "violet"),
     "signal_glow_gold": lambda: glow(GOLD, "gold"),
 }
+
+
+def texture_png(name):
+    """A block texture as PNG bytes, finished in the Neroland block style and marked."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / (name + ".png")
+        save_block(TEXTURES[name](), str(path), "neroquests")
+        return path.read_bytes()
+
 
 # --- Models ---------------------------------------------------------------------------------------------------------
 
@@ -383,10 +395,8 @@ def files():
     def write(path, value):
         out[path] = (json.dumps(value, indent=2) + "\n").encode()
 
-    for name, paint in TEXTURES.items():
-        data = io.BytesIO()
-        paint().save(data, "PNG")
-        out[ASSETS / "textures/block" / (name + ".png")] = data.getvalue()
+    for name in TEXTURES:
+        out[ASSETS / "textures/block" / (name + ".png")] = texture_png(name)
     for name, model in MODELS.items():
         write(ASSETS / "models/block" / (name + ".json"), model)
     write(ASSETS / "blockstates/signal_relay.json", {"variants": {
@@ -463,7 +473,8 @@ def draw(model, size, unit, middle):
     big, scale = size * 2, unit * 2
     colour = np.zeros((big, big, 4), np.float32)
     depth = np.full((big, big), -1e9, np.float32)
-    texture = {k: np.asarray(TEXTURES[v.rsplit("/", 1)[1]](), np.float32) for k, v in model["textures"].items()}
+    texture = {k: np.asarray(Image.open(io.BytesIO(texture_png(v.rsplit("/", 1)[1]))).convert("RGBA"), np.float32)
+               for k, v in model["textures"].items()}
 
     def screen(p):
         v = np.array(p, float) - np.array([8.0, middle, 8.0])

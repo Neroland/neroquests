@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-28
+
+### Changed
+
+- The Signal Relay and the Answering Light have new shading: their hull and brass are brighter. Every block keeps
+  its own colours. The relay's screens and the glowing parts of both blocks are unchanged.
+- Requires Neroland Core 1.39.2.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check`), which
+  `tools/gen_signal_assets.py` uses for every texture it writes.
+
 ## [0.13.0] - 2026-12-28
 
 ### Added
