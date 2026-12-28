@@ -93,6 +93,45 @@
       ]
     },
     {
+      "slug": "relays",
+      "camera": [
+        40,
+        3.2,
+        15
+      ],
+      "target": [
+        40,
+        2.2,
+        7
+      ]
+    },
+    {
+      "slug": "relay_answered",
+      "camera": [
+        46.5,
+        2.6,
+        11.5
+      ],
+      "target": [
+        44.3,
+        2.2,
+        8.3
+      ]
+    },
+    {
+      "slug": "answer_the_signal",
+      "camera": [
+        39.5,
+        2.6,
+        15
+      ],
+      "target": [
+        39.5,
+        2.2,
+        21
+      ]
+    },
+    {
       "slug": "books_screen",
       "camera": [
         5.5,

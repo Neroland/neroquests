@@ -1,0 +1,14 @@
+{
+  "title": "quest.neroquests.story_2_hands.too_faint.title",
+  "description": "quest.neroquests.story_2_hands.too_faint.desc",
+  "icon": "neroquests:signal_relay",
+  "prerequisites": ["neroquests:story_1_echo/play_it_back"],
+  "objectives": [
+    { "type": "neroquests:use_relay", "action": "listen" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 80 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.mira", "text": "quest.neroquests.story_2_hands.too_faint.signal" },
+  "scope": "player"
+}

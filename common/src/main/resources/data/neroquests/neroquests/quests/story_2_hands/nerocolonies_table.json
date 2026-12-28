@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerocolonies_table.title",
+  "description": "quest.neroquests.story_2_hands.nerocolonies_table.desc",
+  "icon": "nerocolonies:storage_crate",
+  "requires_mods": "nerocolonies",
+  "prerequisites": ["neroquests:story_2_hands/nerocolonies"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerocolonies:food_secure" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 150 },
+    { "type": "neroquests:currency", "amount": 120 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerocolonies" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_2_hands.nerocolonies_table.signal" },
+  "scope": "player"
+}

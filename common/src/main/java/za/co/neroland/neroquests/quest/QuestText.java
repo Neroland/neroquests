@@ -30,6 +30,16 @@ public final class QuestText {
         return text(quest.source(), quest.description());
     }
 
+    /** Who speaks on a recording. */
+    public static Component speaker(Transmission recording) {
+        return Component.translatable(recording.speaker());
+    }
+
+    /** What a recording says. */
+    public static Component text(Transmission recording) {
+        return Component.translatable(recording.text());
+    }
+
     /** A chapter's title. */
     public static Component title(Chapter chapter) {
         return text(chapter.source(), chapter.title());

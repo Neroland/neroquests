@@ -1,0 +1,15 @@
+{
+  "title": "quest.neroquests.story_3_dark.something_that_looks_back.title",
+  "description": "quest.neroquests.story_3_dark.something_that_looks_back.desc",
+  "icon": "minecraft:ender_eye",
+  "prerequisites": ["neroquests:story_3_dark/old_fires"],
+  "objectives": [
+    { "type": "neroquests:craft_item", "item": "minecraft:ender_eye", "count": 8 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 150 },
+    { "type": "neroquests:currency", "amount": 100 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_3_dark.something_that_looks_back.signal" },
+  "scope": "player"
+}

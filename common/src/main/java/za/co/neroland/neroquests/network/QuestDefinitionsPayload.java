@@ -162,9 +162,7 @@ public record QuestDefinitionsPayload(int syncId, int page, int pages, String ed
 
     /** {@link #quest(Quest)} with extra server-resolved fields merged into the body ({@code null} for none). */
     public static Optional<Entry> quest(Quest quest, JsonObject extra) {
-        Quest.Data data = new Quest.Data(quest.title(), quest.description(), quest.icon(), quest.prerequisites(),
-                quest.objectives(), quest.rewards(), quest.scope(), quest.visibleGate());
-        return encode(Quest.DATA_CODEC, data, quest.id(), Kind.QUEST, quest.source(), quest.modAbsent(), extra);
+        return encode(Quest.DATA_CODEC, quest.toData(), quest.id(), Kind.QUEST, quest.source(), quest.modAbsent(), extra);
     }
 
     /** A chapter as a wire entry (with the given entry list), or empty (logged) if it cannot be encoded. */

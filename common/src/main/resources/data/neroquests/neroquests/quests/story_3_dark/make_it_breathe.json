@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.make_it_breathe.title",
+  "description": "quest.neroquests.story_3_dark.make_it_breathe.desc",
+  "icon": "minecraft:moss_block",
+  "requires_mods": "nerospace",
+  "prerequisites": ["neroquests:story_3_dark/first_light"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerospace:living_world" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 500 },
+    { "type": "neroquests:currency", "amount": 400 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_3_dark.make_it_breathe.signal" },
+  "scope": "player"
+}

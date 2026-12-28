@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerocoasters.title",
+  "description": "quest.neroquests.story_2_hands.nerocoasters.desc",
+  "icon": "nerocoasters:control_desk",
+  "requires_mods": "nerocoasters",
+  "prerequisites": ["neroquests:story_2_hands/hearth"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerocoasters:first_ride_built" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerocoasters" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_2_hands.nerocoasters.signal" },
+  "scope": "player"
+}

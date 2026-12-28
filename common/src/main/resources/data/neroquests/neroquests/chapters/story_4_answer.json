@@ -1,0 +1,11 @@
+{
+  "title": "chapter.neroquests.story_4_answer.title",
+  "icon": "neroquests:answering_light",
+  "quests": [
+    { "quest": "neroquests:story_4_answer/raise_the_mast", "x": 0, "y": 0 },
+    { "quest": "neroquests:story_4_answer/gather_the_voices", "x": 3, "y": 0 },
+    { "quest": "neroquests:story_4_answer/charge_the_array", "x": 6, "y": 0 },
+    { "quest": "neroquests:story_4_answer/send_the_answer", "x": 9, "y": 0 },
+    { "quest": "neroquests:story_4_answer/keep_the_light_on", "x": 12, "y": 0 }
+  ]
+}

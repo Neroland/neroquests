@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.neromaps.title",
+  "description": "quest.neroquests.story_2_hands.neromaps.desc",
+  "icon": "neromaps:atlas",
+  "requires_mods": "neromaps",
+  "prerequisites": ["neroquests:story_2_hands/road"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neromaps:explored/1000" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:neromaps" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_2_hands.neromaps.signal" },
+  "scope": "player"
+}

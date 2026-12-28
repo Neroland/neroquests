@@ -1,5 +1,6 @@
 package za.co.neroland.neroquests.quest.engine;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -478,6 +480,64 @@ public final class QuestEngine {
             }
         }
         return true;
+    }
+
+    /**
+     * One objective a player can work on right now.
+     *
+     * @param remaining how much is still missing, at least 1
+     */
+    public record OpenObjective(Quest quest, ObjectiveSpec objective, int remaining) {
+    }
+
+    /**
+     * The unfinished objectives matching {@code wanted} among the quests {@code player} has open, in quest order. For
+     * blocks that take something from the player: take it, then pass {@link #creditOne} to {@link #evaluate}.
+     */
+    public static List<OpenObjective> openObjectives(ServerPlayer player, Predicate<ObjectiveSpec> wanted) {
+        MinecraftServer server = player.level().getServer();
+        if (server == null || QuestDefinitions.contentChecksPending()) {
+            return List.of();
+        }
+        Map<Identifier, Quest> quests = QuestDefinitions.questsForServer(server);
+        ProgressReconciler.ensure(server);
+        QuestProgressState state = QuestProgressState.get(server);
+        UUID uuid = player.getUUID();
+        if (state.isSuppressed(uuid)) {
+            return List.of();
+        }
+        Set<Identifier> playerCompleted = state.completedQuests(uuid);
+        Set<Identifier> serverCompleted = state.completedServerQuests();
+        Set<Identifier> openGates = null;
+        List<OpenObjective> open = new ArrayList<>();
+        for (Quest quest : quests.values()) {
+            if (quest.objectives().stream().noneMatch(wanted)) {
+                continue;
+            }
+            boolean serverScope = quest.scope() == QuestScope.SERVER;
+            if (openGates == null) {
+                openGates = openGatesFor(player);
+            }
+            if ((serverScope ? serverCompleted : playerCompleted).contains(quest.id())
+                    || !QuestStates.isAvailable(quest, quests, playerCompleted, serverCompleted, openGates)) {
+                continue;
+            }
+            for (int index = 0; index < quest.objectives().size(); index++) {
+                ObjectiveSpec objective = quest.objectives().get(index);
+                int remaining = Math.max(1, objective.target())
+                        - counter(state, uuid, quest.id(), index, serverScope);
+                if (remaining > 0 && wanted.test(objective)) {
+                    open.add(new OpenObjective(quest, objective, remaining));
+                }
+            }
+        }
+        return open;
+    }
+
+    /** A credit of {@code amount} for exactly this objective of this quest. */
+    public static Credit creditOne(OpenObjective open, int amount) {
+        return (objective, context) -> objective == open.objective() && context.quest().equals(open.quest().id())
+                ? amount : 0;
     }
 
     // --- progress-store helpers ---------------------------------------------

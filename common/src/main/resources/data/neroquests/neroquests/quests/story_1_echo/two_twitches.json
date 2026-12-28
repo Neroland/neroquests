@@ -1,0 +1,14 @@
+{
+  "title": "quest.neroquests.story_1_echo.two_twitches.title",
+  "description": "quest.neroquests.story_1_echo.two_twitches.desc",
+  "icon": "minecraft:compass",
+  "prerequisites": ["neroquests:groundwork/iron_age"],
+  "objectives": [
+    { "type": "neroquests:craft_item", "item": "minecraft:compass" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 30 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.signal", "text": "quest.neroquests.story_1_echo.two_twitches.signal" },
+  "scope": "player"
+}

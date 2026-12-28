@@ -15,6 +15,7 @@ a name, IP address, chat line or coordinates.
 | Payout journal | `data/neroquests_payout_journal.json` | crash-safe currency payouts (economy and Core deposits) | game UUID | seconds (removed when the payout returns) | not needed (transient) | yes |
 | Custom quests (`created_by`) | world file `neroquests:custom_quests` + backup | run player-made quests; show "you" to the author | game UUID of the author | until the quest is deleted | yes (own quests) | `created_by` cleared, quest kept |
 | Editor allow-list and lock | inside the custom-quest file | decide who may author | game UUID | until removed by an operator | yes (on the list or not) | yes |
+| Signal Relay progress (voices gathered, stage) | world file `neroquests:signal` + Core backup | show the shared story progress | none | kept | — | — |
 | World completion counts | inside quest progress | completion signals for other mods | none | kept | — | — |
 | Seen event channels, rate-limit buckets, seen chapters, announced unlocks, post-erasure hold, daily custom-reward tally | memory only | editor channel picker, flood limits, app alerts, "Quest Unlocked" notification, erasure safety, custom-quest daily limit | channels: none; others: game UUID | until the player leaves, the UTC day ends (tally) or the server stops | — | never saved; the tally is also dropped on an erasure request |
 

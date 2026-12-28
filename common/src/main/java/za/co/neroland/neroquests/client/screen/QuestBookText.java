@@ -1,6 +1,7 @@
 package za.co.neroland.neroquests.client.screen;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -26,13 +27,20 @@ import za.co.neroland.neroquests.quest.objective.ManualObjective;
 import za.co.neroland.neroquests.quest.objective.VisitStructureObjective;
 import za.co.neroland.neroquests.quest.objective.QuestCompleteObjective;
 import za.co.neroland.neroquests.quest.objective.ReachDimensionObjective;
+import za.co.neroland.neroquests.quest.objective.SupplyRelayObjective;
+import za.co.neroland.neroquests.quest.objective.UseRelayObjective;
+import za.co.neroland.neroquests.quest.objective.VoicesObjective;
 import za.co.neroland.neroquests.quest.reward.CurrencyReward;
 import za.co.neroland.neroquests.quest.reward.GateReward;
 import za.co.neroland.neroquests.quest.reward.ItemReward;
 import za.co.neroland.neroquests.quest.reward.LootTableReward;
 import za.co.neroland.neroquests.quest.reward.ModHookReward;
+import za.co.neroland.neroquests.quest.reward.RelayStageReward;
 import za.co.neroland.neroquests.quest.reward.ReputationReward;
+import za.co.neroland.neroquests.quest.reward.VoiceReward;
 import za.co.neroland.neroquests.quest.reward.XpReward;
+import za.co.neroland.neroquests.registry.ModItems;
+import za.co.neroland.neroquests.signal.Voices;
 
 /**
  * Turns quest data into display text and icons for the quest book. Client-only.
@@ -103,6 +111,15 @@ public final class QuestBookText {
         if (spec instanceof ManualObjective manual) {
             return Component.translatable(G + "objective.manual", QuestText.manualLabel(owner, manual));
         }
+        if (spec instanceof VoicesObjective) {
+            return Component.translatable(G + "objective.voices");
+        }
+        if (spec instanceof SupplyRelayObjective supply) {
+            return Component.translatable(G + "objective.supply_relay", itemTarget(supply.selector()));
+        }
+        if (spec instanceof UseRelayObjective relay) {
+            return Component.translatable(G + "objective.use_relay." + relay.action().id());
+        }
         return Component.translatable(G + "objective.unknown", rawId("type_id", spec.typeId()));
     }
 
@@ -136,6 +153,12 @@ public final class QuestBookText {
         }
         if (spec instanceof ManualObjective) {
             return new ItemStack(Items.WRITABLE_BOOK);
+        }
+        if (spec instanceof SupplyRelayObjective supply) {
+            return targetIcon(supply.selector());
+        }
+        if (spec instanceof UseRelayObjective || spec instanceof VoicesObjective) {
+            return new ItemStack(ModItems.SIGNAL_RELAY.get());
         }
         return ItemStack.EMPTY;
     }
@@ -186,16 +209,25 @@ public final class QuestBookText {
             return Component.translatable(G + "reward.mod_hook", Component.translatableWithFallback(
                     "hook." + gate.getNamespace() + "." + id.replace('/', '.'), gate.toString()));
         }
+        if (spec instanceof VoiceReward voice) {
+            return Component.translatable(G + "reward.voice", Voices.name(voice.voice()));
+        }
+        if (spec instanceof RelayStageReward) {
+            return Component.translatable(G + "reward.relay_stage");
+        }
         return Component.translatable(G + "reward.unknown", rawId("type_id", spec.typeId()));
     }
 
-    /** The display name of an item objective's target — an item name, or {@code #tag}. */
+    /** The display name of an item objective's target — an item name, a named tag, or {@code #tag}. */
     public static Component itemTarget(ItemTarget target) {
         if (target.item().isPresent()) {
             return itemName(target.item().get());
         }
         if (target.tag().isPresent()) {
-            return rawId("target.tag", target.tag().get());
+            // A pack may name its tag ("tag.item.<namespace>.<path>", dots for slashes); otherwise the id shows.
+            Identifier tag = target.tag().get();
+            String key = "tag.item." + tag.getNamespace() + "." + tag.getPath().replace('/', '.');
+            return Language.getInstance().has(key) ? Component.translatable(key) : rawId("target.tag", tag);
         }
         return Component.translatable(G + "target.none");
     }

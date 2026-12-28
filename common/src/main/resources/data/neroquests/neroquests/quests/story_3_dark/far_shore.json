@@ -1,0 +1,15 @@
+{
+  "title": "quest.neroquests.story_3_dark.far_shore.title",
+  "description": "quest.neroquests.story_3_dark.far_shore.desc",
+  "icon": "minecraft:chorus_fruit",
+  "prerequisites": ["neroquests:story_3_dark/edge_of_the_map"],
+  "objectives": [
+    { "type": "neroquests:collect_item", "item": "minecraft:chorus_fruit", "count": 16 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 200 },
+    { "type": "neroquests:currency", "amount": 150 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_3_dark.far_shore.signal" },
+  "scope": "player"
+}

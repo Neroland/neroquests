@@ -1,0 +1,15 @@
+{
+  "title": "quest.neroquests.story_1_echo.raise_the_relay.title",
+  "description": "quest.neroquests.story_1_echo.raise_the_relay.desc",
+  "icon": "neroquests:signal_relay",
+  "prerequisites": ["neroquests:story_1_echo/steady_power"],
+  "objectives": [
+    { "type": "neroquests:craft_item", "item": "neroquests:signal_relay" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 100 },
+    { "type": "neroquests:currency", "amount": 75 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_1_echo.raise_the_relay.signal" },
+  "scope": "player"
+}

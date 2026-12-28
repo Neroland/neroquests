@@ -1,0 +1,14 @@
+{
+  "title": "quest.neroquests.story_1_echo.first_listen.title",
+  "description": "quest.neroquests.story_1_echo.first_listen.desc",
+  "icon": "neroquests:signal_relay",
+  "prerequisites": ["neroquests:story_1_echo/raise_the_relay"],
+  "objectives": [
+    { "type": "neroquests:use_relay", "action": "listen" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 80 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_1_echo.first_listen.signal" },
+  "scope": "player"
+}

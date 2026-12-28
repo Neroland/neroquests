@@ -9,6 +9,7 @@ import net.minecraft.resources.Identifier;
 import za.co.neroland.neroquests.NeroQuestsCommon;
 import za.co.neroland.neroquests.quest.objective.QuestCompleteObjective;
 import za.co.neroland.neroquests.quest.reward.ModHookReward;
+import za.co.neroland.neroquests.quest.reward.VoiceReward;
 
 /**
  * The per-definition rules a quest pack must follow (B2), as pure functions so the loader, the tests
@@ -45,6 +46,9 @@ public final class PackRules {
         }
         if (reason.isEmpty()) {
             reason = literalText(quest);
+        }
+        if (reason.isEmpty()) {
+            reason = foreignVoice(quest);
         }
         return reason;
     }
@@ -122,6 +126,18 @@ public final class PackRules {
                 + "sets \"allow_server_scope\": true");
     }
 
+    /** A pack gives only voices of its own namespace. */
+    public static Optional<String> foreignVoice(Quest quest) {
+        for (RewardSpec reward : quest.rewards()) {
+            if (reward instanceof VoiceReward voice
+                    && !voice.voice().getNamespace().equals(quest.id().getNamespace())) {
+                return Optional.of("voice reward names " + voice.voice() + ", outside the pack's namespace '"
+                        + quest.id().getNamespace() + "'");
+            }
+        }
+        return Optional.empty();
+    }
+
     /** Title and description (when given) must be translation keys, not literal text. */
     public static Optional<String> literalText(Quest quest) {
         if (!isKey(quest.title())) {
@@ -131,6 +147,11 @@ public final class PackRules {
         if (!quest.description().isEmpty() && !isKey(quest.description())) {
             return Optional.of("description must be a translation key (e.g. "
                     + recommendedKey("quest", quest.id(), "desc") + "), not literal text");
+        }
+        Optional<Transmission> transmission = quest.story().transmission();
+        if (transmission.isPresent() && !(isKey(transmission.get().speaker()) && isKey(transmission.get().text()))) {
+            return Optional.of("a transmission's speaker and text must be translation keys (e.g. "
+                    + recommendedKey("quest", quest.id(), "signal") + "), not literal text");
         }
         return Optional.empty();
     }

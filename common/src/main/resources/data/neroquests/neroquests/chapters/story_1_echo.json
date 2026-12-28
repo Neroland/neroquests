@@ -1,0 +1,15 @@
+{
+  "title": "chapter.neroquests.story_1_echo.title",
+  "icon": "minecraft:compass",
+  "quests": [
+    { "quest": "neroquests:story_1_echo/two_twitches", "x": 0, "y": 0 },
+    { "quest": "neroquests:story_1_echo/listening_post", "x": 2, "y": 0 },
+    { "quest": "neroquests:story_1_echo/buried_recorder", "x": 4, "y": 0 },
+    { "quest": "neroquests:story_1_echo/old_logs", "x": 4, "y": 2 },
+    { "quest": "neroquests:story_1_echo/steady_power", "x": 6, "y": 0 },
+    { "quest": "neroquests:story_1_echo/raise_the_relay", "x": 8, "y": 0 },
+    { "quest": "neroquests:story_1_echo/first_listen", "x": 10, "y": 0 },
+    { "quest": "neroquests:story_1_echo/measure_the_silence", "x": 12, "y": 0 },
+    { "quest": "neroquests:story_1_echo/play_it_back", "x": 14, "y": 0 }
+  ]
+}

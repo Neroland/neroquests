@@ -23,8 +23,10 @@ make a new one whenever you want a fresh copy.
 | What This Book Is | A barrel of crafting tables | Take one: holding a crafting table finishes this quest |
 | First Tools | A crafting table and a barrel of logs and cobblestone | Hold 16 logs, then craft a crafting table and a stone pickaxe |
 | Light the Dark | A crafting table and a barrel of coal and sticks | After First Tools, hold 8 coal and craft 16 torches |
+| Signal Relay | Four [Signal Relays](Signal-Relay.md), one for each stage of the story | Walk along them from left to right to see the relay grow |
+| The Long Signal | A barrel with Signal Relays and an Answering Light on a pedestal | Take a relay, place it and use it with an empty hand to listen |
 
-NeroQuests adds no blocks of its own, so the hall is built from vanilla ones. The quests are the real ones: you do them
+The hall is built from vanilla blocks. The quests are the real ones: you do them
 yourself, they pay their normal rewards, and nothing is completed for you in advance. Open the quest book after each
 bench to see it ticked off. The items have to be crafted, not taken from the creative inventory, wherever a quest says
 craft.
@@ -32,6 +34,8 @@ craft.
 ![The study with the quest book](https://raw.githubusercontent.com/Neroland/neroquests/main/art/demo/neroquests_demo_study.png)
 
 ![The Groundwork chapter as a wall chart](https://raw.githubusercontent.com/Neroland/neroquests/main/art/demo/neroquests_demo_chart.png)
+
+![The four stages of a Signal Relay](https://raw.githubusercontent.com/Neroland/neroquests/main/art/demo/neroquests_demo_relays.png)
 
 ![The First Tools bench](https://raw.githubusercontent.com/Neroland/neroquests/main/art/demo/neroquests_demo_first_tools.png)
 

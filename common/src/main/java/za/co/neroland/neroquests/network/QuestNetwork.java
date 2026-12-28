@@ -14,6 +14,7 @@ import za.co.neroland.neroquests.client.ClientEditor;
 import za.co.neroland.neroquests.client.ClientQuestDefinitions;
 import za.co.neroland.neroquests.client.ClientQuestProgress;
 import za.co.neroland.neroquests.client.ClientQuestUnlocks;
+import za.co.neroland.neroquests.client.ClientRecordings;
 import za.co.neroland.neroquests.platform.Services;
 
 /**
@@ -97,6 +98,7 @@ public final class QuestNetwork {
         clientbound(QuestProgressPayload.TYPE, QuestProgressPayload.STREAM_CODEC,
                 ClientQuestProgress::accept);
         // The top-left "Quest Unlocked" notification (a plain-data queue, safe on a dedicated server).
+        clientbound(RecordingPayload.TYPE, RecordingPayload.STREAM_CODEC, ClientRecordings::accept);
         clientbound(QuestUnlockedPayload.TYPE, QuestUnlockedPayload.STREAM_CODEC, ClientQuestUnlocks::accept);
         // E1: the quest editor. The reply is a plain-data mirror update (safe on a dedicated server).
         clientbound(EditorPayloads.Result.TYPE, EditorPayloads.Result.STREAM_CODEC, ClientEditor::accept);
@@ -132,6 +134,7 @@ public final class QuestNetwork {
         ClientQuestDefinitions.clear();
         ClientQuestProgress.clear();
         ClientQuestUnlocks.clear();
+        ClientRecordings.clear();
         ClientEditor.clear();
     }
 }

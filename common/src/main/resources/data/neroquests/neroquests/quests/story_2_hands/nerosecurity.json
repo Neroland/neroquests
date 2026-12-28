@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerosecurity.title",
+  "description": "quest.neroquests.story_2_hands.nerosecurity.desc",
+  "icon": "nerosecurity:security_hub",
+  "requires_mods": "nerosecurity",
+  "prerequisites": ["neroquests:story_2_hands/deep"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerosecurity:installation_online" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerosecurity" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_2_hands.nerosecurity.signal" },
+  "scope": "player"
+}

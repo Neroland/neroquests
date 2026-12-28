@@ -46,6 +46,11 @@ Put every key in `assets/<modid>/lang/en_us.json`.
   listed in a chapter with `"allow_server_scope": true`.
 - Want the chapter visible (greyed, with a badge) when your mod is missing? Set
   `"show_when_absent": true` on it. Otherwise nothing of your pack shows without your mod.
+- Want your mod to bring a voice to [The Long Signal](The-Long-Signal.md)? Give a quest a
+  `{ "type": "neroquests:voice", "voice": "<modid>:<id>" }` reward. Bring it with something
+  every player can do, because on an installation with fewer than eight voices the finale asks for all of them.
+- A quest that needs another mod as well can say so with `requires_mods`, see
+  [Quest format](Quest-Format.md#quests-that-fit-the-installed-mods).
 - Never use the `neroquests` namespace. Only NeroQuests' own mod files may define quests there: a
   **datapack** file in that namespace is dropped, and a datapack copy of one of NeroQuests' own quests is
   ignored (the original loads), both reported in `/neroquests reload-check`.
@@ -106,8 +111,9 @@ class QuestPackTest {
     static final String NAMESPACE = "mymod";
     static final Path ROOT = Path.of("src/main/resources");
     static final Set<String> OBJECTIVES = Set.of("collect_item", "craft_item", "kill_entity", "reach_dimension",
-            "visit_structure", "gate_open", "quest_complete", "custom_event", "economy", "manual");
-    static final Set<String> REWARDS = Set.of("item", "xp", "currency", "mod_hook");
+            "visit_structure", "gate_open", "quest_complete", "custom_event", "economy", "manual", "voices",
+            "supply_relay", "use_relay");
+    static final Set<String> REWARDS = Set.of("item", "xp", "currency", "mod_hook", "voice");
     static final String KEY = "[a-z0-9_-]+(\\.[a-z0-9_-]+)+";
 
     @Test

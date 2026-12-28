@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerocreatures_nest.title",
+  "description": "quest.neroquests.story_2_hands.nerocreatures_nest.desc",
+  "icon": "minecraft:turtle_egg",
+  "requires_mods": "nerocreatures",
+  "prerequisites": ["neroquests:story_2_hands/nerocreatures"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerocreatures:first_wild_nest" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 150 },
+    { "type": "neroquests:currency", "amount": 120 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_2_hands.nerocreatures_nest.signal" },
+  "scope": "player"
+}

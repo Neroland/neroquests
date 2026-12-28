@@ -37,6 +37,12 @@ Pressing the same key again while the book is open closes it.
   and the reward list. Scroll it with the mouse wheel. **Esc** goes back to the graph; **Esc** again
   closes the book.
 
+### Recordings
+
+A finished quest that played a recording keeps it on its detail page, under the objectives.
+
+![A finished quest with its recording](https://raw.githubusercontent.com/Neroland/neroquests/main/art/gallery/neroquests_gallery_10_recording_on_a_quest.png)
+
 ### Skipped objectives
 
 An objective marked **Skipped** needs something from a mod that is not installed on this server, such as

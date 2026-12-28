@@ -108,10 +108,12 @@ class BundledContentTest {
         assertFalse(chapters.isEmpty(), "no bundled chapters found");
     }
 
-    /** I1: the spine is 28 quests after the three colony quests moved to the NeroColonies pack. */
+    /** I1: the spine is 28 quests after the three colony quests moved to the NeroColonies pack, plus the Long Signal. */
     @Test
     void spineCountAfterColonyQuestsMoved() {
-        assertEquals(28, quests.size(), "spine quest count");
+        long story = quests.keySet().stream().filter(id -> id.getPath().startsWith("story_")).count();
+        assertEquals(28, quests.size() - story, "spine quest count");
+        assertEquals(62, story, "Long Signal quest count");
         for (String moved : List.of("breathing_room", "full_larder", "settled_ground")) {
             assertFalse(quests.containsKey(Identifier.fromNamespaceAndPath(NAMESPACE, "space_race/" + moved)),
                     moved + " now lives in the NeroColonies pack");
@@ -227,7 +229,8 @@ class BundledContentTest {
     void questsThatNeedAnotherModAreHiddenUntilItShowsUp() {
         List<String> problems = new ArrayList<>();
         quests.forEach((id, quest) -> {
-            if (quest.visibleGate().isPresent()) {
+            // A quest that names the mods it needs is left out of the book without them.
+            if (quest.visibleGate().isPresent() || !quest.story().requiresMods().isEmpty()) {
                 return;
             }
             for (ObjectiveSpec objective : quest.objectives()) {

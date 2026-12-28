@@ -1,0 +1,18 @@
+{
+  "title": "quest.neroquests.story_4_answer.send_the_answer.title",
+  "description": "quest.neroquests.story_4_answer.send_the_answer.desc",
+  "description_variants": [
+    { "requires_mods": "neroruins", "text": "quest.neroquests.story_4_answer.send_the_answer.desc.neroruins" }
+  ],
+  "icon": "minecraft:lodestone",
+  "prerequisites": ["neroquests:story_4_answer/charge_the_array"],
+  "objectives": [
+    { "type": "neroquests:use_relay", "action": "send" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 1000 },
+    { "type": "neroquests:relay_stage", "stage": 3 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.signal", "text": "quest.neroquests.story_4_answer.send_the_answer.signal" },
+  "scope": "server"
+}

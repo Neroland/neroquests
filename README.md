@@ -2,7 +2,7 @@
 
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-NeroQuests requires **Neroland Core 1.37.3 or newer** (below 2.0) on the same Minecraft version and loader.
+NeroQuests requires **Neroland Core 1.39.1 or newer** (below 2.0) on the same Minecraft version and loader.
 
 | Minecraft | Fabric | Forge | NeoForge |
 | --- | --- | --- | --- |
@@ -18,6 +18,8 @@ A native, datapack-driven quest engine for the Neroland ecosystem:
 - **Quests and chapters as datapack JSON**, read by an in-game **quest book** with a chapter graph.
 - **A built-in story line** — three chapters, 28 quests (Groundwork, Industrial Age with a market row,
   The Space Race) — that a pack can extend, rebalance or replace.
+- **The Long Signal:** a four-chapter story across every Neroland mod that is installed, with a world-wide finale and
+  the Signal Relay block. It needs none of the other mods. See [The Long Signal](wiki/The-Long-Signal.md).
 - **Quest packs from other mods:** a mod ships its own quests as data files in its jar — no dependency
   either way — and they appear in the book only while that mod is installed. Eleven Neroland mods ship
   a chapter (see [Sibling chapters](wiki/Sibling-Chapters.md)); to ship your own, see
@@ -26,10 +28,10 @@ A native, datapack-driven quest engine for the Neroland ecosystem:
   allow-list; lockable) build their own chapters and quests in the quest book — graph, objectives,
   rewards within server caps, a three-step first quest. Built-in and mod-pack quests stay read-only.
   See [Quest editor](wiki/Quest-Editor.md) and [Editor permissions](wiki/Editor-Permissions.md).
-- **Ten objective types:** `collect_item` (optionally a hand-in), `craft_item`, `kill_entity`,
-  `reach_dimension`, `visit_structure`, `quest_complete`, `gate_open`, `custom_event`, `economy` and
-  `manual`.
-- **Seven reward types:** `item`, `xp`, `currency`, `loot_table`, `mod_hook`, `reputation` and `gate`,
+- **Thirteen objective types:** `collect_item` (optionally a hand-in), `craft_item`, `kill_entity`,
+  `reach_dimension`, `visit_structure`, `quest_complete`, `gate_open`, `custom_event`, `economy`,
+  `manual`, `voices`, `supply_relay` and `use_relay`.
+- **Nine reward types:** `item`, `xp`, `currency`, `loot_table`, `mod_hook`, `reputation`, `gate`, `voice` and `relay_stage`,
   each paid at most once per player, with undeliverable rewards kept until the player can take them.
 - **Daily contracts** paid from the server economy's budget, and optional **NeroEconomy** payouts.
 - `/neroquests` operator commands, per-player and world-wide progress, anonymous completion signals
@@ -44,7 +46,7 @@ A native, datapack-driven quest engine for the Neroland ecosystem:
 - **Fabric, Forge and NeoForge:** Minecraft 1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8,
   1.21.9–1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1 (26.1 and 26.1.1 on NeoForge's beta loaders)
 - **Java:** 17 for Minecraft 1.20 through 1.20.4, 21 for the rest of 1.x and 25 for 26.x
-- **Requires:** Neroland Core 1.37.3 or later (below 2.0.0)
+- **Requires:** Neroland Core 1.39.1 or later (below 2.0.0)
 - Mod id: `neroquests` · package `za.co.neroland.neroquests`
 
 ## Layout

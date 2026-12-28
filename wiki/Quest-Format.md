@@ -61,6 +61,45 @@ store. Spine and pack quests can never be changed, hidden, deleted or re-rewarde
 | `rewards` | list of rewards | no | `[]` | Granted once per player, on completion, in order. |
 | `scope` | `player` \| `server` | no | `player` | `player` — everyone completes it for themselves. `server` — one shared completion for the whole world (a "world log" quest). |
 | `visible_gate` | gate id | no | none | A Neroland Core progression gate. While it is closed for a player the quest is hidden from them entirely. |
+| `requires_mods` | mod id, list, or object | no | none | The quest exists only with these mods, see [Quests that fit the installed mods](#quests-that-fit-the-installed-mods). |
+| `prerequisites_needed` | integer | no | `0` | How many of the `prerequisites` have to be complete. `0` means all of them. |
+| `transmission` | object | no | none | A recording that plays when the quest completes. |
+| `description_variants` | list | no | `[]` | Other descriptions for certain mods. |
+
+### Quests that fit the installed mods
+
+These optional fields let one story change with the mods that are installed.
+[The Long Signal](The-Long-Signal.md) is built with them, and any pack may use them.
+
+```json
+{
+  "title": "quest.mypack.story.old_logs.title",
+  "description": "quest.mypack.story.old_logs.desc",
+  "description_variants": [
+    { "requires_mods": "nerospace", "text": "quest.mypack.story.old_logs.desc.nerospace" }
+  ],
+  "requires_mods": { "all": ["neroruins"], "none": ["othermod"] },
+  "prerequisites": ["mypack:story/start", "mypack:story/side_a", "mypack:story/side_b"],
+  "prerequisites_needed": 2,
+  "transmission": {
+    "speaker": "speaker.mypack.captain",
+    "text": "quest.mypack.story.old_logs.signal",
+    "variants": [
+      { "requires_mods": "nerospace", "text": "quest.mypack.story.old_logs.signal.nerospace" }
+    ]
+  },
+  "objectives": [{ "type": "neroquests:craft_item", "item": "minecraft:book" }]
+}
+```
+
+- **`requires_mods`** is one mod id, a list (all of them are needed), or an object with `all`, `any` and `none`. A quest
+  whose mods are missing is left out without a warning. Quests that had it as a prerequisite wait for *its* prerequisites
+  instead, so a chain never breaks.
+- **`prerequisites_needed`** lets a quest open after any three of ten others. When fewer are left on an installation, all
+  that are left are needed.
+- **`transmission`** is shown as a card when the quest completes, and stays on the finished quest's page in the book.
+  `speaker` and `text` must be translation keys.
+- **Variants** are tried in order and the first that fits wins, so put the most particular one first.
 
 ## Chapter file
 
@@ -94,7 +133,7 @@ own namespace's quests.
 
 ## Objective types
 
-An objective is `{ "type": "<id>", ... }`. Ten types ship. [Objectives](Objectives.md) has the full
+An objective is `{ "type": "<id>", ... }`. Thirteen types ship. [Objectives](Objectives.md) has the full
 behaviour of each (how progress moves, server scope, missing content).
 
 | Type | Done when | Fields (`*` = required) |
@@ -109,6 +148,9 @@ behaviour of each (how progress moves, server scope, missing content).
 | `neroquests:custom_event` | A mod published a matching threshold crossing | `channel`*, `event_scope`, `direction` (`any`), `min_value`, `max_value`, `count` (1), `audience` (`world`) |
 | `neroquests:economy` | You sold, bought or earned on the server economy (needs an economy mod) | `event`* (`sold` \| `bought` \| `earned`), `item` \| `tag`, `count` (1) |
 | `neroquests:manual` | A quest author confirmed it for you | `label`* (a translation key shown as the objective's text) |
+| `neroquests:voices` | The world's Signal Relays have this many voices | `needed`* |
+| `neroquests:supply_relay` | This many matching items were brought to a [Signal Relay](Signal-Relay.md) | `item`* \| `tag`*, `count` (1) |
+| `neroquests:use_relay` | You listened at a Signal Relay, or sent the answer | `action`* (`listen` \| `send`) |
 
 `*` with `|` means **exactly one** of the two. Tags are written without `#`. Counts are integers ≥ 1.
 
@@ -146,7 +188,7 @@ publishing mod's id; for a pack quest the channel counts as present whenever the
 
 ## Reward types
 
-A reward is `{ "type": "<id>", ... }`. Seven types ship. [Rewards](Rewards.md) has the full behaviour
+A reward is `{ "type": "<id>", ... }`. Nine types ship. [Rewards](Rewards.md) has the full behaviour
 (order, kept rewards, server scope, degradation).
 
 | Type | Pays out | Fields (`*` = required) | Allowed for |
@@ -158,6 +200,8 @@ A reward is `{ "type": "<id>", ... }`. Seven types ship. [Rewards](Rewards.md) h
 | `neroquests:mod_hook` | Tells your mod "this player finished it" (see below) | `gate`* — `<own namespace>:hook/<id>` | spine and packs |
 | `neroquests:gate` | Opens a Neroland Core progression gate | `gate`* | spine only |
 | `neroquests:reputation` | Standing with a faction | `faction`*, `amount`* | spine only |
+| `neroquests:voice` | Brings a voice to the world's Signal Relays | `voice`* — an id of the quest's own namespace | spine and packs |
+| `neroquests:relay_stage` | Raises the world's Signal Relays to a stage | `stage`* (1–3) | server-scope quests of the spine only |
 
 Rewards are paid **once per player per quest** — a revoke and re-completion does not pay again
 unless an operator asks for it — and each reward is isolated, so one that fails never stops the rest.
@@ -229,7 +273,8 @@ the smallest sensible thing is dropped, and `/neroquests reload-check` lists it 
 | No `neroquests:gate` or `neroquests:reputation` rewards — packs record progress, they never unlock it | Quest dropped |
 | `"scope": "server"` only when a chapter **of the same namespace** lists the quest and sets `"allow_server_scope": true` | Quest dropped |
 | Prerequisites and `quest_complete` objectives may name only quests of the **same namespace** or the `neroquests` spine | Quest dropped |
-| `title` and `description` must be translation keys (lower-case, digits, `_ . -`, at least one dot) — not literal text | Quest dropped |
+| A `voice` reward names a voice of its own namespace | Quest dropped |
+| `title`, `description` and a transmission's `speaker` and `text` must be translation keys (lower-case, digits, `_ . -`, at least one dot) — not literal text | Quest dropped |
 | A chapter's `title` must be a translation key | Chapter dropped |
 | A chapter may list only quests of its own namespace | That entry ignored |
 

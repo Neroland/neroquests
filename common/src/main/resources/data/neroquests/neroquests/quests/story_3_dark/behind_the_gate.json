@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.behind_the_gate.title",
+  "description": "quest.neroquests.story_3_dark.behind_the_gate.desc",
+  "icon": "neroruins:precursor_gate_core",
+  "requires_mods": "neroruins",
+  "prerequisites": ["neroquests:story_3_dark/the_first_vault"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroruins:first_site_cleared" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 300 },
+    { "type": "neroquests:currency", "amount": 250 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_3_dark.behind_the_gate.signal" },
+  "scope": "player"
+}

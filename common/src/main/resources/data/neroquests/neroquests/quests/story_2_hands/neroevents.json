@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.neroevents.title",
+  "description": "quest.neroquests.story_2_hands.neroevents.desc",
+  "icon": "neroevents:event_console",
+  "requires_mods": "neroevents",
+  "prerequisites": ["neroquests:story_2_hands/road"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroevents:first_participation" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:neroevents" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_2_hands.neroevents.signal" },
+  "scope": "player"
+}

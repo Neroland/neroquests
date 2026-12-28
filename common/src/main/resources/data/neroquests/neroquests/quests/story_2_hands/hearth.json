@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.hearth.title",
+  "description": "quest.neroquests.story_2_hands.hearth.desc",
+  "icon": "minecraft:bread",
+  "prerequisites": ["neroquests:story_2_hands/too_faint"],
+  "objectives": [
+    { "type": "neroquests:craft_item", "item": "minecraft:bread", "count": 16 },
+    { "type": "neroquests:craft_item", "item": "minecraft:cake" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 100 },
+    { "type": "neroquests:currency", "amount": 75 },
+    { "type": "neroquests:voice", "voice": "neroquests:hearth" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_2_hands.hearth.signal" },
+  "scope": "player"
+}

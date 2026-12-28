@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerotech.title",
+  "description": "quest.neroquests.story_2_hands.nerotech.desc",
+  "icon": "nerotech:blast_foundry",
+  "requires_mods": "nerotech",
+  "prerequisites": ["neroquests:story_2_hands/forge"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerotech:first_foundry_pour" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerotech" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_2_hands.nerotech.signal" },
+  "scope": "player"
+}

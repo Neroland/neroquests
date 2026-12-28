@@ -1,0 +1,18 @@
+{
+  "title": "quest.neroquests.story_1_echo.buried_recorder.title",
+  "description": "quest.neroquests.story_1_echo.buried_recorder.desc",
+  "description_variants": [
+    { "requires_mods": "neroruins", "text": "quest.neroquests.story_1_echo.buried_recorder.desc.neroruins" }
+  ],
+  "icon": "minecraft:amethyst_shard",
+  "prerequisites": ["neroquests:story_1_echo/listening_post"],
+  "objectives": [
+    { "type": "neroquests:collect_item", "item": "minecraft:amethyst_shard", "count": 8, "consume": true }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 50 },
+    { "type": "neroquests:currency", "amount": 40 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.mira", "text": "quest.neroquests.story_1_echo.buried_recorder.signal" },
+  "scope": "player"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.among_the_rocks.title",
+  "description": "quest.neroquests.story_3_dark.among_the_rocks.desc",
+  "icon": "nerospace:asteroid_belt_compass",
+  "requires_mods": "nerospace",
+  "prerequisites": ["neroquests:story_3_dark/first_light"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerospace:reached_belt" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 300 },
+    { "type": "neroquests:currency", "amount": 250 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_3_dark.among_the_rocks.signal" },
+  "scope": "player"
+}

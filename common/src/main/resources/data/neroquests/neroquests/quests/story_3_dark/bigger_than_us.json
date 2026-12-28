@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.bigger_than_us.title",
+  "description": "quest.neroquests.story_3_dark.bigger_than_us.desc",
+  "icon": "nerocreatures:lure_beacon",
+  "requires_mods": "nerocreatures",
+  "prerequisites": ["neroquests:story_3_dark/closer"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerocreatures:first_titan_hunt" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 400 },
+    { "type": "neroquests:currency", "amount": 350 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_3_dark.bigger_than_us.signal" },
+  "scope": "player"
+}

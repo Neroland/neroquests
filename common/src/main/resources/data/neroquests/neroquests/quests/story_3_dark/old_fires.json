@@ -1,0 +1,15 @@
+{
+  "title": "quest.neroquests.story_3_dark.old_fires.title",
+  "description": "quest.neroquests.story_3_dark.old_fires.desc",
+  "icon": "minecraft:blaze_rod",
+  "prerequisites": ["neroquests:story_3_dark/closer"],
+  "objectives": [
+    { "type": "neroquests:collect_item", "item": "minecraft:blaze_rod", "count": 4 }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 150 },
+    { "type": "neroquests:currency", "amount": 100 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_3_dark.old_fires.signal" },
+  "scope": "player"
+}

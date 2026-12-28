@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.nerologistics.title",
+  "description": "quest.neroquests.story_2_hands.nerologistics.desc",
+  "icon": "nerologistics:network_controller",
+  "requires_mods": "nerologistics",
+  "prerequisites": ["neroquests:story_2_hands/forge"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "nerologistics:storage_network_online" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:nerologistics" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_2_hands.nerologistics.signal" },
+  "scope": "player"
+}

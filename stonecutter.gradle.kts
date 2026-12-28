@@ -31,13 +31,14 @@ neroland {
     // Mechanical renames for older lines, applied after Neroland Core's baseline.
     rename("1.20.5", """\.getOrThrow\(\)""", ".result().orElseThrow()")
     rename("1.21", """\bResourceLocation::parse\b""", "ResourceLocation::new")
+    rename("1.21", """\bResourceLocation\.parse\(""", "new ResourceLocation(")
     rename("1.20.5", """(Type<(\w+)> TYPE = payloadType\("[^"]+")\);""", "\$1, \$2.class);")
     // --- NeroQuests additions (pure renames) ---
     // 26.1 renamed the GuiGraphics item / decoration / centred-text / outline drawers and the widget hooks.
     rename("26.1", """\b(g|graphics|guiGraphics)\.item\(""", "\$1.renderItem(")
     rename("26.1", """\b(g|graphics|guiGraphics)\.itemDecorations\(""", "\$1.renderItemDecorations(")
     rename("26.1", """\b(g|graphics|guiGraphics)\.centeredText\(""", "\$1.drawCenteredString(")
-    rename("26.1", """\bextractRenderState\(""", "render(")
+    rename("26.1", """\bextractRenderState\((?=\s*(?:GuiGraphics(?:Extractor)?\b|(?:g|graphics|guiGraphics)\s*[,)]))""", "render(")
     // 26.1 renamed ItemStack.getItemHolder() -> typeHolder().
     rename("26.1", """\.typeHolder\(\)""", ".getItemHolder()")
     // Fabric API 26.1 renamed the key-binding module (keybinding.v1 KeyBindingHelper -> keymapping.v1 KeyMappingHelper).
@@ -48,6 +49,11 @@ neroland {
     // 1.21.9 added Minecraft.setScreenAndShow(..); before it setScreen(..) did the same.
     rename("1.21.9", """\.setScreenAndShow\(""", ".setScreen(")
     // 1.21.2 renamed the registry tag / lookup accessors (same arguments, same results).
+    // The Signal Relay: block properties, block hooks and its renderer.
+    rename("1.21.2", """\.setId\(key\)""", "")
+    rename("1.21.2", """\.useBlockDescriptionPrefix\(\)""", "")
+    rename("1.20.5", """\bprotected (RenderShape getRenderShape|VoxelShape getShape)\(""", "public \$1(")
+    rename("26.3", """\.rotateDegrees\(Axis\.(\w+), (.+)\);""", ".mulPose(Axis.\$1.rotationDegrees(\$2));")
     rename("1.21.2", """\.get\(TagKey\.create\(""", ".getTag(TagKey.create(")
     rename("1.21.2", """\.listTagIds\(\)""", ".getTagNames()")
     rename("1.21.2", """registryAccess\(\)\.lookupOrThrow\(""", "registryAccess().registryOrThrow(")

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ender_eye",
+    {
+      "id": "#c:gems/void_crystal",
+      "required": false
+    }
+  ]
+}

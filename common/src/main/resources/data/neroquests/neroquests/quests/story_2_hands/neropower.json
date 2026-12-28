@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.neropower.title",
+  "description": "quest.neroquests.story_2_hands.neropower.desc",
+  "icon": "neropower:battery_bank_controller",
+  "requires_mods": "neropower",
+  "prerequisites": ["neroquests:story_2_hands/forge"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neropower:bank_capacity" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:neropower" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.ilyra", "text": "quest.neroquests.story_2_hands.neropower.signal" },
+  "scope": "player"
+}

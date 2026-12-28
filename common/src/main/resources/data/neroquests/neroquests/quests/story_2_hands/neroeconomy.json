@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.neroeconomy.title",
+  "description": "quest.neroquests.story_2_hands.neroeconomy.desc",
+  "icon": "neroeconomy:trading_terminal",
+  "requires_mods": "neroeconomy",
+  "prerequisites": ["neroquests:story_2_hands/road"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroeconomy:first_sale" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:neroeconomy" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.nali", "text": "quest.neroquests.story_2_hands.neroeconomy.signal" },
+  "scope": "player"
+}

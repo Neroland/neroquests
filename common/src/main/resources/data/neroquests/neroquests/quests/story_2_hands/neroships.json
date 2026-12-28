@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroquests.story_2_hands.neroships.title",
+  "description": "quest.neroquests.story_2_hands.neroships.desc",
+  "icon": "neroships:ship_helm",
+  "requires_mods": "neroships",
+  "prerequisites": ["neroquests:story_2_hands/road"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroships:first_voyage" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 120 },
+    { "type": "neroquests:currency", "amount": 100 },
+    { "type": "neroquests:voice", "voice": "neroquests:neroships" }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.eda", "text": "quest.neroquests.story_2_hands.neroships.signal" },
+  "scope": "player"
+}

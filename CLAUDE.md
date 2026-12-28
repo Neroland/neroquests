@@ -11,23 +11,41 @@
   objective + trigger engine, rewards (items, XP, loot tables, Core gates, currency, reputation, mod hooks), per-player and
   server-scope progress storage, server→client sync, the in-game quest book GUI, the `/neroquests`
   operator commands, and a NeroLink link module exposing quest data to companion clients. It ships a
-  **built-in three-chapter story line (28 quests) and eight daily contracts** as datapack JSON under
+  **built-in story line (three chapters, 28 quests), the cross-mod campaign The Long Signal (four chapters, 62 quests)
+  and eight daily contracts** as datapack JSON under
   `common/src/main/resources/data/neroquests/neroquests/`; packs extend or replace them. Add shared
   content under `common/` and wire it through each loader entry point, and document every feature
   with its own page under `wiki/`.
 - Mod id: **`neroquests`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroquests`. Author: **Neroland**.
-- Version: **0.12.0**. 0.12.0 adds `demo/NeroQuestsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3`
-  only; vanilla blocks plus the quest book). Its wall chart is read from the loaded Groundwork chapter, and it never
+- Version: **0.13.0**. 0.13.0 adds The Long Signal and its blocks (see "The Long Signal"). 0.12.0 adds `demo/NeroQuestsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3`
+  only). Its wall chart is read from the loaded Groundwork chapter, and it never
   completes a quest, pays a reward or writes progress. If the first three Groundwork quests change, change its benches
   and signs too; check it with `:fabric:26.4.1:captureDemo`.
-- Requires **Neroland Core 1.37.3+** (`nerolandcore_version` in `gradle.properties`, resolved from
+- Requires **Neroland Core 1.39.1+** (`nerolandcore_version` in `gradle.properties`, resolved from
   `mavenLocal()`); manifests floor at that version and cap below 2.0.0. NeroEconomy is an optional
   `compileOnly` dependency.
 - Targets **MC 1.20 through 26.4.1** (`mc_versions` in `gradle.properties`) on **NeoForge, MinecraftForge/Forge, and Fabric**:
   60 cells (no NeoForge on 1.20/1.20.1, no Forge on 1.20.5, which Forge has not released; matrix in `.github/workflows/publish.yml`). The 26.x
   cells are the primary targets.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
+
+## The Long Signal
+
+- **Works with Core alone.** Every quest of the campaign that names a sibling carries `requires_mods`, and the chain never waits
+  for it: `QuestDefinitions.fitted` drops such quests on an installation without the mod and hands their prerequisites on.
+  `quest/LongSignalTest` plays the whole story with no mods, each mod alone, all but one and all. A new Neroland mod gets a
+  quest with a voice in `story_2_hands` or `story_3_dark`, on a gate no server setting can shut, and an entry in that test.
+- **Campaign fields** live in `quest/QuestStory` (`requires_mods`, `prerequisites_needed`, `transmission`,
+  `description_variants`), settled on the server before anything is synced. Custom quests do not have them.
+- **`signal/`**: `SignalState` (the `SavedData` `neroquests:signal`, through Core's `SavedDataRecovery`: voices and stage, world
+  data only), `Voices` (pure), `RelayUse` (what using a relay does) and `SignalShow` (the finale). Never store, log or show who
+  brought supplies or a voice. Stages only go up, and the finale runs once in a world.
+- **Blocks:** `block/SignalRelayBlock` (`stage` 0..3 follows `SignalState`; a relay marked as an exhibit is for show) and
+  `block/AnsweringLightBlock`. Models, textures, recipes, drops and tags come from `tools/gen_signal_assets.py` (`--check`): edit
+  the Python, never its output. The relay's moving parts are drawn by `client/render`.
+- **Recordings** go to the client in `network/RecordingPayload` (translation keys only) and show through Core's notification
+  stack.
 
 ## Quest sources
 

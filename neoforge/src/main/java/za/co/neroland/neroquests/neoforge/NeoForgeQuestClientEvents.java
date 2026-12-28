@@ -10,11 +10,14 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
+import za.co.neroland.neroquests.block.SignalRelayBlockEntity;
 import za.co.neroland.neroquests.client.QuestBookKeys;
 import za.co.neroland.neroquests.client.QuestBookOpener;
+import za.co.neroland.neroquests.client.render.SignalRelayRenderer;
 import za.co.neroland.neroquests.client.screen.QuestBookScreen;
 import za.co.neroland.neroquests.client.screen.QuestUnlockCards;
 import za.co.neroland.neroquests.network.QuestNetwork;
+import za.co.neroland.neroquests.registry.ModBlocks;
 
 /**
  * NeoForge client-side quest wiring. Loaded only on the physical client (gated behind
@@ -32,8 +35,25 @@ public final class NeoForgeQuestClientEvents {
 
     /** Called once from the NeoForge entry point, on the client only. */
     public static void register(IEventBus modEventBus) {
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) ->
-                QuestNetwork.clearClientCaches());
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
+            QuestNetwork.clearClientCaches();
+            SignalRelayRenderer.clear();
+        });
+
+        //? if >=26.4 {
+        // 26.4 keeps block entity renderers in a client registry, filled through RegisterEvent.
+        modEventBus.addListener((net.neoforged.neoforge.registries.RegisterEvent event) ->
+                event.register(net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER, helper ->
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                                ModBlocks.SIGNAL_RELAY_ENTITY.get()),
+                                (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
+                                        SignalRelayBlockEntity, SignalRelayRenderer.State>)
+                                        context -> new SignalRelayRenderer())));
+        //?} else {
+        /*modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerBlockEntityRenderer(ModBlocks.SIGNAL_RELAY_ENTITY.get(),
+                        context -> new SignalRelayRenderer()));
+        *///?}
 
         // Let the quest book item reach the client-only screen.
         QuestBookOpener.setOpener(QuestBookScreen::open);

@@ -1,0 +1,16 @@
+{
+  "title": "quest.neroquests.story_3_dark.a_list_of_worlds.title",
+  "description": "quest.neroquests.story_3_dark.a_list_of_worlds.desc",
+  "icon": "nerospace:luna_compass",
+  "requires_mods": ["neroruins", "nerospace"],
+  "prerequisites": ["neroquests:story_3_dark/the_first_vault"],
+  "objectives": [
+    { "type": "neroquests:gate_open", "gate": "neroruins:trail/luna" }
+  ],
+  "rewards": [
+    { "type": "neroquests:xp", "amount": 300 },
+    { "type": "neroquests:currency", "amount": 250 }
+  ],
+  "transmission": { "speaker": "speaker.neroquests.teren", "text": "quest.neroquests.story_3_dark.a_list_of_worlds.signal" },
+  "scope": "player"
+}
