@@ -18,11 +18,11 @@
   with its own page under `wiki/`.
 - Mod id: **`neroquests`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroquests`. Author: **Neroland**.
-- Version: **0.13.0**. 0.13.0 adds The Long Signal and its blocks (see "The Long Signal"). 0.12.0 adds `demo/NeroQuestsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3`
+- Version: **0.14.0**. 0.14.0 finishes the block textures in the Neroland block style. 0.13.0 adds The Long Signal and its blocks (see "The Long Signal"). 0.12.0 adds `demo/NeroQuestsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3`
   only). Its wall chart is read from the loaded Groundwork chapter, and it never
   completes a quest, pays a reward or writes progress. If the first three Groundwork quests change, change its benches
   and signs too; check it with `:fabric:26.4.1:captureDemo`.
-- Requires **Neroland Core 1.39.1+** (`nerolandcore_version` in `gradle.properties`, resolved from
+- Requires **Neroland Core 1.39.2+** (`nerolandcore_version` in `gradle.properties`, resolved from
   `mavenLocal()`); manifests floor at that version and cap below 2.0.0. NeroEconomy is an optional
   `compileOnly` dependency.
 - Targets **MC 1.20 through 26.4.1** (`mc_versions` in `gradle.properties`) on **NeoForge, MinecraftForge/Forge, and Fabric**:
@@ -138,6 +138,9 @@
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block` in a generator, `--check` to verify). It keeps every
+  pixel's colour and only changes the shading, with one fixed curve for every texture. Natural blocks, glows and screens are left as drawn, by
+  name. Never run a hue change over a block.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.
