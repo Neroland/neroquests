@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The **Notice Hall** for NeroColonies 1.15.0 and later: a town hall with a clock tower in three levels. Its Clerk puts up
+- The **Notice Hall** for NeroColonies 2.0.0 and later: a town hall with a clock tower in three levels. Its Clerk puts up
   new notices every day from a list of 31: bring the Nerans what they ask for and get the reward.
 
 ### Changed

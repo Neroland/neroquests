@@ -2,7 +2,7 @@
 
 The **Notice Hall** is a building for [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies). Its
 Clerk puts up what the Nerans ask for, new every day, and you get a reward for bringing it. It needs NeroColonies
-1.15.0 or later. Without NeroColonies nothing changes: the building is only data, and NeroQuests gets no new block or
+2.0.0 or later. Without NeroColonies nothing changes: the building is only data, and NeroQuests gets no new block or
 item from it.
 
 ![The three levels of the Notice Hall](https://raw.githubusercontent.com/Neroland/neroquests/main/art/colony/neroquests_notice_hall.png)
