@@ -7,27 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.16.0] - 2027-01-01
-
-### Added
-
-- The **Notice Hall** for NeroColonies 2.0.0 and later: a town hall with a clock tower in three levels. Its Clerk puts up
-  new notices every day from a list of 31: bring the Nerans what they ask for and get the reward.
-
-### Changed
-
-- Built against NeoForge 26.4.1.9-beta on Minecraft 26.4.1.
-
 ## [0.15.0] - 2027-01-01
 
 ### Added
 
 - Quests you finish and daily contracts count towards NeroTrophies' Trophy Seasons: two season challenges.
+- The **Notice Hall** for NeroColonies 2.0.0 and later: a town hall with a clock tower in three levels. Its Clerk puts up
+  new notices every day from a list of 31: bring the Nerans what they ask for and get the reward.
 
 ### Changed
 
 - Needs Neroland Core 1.42.0.
 - Crash reports leave out follow-up errors that another mod's failed start causes.
+- Built against NeoForge 26.4.1.9-beta on Minecraft 26.4.1.
 
 ### Fixed
 
