@@ -3,7 +3,7 @@
 Player- and contributor-facing documentation for **NeroQuests**, part of the Neroland
 sci-fi Minecraft mod ecosystem. Built on **Neroland Core**.
 
-NeroQuests requires **Neroland Core 1.39.2 or newer** (below 2.0). The 1.20 series is supported on
+NeroQuests requires **Neroland Core 1.42.0 or newer** (below 2.0). The 1.20 series is supported on
 Fabric from 1.20 through 1.20.6, Forge from 1.20 through 1.20.4 and on 1.20.6, and NeoForge on
 1.20.2 through 1.20.6. The 1.21 series (1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.11) and 26.1, 26.1.1,
 26.1.2, 26.2, 26.3, 26.4 and 26.4.1 are supported on all three loaders. For optional economy integration on 1.20 through 1.20.4, use NeroEconomy 0.8.0 or newer.
@@ -27,6 +27,7 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
 - [Objectives](Objectives.md) — every objective type, how progress is tracked, and missing-mod behaviour
 - [Rewards](Rewards.md) — every reward type, how payouts run, and how they degrade without a sibling mod
 - [Daily contracts](Daily-Contracts.md) — daily hand-in contracts paid from the economy's budget
+- [Trophy Seasons](Trophy-Seasons.md) — what counts towards the season challenges of NeroTrophies
 - [Data storage](Data-Storage.md) — how quest progress is saved, kept, erased and exported
 - [Server → client sync](Sync.md) — what the server sends your client, when, and why only your own progress
 - [Link module](Link-Module.md) — the companion-app surface: sections, the claim action, events and privacy

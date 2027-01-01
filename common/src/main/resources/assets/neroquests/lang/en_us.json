@@ -833,5 +833,7 @@
   "demo.neroquests.relay.title": "The Long Signal",
   "demo.neroquests.relay.try": "A Signal Relay grows as a world answers",
   "demo.neroquests.signal.title": "Something Is Calling",
-  "demo.neroquests.signal.try": "Take a relay, place it and use it to listen"
+  "demo.neroquests.signal.try": "Take a relay, place it and use it to listen",
+  "season.neroquests.quests": "Complete quests",
+  "season.neroquests.daily_contracts": "Hand in daily contracts"
 }

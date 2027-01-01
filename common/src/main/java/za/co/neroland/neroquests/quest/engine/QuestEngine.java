@@ -22,6 +22,7 @@ import za.co.neroland.neroquests.data.QuestProgress;
 import za.co.neroland.neroquests.data.QuestProgressState;
 import za.co.neroland.neroquests.link.QuestLinkEvents;
 import za.co.neroland.neroquests.network.QuestSync;
+import za.co.neroland.neroquests.progression.QuestDeeds;
 import za.co.neroland.neroquests.quest.ObjectiveSpec;
 import za.co.neroland.neroquests.quest.Quest;
 import za.co.neroland.neroquests.quest.QuestDefinitions;
@@ -422,8 +423,10 @@ public final class QuestEngine {
         if (newlyComplete) {
             record(mutations, serverScope);
             boolean withheld = degraded && !NeroQuestsConfig.DEGRADED_COMPLETIONS_PAY.get().booleanValue();
-            QuestCompletionListeners.fire(new QuestCompletion(context.server(), player, quest,
-                    payDecision(state, player, questId, serverScope, withheld)));
+            QuestCompletion completion = new QuestCompletion(context.server(), player, quest,
+                    payDecision(state, player, questId, serverScope, withheld));
+            QuestCompletionListeners.fire(completion);
+            QuestDeeds.questCompleted(completion);
         }
         return newlyComplete;
     }

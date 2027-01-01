@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2027-01-01
+
+### Added
+
+- Quests you finish and daily contracts count towards NeroTrophies' Trophy Seasons: two season challenges.
+
+### Changed
+
+- Needs Neroland Core 1.42.0.
+- Crash reports leave out follow-up errors that another mod's failed start causes.
+
 ### Fixed
 
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
