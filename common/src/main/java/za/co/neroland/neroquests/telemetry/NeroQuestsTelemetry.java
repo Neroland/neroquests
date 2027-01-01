@@ -24,6 +24,8 @@ import io.sentry.protocol.SentryException;
 import io.sentry.protocol.SentryStackFrame;
 import io.sentry.protocol.SentryStackTrace;
 
+import za.co.neroland.nerolandcore.telemetry.RegistrationKnockOn;
+
 import za.co.neroland.neroquests.NeroQuestsCommon;
 import za.co.neroland.neroquests.config.NeroQuestsConfig;
 import za.co.neroland.neroquests.platform.Services;
@@ -149,7 +151,8 @@ public final class NeroQuestsTelemetry {
         options.setEnableAutoSessionTracking(false);
         // No breadcrumbs (nothing records them, and none may ride along) and no performance tracing.
         options.setBeforeBreadcrumb((breadcrumb, hint) -> null);
-        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
         SentryClient client = new SentryClient(options);
         Scope global = new Scope(options);
         global.bindClient(client);

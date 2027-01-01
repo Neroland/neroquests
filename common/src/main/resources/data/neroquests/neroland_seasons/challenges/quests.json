@@ -1,0 +1,13 @@
+{
+  "icon": "neroquests:quest_book",
+  "requires_mods": [
+    "neroquests"
+  ],
+  "deed": "neroquests:quest_completed",
+  "steps": [
+    3,
+    8,
+    20
+  ],
+  "daily": 4
+}

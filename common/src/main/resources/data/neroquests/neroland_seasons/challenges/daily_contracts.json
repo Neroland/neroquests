@@ -1,0 +1,14 @@
+{
+  "icon": "neroquests:signal_relay",
+  "requires_mods": [
+    "neroquests",
+    "neroeconomy"
+  ],
+  "deed": "neroquests:daily_contract",
+  "steps": [
+    3,
+    8,
+    20
+  ],
+  "daily": 4
+}
