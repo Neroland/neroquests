@@ -34,7 +34,7 @@ All optional. Groundwork and the Industrial Age story need nothing extra. The Sp
 
 - [Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace): the Starfarer's Log chapter, and rockets for The Space Race.
 - [NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy): three delivery contracts every day, quests that pay credits, and the Trader's Ledger chapter.
-- [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies): 22 quests in the Colony Chronicle.
+- [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies): 22 quests in the Colony Chronicle, and a Notice Hall your colony can build, with new small jobs every day.
 - [NeroFactions](https://www.curseforge.com/minecraft/mc-mods/nerofactions): 47 quests in Standing Among the Stars.
 - [NeroTech](https://www.curseforge.com/minecraft/mc-mods/nerotech): 31 quests in the Industrial Record.
 

@@ -27,6 +27,7 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
 - [Objectives](Objectives.md) — every objective type, how progress is tracked, and missing-mod behaviour
 - [Rewards](Rewards.md) — every reward type, how payouts run, and how they degrade without a sibling mod
 - [Daily contracts](Daily-Contracts.md) — daily hand-in contracts paid from the economy's budget
+- [Colony Notice Hall](Colony-Notice-Hall.md) — a building for NeroColonies with new small jobs every day
 - [Trophy Seasons](Trophy-Seasons.md) — what counts towards the season challenges of NeroTrophies
 - [Data storage](Data-Storage.md) — how quest progress is saved, kept, erased and exported
 - [Server → client sync](Sync.md) — what the server sends your client, when, and why only your own progress
